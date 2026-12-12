@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bralina · Proposition Contrast · V3 Atelier</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+  :root { --indigo: #16213d; --cream: #f3ecdf; --card: #fbf7ef; --muted: #6b6a72; --c: #00a2d3; --g: #00a25a; --y: #ffd500; --m: #e2007a; }
+  body { color: var(--indigo); font-size: 9.6pt; line-height: 1.5; }
+  .page { padding: 17mm 20mm 15mm; background: var(--cream); }
+  .mono { font-family: "Geist Mono", monospace; font-weight: 500; font-size: 6.6pt; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); }
+  .stitch { position: absolute; inset: 0; width: 210mm; height: 297mm; pointer-events: none; }
+  .page > *:not(.stitch) { position: relative; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .top img { height: 6mm; display: block; }
+  .foot { display: flex; justify-content: space-between; }
+
+  /* ---------- couverture ---------- */
+  .cover { background: var(--indigo); color: var(--cream); }
+  .cover .mono { color: #9aa3bb; }
+  .cover .top img { filter: invert(1); height: 7.2mm; }
+  .label { margin-top: 16mm; width: 62mm; background: var(--cream); color: var(--indigo); border-radius: 1.6mm; padding: 2mm; }
+  .label .in { border: .6pt dashed rgba(22,33,61,.55); border-radius: 1mm; padding: 5mm 5mm 4.5mm; }
+  .label img { height: 23mm; display: block; }
+  .label .mono { color: var(--indigo); margin-top: 4mm; line-height: 1.7; }
+  .big { font-family: "Bricolage", sans-serif; font-weight: 800; font-size: 60pt; line-height: .98; letter-spacing: -.025em; }
+  .threads { margin: 11mm -20mm 9mm; height: 9mm; }
+  .lede { font-size: 12.5pt; line-height: 1.45; font-weight: 300; max-width: 120mm; color: #dcd6ca; }
+  .cover .foot { margin-top: 18mm; }
+
+  /* ---------- pages intérieures ---------- */
+  .rule { margin-top: 5.5mm; height: 0; border-top: .7pt dashed rgba(22,33,61,.4); }
+  h1 { font-family: "Bricolage", sans-serif; font-weight: 800; font-size: 31pt; line-height: 1.02; letter-spacing: -.02em; margin-top: 13mm; max-width: 150mm; }
+  .intro { font-size: 10.5pt; line-height: 1.55; max-width: 118mm; margin-top: 6mm; color: #3b4258; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 13mm; }
+  .card { background: var(--card); border: .7pt dashed rgba(22,33,61,.45); border-radius: 3mm; padding: 6.5mm 6mm 8mm; }
+  .card .thread { width: 16mm; height: 1.3mm; border-radius: 1mm; }
+  .card .mono { margin-top: 5mm; display: block; }
+  .card h2 { font-family: "Bricolage", sans-serif; font-weight: 800; font-size: 18pt; letter-spacing: -.015em; margin-top: 11mm; }
+  .card .k { margin-top: 1mm; color: var(--indigo); }
+  .card p { margin-top: 4.5mm; font-size: 9.2pt; color: #3b4258; line-height: 1.55; }
+  .tc { background: var(--c); } .tg { background: var(--g); } .tm { background: var(--m); } .ty { background: var(--y); }
+
+  .also { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 13mm; }
+  .also div { padding-left: 4.5mm; border-left: 1.3mm solid var(--y); }
+  .also b { font-family: "Bricolage", sans-serif; font-weight: 700; font-size: 11pt; display: block; }
+  .also span { display: block; font-size: 8.8pt; color: var(--muted); margin-top: 1mm; }
+
+  .band { margin-top: 13mm; background: var(--indigo); color: var(--cream); border-radius: 3mm; padding: 2mm; }
+  .band .in { border: .6pt dashed rgba(243,236,223,.5); border-radius: 2mm; padding: 6.5mm 7mm 7mm; }
+  .band .mono { color: #9aa3bb; }
+  .band p { margin-top: 2.5mm; font-family: "Bricolage", sans-serif; font-weight: 700; font-size: 14pt; line-height: 1.3; max-width: 140mm; }
+
+  .list { margin-top: 11mm; }
+  .item { display: grid; grid-template-columns: 13mm 59mm 1fr; align-items: baseline; padding: 4.4mm 0; border-bottom: .7pt dashed rgba(22,33,61,.35); }
+  .item:first-child { border-top: .7pt dashed rgba(22,33,61,.35); }
+  .item .n { font-family: "Geist Mono", monospace; font-weight: 500; font-size: 8pt; letter-spacing: .08em; }
+  .item .n i { display: block; width: 6mm; height: 1.1mm; border-radius: 1mm; margin-top: 1.2mm; }
+  .item h2 { font-family: "Bricolage", sans-serif; font-weight: 700; font-size: 11.8pt; letter-spacing: -.005em; }
+  .item p { font-size: 9.2pt; color: var(--muted); }
+  .tag { margin-top: 7mm; background: var(--indigo); color: var(--cream); border-radius: 3mm; padding: 2mm; }
+  .tag .in { border: .6pt dashed rgba(243,236,223,.5); border-radius: 2mm; padding: 5mm 6mm 5.5mm; display: grid; grid-template-columns: 9mm 57mm 1fr; align-items: baseline; }
+  .tag .n { font-family: "Geist Mono", monospace; font-weight: 500; font-size: 8pt; color: var(--y); }
+  .tag h2 { font-family: "Bricolage", sans-serif; font-weight: 700; font-size: 12.5pt; }
+  .tag h2 small { display: block; margin-bottom: 1mm; color: #9aa3bb; }
+  .tag p { font-size: 9.2pt; color: #cfcbc2; }
+  .next { margin-top: 7mm; font-size: 8.8pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <svg class="stitch" viewBox="0 0 210 297"><rect x="9" y="9" width="192" height="279" rx="5" fill="none" stroke="#f3ecdf" stroke-opacity=".55" stroke-width=".32" stroke-dasharray="2.4 1.5" stroke-linecap="round"/></svg>
+  <div class="top"><img src="assets/logo-contrast.png" alt="Contrast"><span class="mono">Proposition · Décembre 2026</span></div>
+  <div class="label"><div class="in">
+    <img src="assets/logo-bralina-transparent.png" alt="Bralina Broderie">
+    <div class="mono">Préparé pour<br>Bralina Sàrl · Le Landeron</div>
+  </div></div>
+  <div class="grow"></div>
+  <div class="big">Votre atelier,<br>ouvert en ligne.</div>
+  <svg class="threads" viewBox="0 0 210 9" preserveAspectRatio="none">
+    <g fill="none" stroke-width=".62" stroke-linecap="round" stroke-dasharray="3 1.7">
+      <line x1="0" y1="1" x2="210" y2="1" stroke="#00a2d3"/>
+      <line x1="0" y1="3.3" x2="210" y2="3.3" stroke="#00a25a" stroke-dashoffset="1.6"/>
+      <line x1="0" y1="5.6" x2="210" y2="5.6" stroke="#ffd500"/>
+      <line x1="0" y1="7.9" x2="210" y2="7.9" stroke="#e2007a" stroke-dashoffset="1.6"/>
+    </g>
+  </svg>
+  <p class="lede">Un site vitrine, une boutique en ligne et un configurateur pour vos textiles personnalisés.</p>
+  <div class="foot"><span class="mono">Contrast.</span><span class="mono">Site · Boutique · Configurateur</span></div>
+</section>
+
+<section class="page">
+  <div class="top"><img src="assets/logo-contrast.png" alt="Contrast"><span class="mono">Le projet</span></div>
+  <div class="rule"></div>
+  <h1>Présenter, vendre, personnaliser : un seul site.</h1>
+  <p class="intro">Aujourd'hui, bralina.ch présente votre atelier, sans boutique en ligne. Demain, vos clients y choisissent leurs articles, placent leur logo et commandent directement.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="thread tc"></div><span class="mono">01</span>
+      <h2>Présenter</h2><div class="mono k">Site vitrine</div>
+      <p>Vos savoir-faire, vos clientèles et vos réalisations. Une demande de devis avec envoi du logo, en quelques clics.</p>
+    </div>
+    <div class="card">
+      <div class="thread tg"></div><span class="mono">02</span>
+      <h2>Vendre</h2><div class="mono k">Boutique en ligne</div>
+      <p>Vos collections en ligne, avec prix dégressifs par quantité. Paiement par carte, TWINT ou facture.</p>
+    </div>
+    <div class="card">
+      <div class="thread tm"></div><span class="mono">03</span>
+      <h2>Personnaliser</h2><div class="mono k">Configurateur</div>
+      <p>Le client place son logo sur le vêtement, voit le prix en direct et valide son aperçu avant de commander.</p>
+    </div>
+  </div>
+  <div class="also">
+    <div><b>Trois langues</b><span>Site, boutique et e-mails en français, en anglais et en allemand.</span></div>
+    <div><b>Visible sur Google</b><span>Des pages préparées pour les recherches locales de vos clients.</span></div>
+    <div><b>Géré par vous</b><span>Produits, prix et commandes : vous gérez tout, après formation.</span></div>
+  </div>
+  <div class="band"><div class="in">
+    <div class="mono">Ce qui vous appartient</div>
+    <p>La boutique est à vous : aucun abonnement de plateforme, aucune commission sur vos ventes.</p>
+  </div></div>
+  <div class="grow"></div>
+  <div class="foot"><span class="mono">Contrast.</span><span class="mono">02</span></div>
+</section>
+
+<section class="page">
+  <div class="top"><img src="assets/logo-contrast.png" alt="Contrast"><span class="mono">Le périmètre</span></div>
+  <div class="rule"></div>
+  <h1>Ce que comprend l'offre.</h1>
+  <p class="intro">Huit postes, de l'atelier de cadrage à la formation de votre équipe. Une option pour les boutiques de vos clubs.</p>
+  <div class="list">
+    <div class="item"><span class="n">01<i class="tc"></i></span><h2>Cadrage et structure</h2><p>Atelier de cadrage, arborescence, règles de prix.</p></div>
+    <div class="item"><span class="n">02<i class="tg"></i></span><h2>Design et maquettes</h2><p>Direction artistique et maquettes, sur ordinateur et téléphone.</p></div>
+    <div class="item"><span class="n">03<i class="ty"></i></span><h2>Site vitrine</h2><p>Savoir-faire, clientèles, marques, réalisations, demande de devis.</p></div>
+    <div class="item"><span class="n">04<i class="tm"></i></span><h2>Boutique en ligne</h2><p>Catalogue, prix dégressifs, paiement par carte, TWINT et facture.</p></div>
+    <div class="item"><span class="n">05<i class="tc"></i></span><h2>Référencement et mesure</h2><p>Redirections, recherches locales, suivi des commandes.</p></div>
+    <div class="item"><span class="n">06<i class="tg"></i></span><h2>Configurateur</h2><p>Logo et texte sur le produit, prix en direct, aperçu validé.</p></div>
+    <div class="item"><span class="n">07<i class="ty"></i></span><h2>Langues</h2><p>Site, boutique et e-mails en anglais et en allemand.</p></div>
+    <div class="item"><span class="n">08<i class="tm"></i></span><h2>Mise en ligne et formation</h2><p>Recette, mise en ligne, formation, corrections le premier mois.</p></div>
+  </div>
+  <div class="tag"><div class="in">
+    <span class="n">09</span>
+    <h2><small class="mono">En option</small>Boutique en ligne de club</h2>
+    <p>Boutique dédiée au club, publique ou protégée par code d'accès. Commandes individuelles des membres.</p>
+  </div></div>
+  <p class="next">Pages suivantes : détail des postes, investissement et conditions.</p>
+  <div class="grow"></div>
+  <div class="foot"><span class="mono">Contrast.</span><span class="mono">03</span></div>
+</section>
+
+</body>
+</html>
