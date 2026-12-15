@@ -8,7 +8,7 @@ import math, re, pathlib
 
 HERE = pathlib.Path(__file__).parent
 CLIENT = "Bralina"
-CU = "#C9875A"   # cuivre Contrast : point des titres, chiffres, soulignements
+# v4 (15.12.2026) : palette neutre noir/blanc/gris, aucune couleur d’accent (retour Diego : « pas d’orange »)
 
 # ---------- icônes (viewBox 32, traits) ----------
 IC = {
@@ -130,7 +130,7 @@ P(divider("Qui nous sommes.", "Une agence marketing à Neuchâtel. Quatre pôles
 NODES = [("Messages", "messages"), ("Visuels et vidéo", "visuels"), ("Sites web", "web"), ("Boutiques en ligne", "ecommerce"),
          ("Référencement", "seo"), ("Google Ads", "google"), ("Meta Ads", "meta"), ("Suivi des demandes", "suivi"),
          ("Mesure", "mesure"), ("Automatisations", "auto")]
-def network(W=1000, H=1080, cx=500, cy=520, R=330, nr=48):
+def network(W=968, H=1016, cx=484, cy=500, R=320, nr=46):
     n = len(NODES); pts = []
     for i in range(n):
         a = math.radians(-90 + i * 360 / n); pts.append((cx + R * math.cos(a), cy + R * math.sin(a)))
@@ -143,11 +143,11 @@ def network(W=1000, H=1080, cx=500, cy=520, R=330, nr=48):
         o.append(f'<line x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" stroke="rgba(255,255,255,.14)"/>')
     for i, (x, y) in enumerate(pts):
         lab, ic = NODES[i]
-        o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{nr}" fill="#3A3F47" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>')
+        o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{nr}" fill="#24272C" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>')
         o.append(icon(ic, x - 18, y - 18, 36, "#FFFFFF", 1.6))
         ty = y + nr + 28 if y >= cy - 5 else y - nr - 16
         o.append(f'<text x="{x:.1f}" y="{ty:.1f}" class="nl">{lab.upper()}</text>')
-    o.append(f'<circle cx="{cx}" cy="{cy}" r="92" fill="{CU}"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="92" fill="#FFFFFF"/>')
     o.append(f'<text x="{cx}" y="{cy-4}" class="nc">Votre</text><text x="{cx}" y="{cy+26}" class="nc">projet</text>')
     return f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" class="net3">' + "".join(o) + "</svg>"
 P(f'''<section class="page">
@@ -157,7 +157,7 @@ P(f'''<section class="page">
     <p>Création, web, acquisition et pilotage sous un même toit. Nous travaillons ensemble, du développement à la publicité, sur les mêmes chiffres.</p>
     <p>Chaque mission mobilise seulement les pôles utiles à votre objectif.</p>
   </div>
-  <div class="slate" style="left:920px;width:1000px">{network()}</div>
+  <div class="slate" style="left:920px">{network()}</div>
   {foot("Qui nous sommes", right=1120)}
 </section>''')
 
@@ -174,7 +174,7 @@ P(f'''<section class="page">
   {mark()}
   {T("Ce que nous faisons bien.", style="position:absolute;left:120px;top:220px;width:660px")}
   <div class="forces3" style="left:120px;top:470px;width:640px">{forces}</div>
-  <div class="panel3" style="left:920px;width:1000px"><div class="bns">{nums}</div>
+  <div class="panel3" style="left:920px"><div class="bns">{nums}</div>
     <p class="src">Chiffres cumulés au 7 août 2026.</p></div>
   {foot("Qui nous sommes", right=1120)}
 </section>''')
@@ -198,13 +198,13 @@ EL = [("Cr", "Création", [("Messages", "messages"), ("Visuels et vidéo", "visu
       ("Ac", "Acquisition", [("Référencement", "seo"), ("Fiche Google", "google"), ("Trois langues", "globe")], True),
       ("Pi", "Pilotage", [("Suivi des commandes", "suivi"), ("Mesure", "mesure")], False)]
 def tile(sym, name, svc, on):
-    lis = "".join(f'<li>{ico(i, 22, "#FFFFFF", 1.5)}<span>{l}</span></li>' for l, i in svc)
+    lis = "".join(f'<li>{ico(i, 22, "#0A0A0A" if on else "#FFFFFF", 1.5)}<span>{l}</span></li>' for l, i in svc)
     return f'<div class="el3{"" if on else " off"}"><span class="sym">{sym}</span><b>{name}</b><ul>{lis}</ul></div>'
 tiles = "".join(tile(*e) for e in EL)
 P(f'''<section class="page ink">
   {mark(True)}
   <h2 class="hsel3">Pour Bralina, nous mobilisons le <u>Web</u> et l’<u>Acquisition</u><span class="dot">.</span></h2>
-  <p class="divsub" style="top:760px;width:720px">Création et Pilotage restent disponibles plus tard, si vous le souhaitez.</p>
+  <p class="divsub" style="position:absolute;left:120px;top:760px;width:720px;margin:0">Création et Pilotage restent disponibles plus tard, si vous le souhaitez.</p>
   <div class="els3">{tiles}</div>
   {foot("Qui nous sommes", dark=True)}
 </section>''')
@@ -327,7 +327,7 @@ P(f'''<section class="page ink">
 P(f'''<section class="page">
   <div class="half-l" style="width:900px;background-image:url(img/gen-club.jpg);background-position:62% 50%"></div>
   {mark(left=1000)}
-  <span class="kick" style="left:1000px;top:220px">En option</span>
+  <span class="pill" style="position:absolute;left:1000px;top:200px">En option</span>
   {T("Une boutique<br>pour chaque club.", style="position:absolute;left:1000px;top:260px;width:800px")}
   <div class="body3" style="left:1000px;top:500px;width:700px">
     <p>Une page dédiée au club, publique ou protégée par un code. Les membres commandent eux-mêmes, avec leur nom et leur numéro.</p>
@@ -345,7 +345,7 @@ PH = [("Cadrer", "S1–S2", ["Atelier de cadrage", "Règles de prix", "Choix des
       ("Construire", "S5–S10", ["Site et boutique", "Configurateur", "Traductions et référencement"], "Photos et relecture des textes."),
       ("Lancer", "S11–S12", ["Tests de commande", "Mise en ligne", "Formation"], "Une commande test.")]
 cx0, gap, r = 230, 440, 108
-svg = [f'<rect x="{cx0+gap-r-46}" y="40" width="{gap+2*r+92}" height="{2*r+120}" rx="{r+60}" fill="rgba(201,135,90,.13)" stroke="{CU}" stroke-dasharray="6 7"/>',
+svg = [f'<rect x="{cx0+gap-r-46}" y="40" width="{gap+2*r+92}" height="{2*r+120}" rx="{r+60}" fill="#EFEFEC" stroke="#BDBDBD" stroke-dasharray="6 7"/>',
        '<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#0A0A0A" stroke-width="1.5"/></marker></defs>']
 cy = 40 + r + 60
 for k, (nm, wk, dl, you) in enumerate(PH):
@@ -396,9 +396,8 @@ P(f'''<section class="page">
 # 19 Référence (à choisir) — Tribal « case study »
 P(f'''<section class="page ink">
   {mark(True)}
-  <span class="kick dk" style="left:120px;top:400px">Une référence</span>
-  <h2 class="hdiv3" style="top:440px">[Projet client]<span class="dot">.</span></h2>
-  <p class="divsub" style="top:620px">[Le besoin du client, en une phrase.]</p>
+  <div class="divb" style="bottom:auto;top:380px"><span class="pill dk">Une référence</span><h2 class="hdiv3" style="margin-top:34px">[Projet client]<span class="dot">.</span></h2>
+  <p class="divsub">[Le besoin du client, en une phrase.]</p></div>
   <div class="todo3">À compléter : le projet à présenter (portail FC Colombier, Aventori ou autre), ce que nous avons livré, le résultat, une capture ordinateur et mobile.</div>
   {foot("Notre méthode", dark=True)}
 </section>''')
@@ -448,8 +447,8 @@ P(f'''<section class="page ink">
 # 22 Merci (Tribal « Thank you. »)
 P(f'''<section class="page ink">
   {mark(True)}
-  <h2 class="hdiv3" style="top:330px">Merci<span class="dot">.</span></h2>
-  <p class="divsub" style="top:500px">Parlons-en de vive voix.</p>
+  <div class="divb" style="bottom:auto;top:300px"><h2 class="hdiv3">Merci<span class="dot">.</span></h2>
+  <p class="divsub">Parlons-en de vive voix.</p></div>
   <div class="end3">
     <div class="who3"><img src="img/diego.jpg"><div><span class="k">Votre interlocuteur</span><b>Diego Penaloza Lopez</b><span>Fondateur, Contrast</span></div></div>
     <div><span class="k">Contact</span><b>+41 78 964 97 32</b><span>info@contrast-marketing.ch</span></div>
