@@ -188,7 +188,7 @@ CASES = [
                ("Ce que cela montre", "Une audience fidèle devient un canal de vente lorsqu’on lui donne une raison et un moment pour commander, avec une boutique prête à encaisser.")],
        res=[("120+", "commandes sur la boutique en moins de dix jours d’opération"), ("6’000 €+", "de ventes TTC, toutes sources confondues, livraison comprise"), ("≈ ×3", "ventes attribuées par Meta à la campagne de ventes, rapportées à son budget")],
        bralina="Vos clubs, vos clients et vos partenaires forment aussi une communauté. Une boutique et des actions bien placées dans l’année peuvent la transformer en commandes.",
-       img="img/ref-clown-carnet.jpg", bp="50% 50%", cap='<span class="cap">Produits CLOWN.ART</span>',
+       img="img/ref-clown-carnet.jpg", bp="0% 50%", cap='<span class="cap">Produits CLOWN.ART</span>',
        src="Opération du 26 novembre au 5 décembre 2026. Les ventes publicitaires font partie des ventes totales et ne s’y ajoutent pas. Chiffre d’affaires, et non bénéfice."),
   dict(logo="img/logo-bissap.png", lh=52, sector="Boisson · marque et boutique en ligne",
        title="Lancer une marque et la<br>rendre commandable en ligne.",
@@ -497,8 +497,7 @@ REAL = [("bralina-beg.jpg", "BEG SA — vêtements de travail"), ("bralina-ecuss
 realis = (SITE_NAV + '<div class="rl"><span class="ey">Réalisations</span><h3>Nos réalisations.</h3>'
           '<div class="chips"><span class="chip on">Tout</span><span class="chip">Entreprises</span><span class="chip">Clubs sportifs</span>'
           '<span class="chip">Associations</span><span class="chip">Particuliers</span></div>'
-          '<div class="rg">' + "".join(f'<div><i style="background-image:url(img/{im});background-size:cover;background-position:center"></i><span>{t}</span></div>' for im, t in REAL) + '</div></div>')
-realis = realis.replace("bralina-pompiers.jpg);background-size:cover;background-position:center", "bralina-pompiers.jpg);background-size:cover;background-position:50% 100%")
+          '<div class="rg">' + "".join(f'<div><i style="overflow:hidden"><img src="img/{im}" style="display:block;width:100%;height:100%;object-fit:cover;object-position:{"50% 80%" if "pompiers" in im else "50% 50%"}"></i><span>{t}</span></div>' for im, t in REAL) + '</div></div>')
 VIT = [("camera", "Vos réalisations", "De vraies références clients, classées par type de client : entreprises, clubs, associations."),
        ("construire", "Votre atelier", "Vos machines et votre production au Landeron : la preuve que tout est fait chez vous."),
        ("pinceau", "Vos techniques", "Broderie, impression, sublimation, flocage : ce qui convient à chaque projet."),
@@ -724,10 +723,10 @@ def case(d):
   <div class="csh" style="left:120px;top:190px;width:900px">{logo}<span class="pill g">{d["sector"]}</span></div>
   {T(d["title"], size=50, style="position:absolute;left:120px;top:270px;width:900px")}
   <div class="cblk" style="left:120px;top:430px;width:900px">{blk}</div>
-  <div class="cres {d.get("rv", "")}" style="left:120px;top:{d.get("rtop", 690)}px;width:900px">{res}</div>
-  <p class="cbr" style="left:120px;top:{d.get("btop", 858)}px;width:900px"><span>Pour Bralina</span>{d["bralina"]}</p>
+  <div class="cres {d.get("rv", "")}" style="left:120px;top:{d.get("rtop", 660)}px;width:900px">{res}</div>
+  <p class="cbr" style="left:120px;top:{d.get("btop", 792)}px;width:900px"><span>Pour Bralina</span>{d["bralina"]}</p>
   <div class="half-r" style="left:1080px;background-image:url({d["img"]});background-position:{d.get("bp", "50% 0%")};background-color:#EDEDEA">{d.get("cap", "")}</div>
-  <p class="csrc" style="left:120px;top:{d.get("stop", 960)}px;width:900px">{d["src"]}</p>
+  <p class="csrc" style="left:120px;top:{d.get("stop", 918)}px;width:900px">{d["src"]}</p>
   {foot("Nos références", right=880)}
 </section>'''
 for d in CASES:
@@ -823,7 +822,7 @@ BASKET = 300
 SCN = [(n, n * BASKET * 12) for n in (5, 10, 15, 20)]
 assert [v for _, v in SCN] == [18000, 36000, 54000, 72000]
 def chf(v): return f"{v:,}".replace(",", "’")
-HMAX = 430
+HMAX = 440
 bars = "".join(f'''<div class="bc{" on" if n == 10 else ""}"><span class="bv">CHF {chf(v)}.–</span><i style="height:{v/72000*HMAX:.0f}px"></i>
   <span class="bl"><b>{n} commandes</b>par mois × CHF {BASKET}.–</span></div>''' for n, v in SCN)
 P(f'''<section class="page">
@@ -837,7 +836,7 @@ P(f'''<section class="page">
   <div class="hl29" style="left:120px;top:590px;width:700px"><span class="k">Scénario intermédiaire</span><span class="v">CHF 36’000.–</span>
     <span class="c">de chiffre d’affaires annuel supplémentaire, avec 10 commandes de plus par mois.</span>
     <span class="c2">À ajouter aux 300 heures par an qu’économiseraient 100 commandes mensuelles traitées en ligne (page 13).</span></div>
-  <div class="bars29" style="left:940px;top:200px;width:860px;height:690px"><span class="kick" style="position:absolute;left:0;top:0">Chiffre d’affaires annuel supplémentaire</span>{bars}</div>
+  <div class="bars29" style="left:940px;top:200px;width:860px;height:610px"><span class="kick" style="position:absolute;left:0;top:0">Chiffre d’affaires annuel supplémentaire</span>{bars}</div>
   <p class="disc" style="left:940px;top:905px;width:860px">Simulations indicatives. Les volumes de commandes, le panier moyen et les économies de temps sont des hypothèses à adapter aux données réelles de Bralina. Le chiffre d’affaires ne correspond pas au bénéfice.</p>
   {foot("Votre investissement")}
 </section>''')
@@ -942,7 +941,7 @@ pages = [pg.replace("§TOC§", toc).replace("§PG§", f"{i+1:02d} / {TT}") for i
 CSS = "\n".join((HERE / f).read_text() for f in ("style.css", "v3.css", "v5.css", "v8.css"))
 body = "\n".join(pages)
 for ch in (":", ";", "?", "!", "%"):
-    body = re.sub(r"(?<=[^\s>]) " + re.escape(ch), " " + ch, body)
+    body = re.sub(r"(?<=[^\s>]) " + re.escape(ch), "\u202f" + ch, body)
 body = body.replace("CHF ", "CHF\u00a0")
 html = f'''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Contrast — Proposition commerciale · Bralina</title>
 <style>{CSS}</style></head><body>{body}</body></html>'''

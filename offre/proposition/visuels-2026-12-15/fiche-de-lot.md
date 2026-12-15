@@ -60,3 +60,27 @@ Retours : en attente.
 - 6 pages ajoutées (32 pages) : « Un potentiel commercial encore inexploité » (texte seul), « Une organisation qui doit suivre votre croissance » (image gen-commande + texte), ouverture « Faire de votre site internet un outil qui développe le chiffre d’affaires de Bralina » (déclaration), « Vendre davantage à vos clients actuels » (image gen-club + texte, option CHF 1’500.–), « Mesurer ce que votre site vous rapporte » (texte + indicateurs), « Un investissement pour les prochaines années de Bralina » (déclaration sur gen-fils).
 - Textes enrichis : p. 07 (ambition, présence en ligne), p. 09 (sponsoring → opportunité commerciale), boutique (devis conservé pour les projets complexes).
 - Aucune génération (0 crédit) : images du lot du 15.12 réutilisées.
+
+## V8 — 15.12.2026 (brief V8 de Diego, 33 pages)
+
+- Fichier : `Proposition_Bralina_Apercu_v8.pdf` (sources `build.v8.py`, `v8.css`). La V7 n'a pas été modifiée.
+- Fabrication : aucune génération, 0 crédit. Seuls des assets existants ont été réutilisés.
+- Nouveaux assets réels, copiés dans `img/` :
+  - `logo-masini.svg` (masini-groupe/assets) ;
+  - `ref-masini-site.jpg` (capture réelle de la page Chanélaz) ;
+  - `logo-clown.png` (logo officiel, version noire) ;
+  - `ref-clown-carnet.jpg` (photo produit officielle « Clown carnet 4 ») ;
+  - `logo-bissap.png` (212×104, à remplacer par un fichier vectoriel) ;
+  - `ref-bissap.jpg` (photo de la canette fournie par la marque).
+- Les images générées restent signalées comme « Image d'illustration » ou « Mise en situation illustrative ».
+- Page 04 : aucune photo de bureau réelle n'existe. Elle est remplacée par un panneau typographique.
+- Preuves retenues :
+  - Contrast : « 50+ projets » (site en ligne) et « CHF 1 M+ de budget géré » (présentation de direction du 02.10.2026). Le ×3,2 médian est retiré, faute de calcul.
+  - Masini : 10–15 → 30+ demandes par mois via le site, en 3 mois. Le « 4 h/semaine » est retiré, faute de mesure.
+  - CLOWN.ART : chiffres agrégés seulement (120+ commandes, 6'000 €+ TTC, ≈ ×3 selon Meta), car l'accord du client n'a pas été trouvé.
+  - Bissap : présenté de façon qualitative. Les chiffres 50+ points de vente, ROAS 4 et 1re position Google ne sont pas sourcés.
+- Rendu Aperçu :
+  - Apple affichait mal les vignettes en `background-image` de la page 16 (zoom, image retournée). Elles sont passées en `<img>` avec `object-fit`.
+  - La classe `.sh` entrait en conflit avec la v3 ; renommée.
+  - Les espaces fines (U+202F) avant `: ; ? ! %` sont maintenant réellement appliquées. Elles manquaient déjà dans la V7.
+- Retour client : en attente.
