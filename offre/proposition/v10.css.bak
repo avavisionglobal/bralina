@@ -14,3 +14,10 @@
 .lg9 img{display:block;width:auto;max-width:180px;object-fit:contain}
 .end33 .ct{align-items:flex-start;text-align:left}
 .me10{margin-top:26px;padding-top:22px;border-top:1px solid #0A0A0A}.me10 .kick{display:block;margin-bottom:14px;color:#0A0A0A}.me10 b{color:#0A0A0A;font-weight:600}
+.opt10{position:absolute;left:64px;right:64px;top:628px;display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.22)}
+.opt10 .k{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#A8A8A8;padding:18px 0 8px}
+.opt10>div{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.opt10 span{display:flex;flex-direction:column;gap:4px;font-size:19px;color:#fff}
+.opt10 b{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:19px;font-weight:600;color:#fff;white-space:nowrap}
+.opt10 em{font-style:normal;font-size:14px;font-weight:400;color:#A8A8A8}
+.opt10 em.fr{color:#fff;font-weight:500}

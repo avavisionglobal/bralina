@@ -102,3 +102,8 @@ Retours : en attente.
 - Pages d'ouverture : sommaire de section retiré, seuls numéro, titre et phrase d'introduction restent. Bandeau « Ils nous font confiance » conservé.
 - Rendu Aperçu contrôlé sur les 39 pages. Aucune génération, 0 crédit. V9 conservée.
 - Ajout (même jour) en page 2 : encadré « Un milieu que je connais » — Diego a été vendeur deux ans dans un magasin de sport partenaire de Bralina (nom du magasin non cité, à confirmer).
+- Retours Diego (même jour) : retrait de « je sais ce qu’il peut changer pour Bralina » (p. 2) et des trois lignes de source sous les références ; « Trois mois d’accompagnement offerts » et « Transformer un partenariat avec un club » déplacées juste après « Ce que comprend ton projet » (pages 35 et 36, section 07).
+- Prix (Diego) : DA 2’500.–, configurateur 1’500.–, total 13’450.–, acomptes 2 × 6’725.–. PrestaShop retiré partout. Page « partenariat club » supprimée. 38 pages.
+- Options regroupées sur la page du prix (boutique club duplicable CHF 1’500.–, maintenance CHF 1’200.–/an) ; connexion fournisseurs retirée (option et mention page 22) ; page Options supprimée. 37 pages.
+- Maintenance : CHF 800.– par année, offerte avec un contrat mensuel de suivi marketing (Diego).
+- Délai 6 semaines (titre, planning S1–S6, page conditions). Paragraphe « Non compris » retiré (Diego).

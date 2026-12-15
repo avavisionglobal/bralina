@@ -1,5 +1,5 @@
 # Proposition Contrast × Bralina — v8 (15.12.2026) : 33 pages, brief V8 de Diego (persuasion commerciale, simulations, études de cas). : date, pages Bralina (réalisations, aujourd’hui/demain, apports), téléphone p10
-# Texte : architecture V2 validée par Diego le 15.12.2026 (23 pages, forfait CHF 14’250.–).
+# Texte : architecture V2 validée par Diego le 15.12.2026 (23 pages, forfait CHF 13’450.–).
 # DA : v4 (palette neutre noir/blanc/gris, Space Mono pour les libellés, blocs arrondis), structure inspirée de
 # Tribal Worldwide et R/West. Photos : atelier Bralina (bralina.ch), lot Higgsfield visuels-2026-12-15 (fiche-de-lot.md),
 # bureau Kuia (gabarit 14.12). Textes, logos, chiffres, cartes et maquettes composés ici, jamais générés.
@@ -261,7 +261,7 @@ P(f'''<section class="page">
     <p>Ce sont ces trois questions qui ont guidé notre réflexion.</p>
     <p>Nous avons imaginé une plateforme capable de devenir à la fois un nouveau canal de vente, une vitrine de ton expertise et un véritable outil de travail pour ton entreprise.</p>
     <p>Notre ambition est que cet investissement contribue durablement au chiffre d’affaires de Bralina et te permette de consacrer davantage de temps à ton métier.</p>
-    <div class="me10"><span class="kick" style="position:static">Un milieu que je connais</span><p>Pendant deux ans, j’ai travaillé comme vendeur dans un magasin de sport partenaire de Bralina. J’ai vu de l’intérieur comment se passent les commandes des clubs, ce qu’attendent leurs dirigeants et ce que demande l’équipement d’une équipe ou d’une entreprise.</p><p><b>C’est pour cela que ce projet me parle autant. Il est concret, il touche à un domaine que j’ai toujours aimé, et je sais ce qu’il peut changer pour Bralina.</b></p></div>
+    <div class="me10"><span class="kick" style="position:static">Un milieu que je connais</span><p>Pendant deux ans, j’ai travaillé comme vendeur dans un magasin de sport partenaire de Bralina. J’ai vu de l’intérieur comment se passent les commandes des clubs, ce qu’attendent leurs dirigeants et ce que demande l’équipement d’une équipe ou d’une entreprise.</p><p><b>C’est pour cela que ce projet me parle autant. Il est concret et il touche à un domaine que j’ai toujours aimé.</b></p></div>
   </div>
   {foot("Introduction")}
 </section>''')
@@ -564,7 +564,7 @@ P(f'''<section class="page">
   <div class="cks two" style="left:120px;top:630px;width:780px">{feat}</div>
   <p class="pull7" style="left:120px;top:850px;width:760px;font-size:24px">Tu augmentes ta capacité à recevoir des commandes sans étendre tes horaires d’ouverture.</p>
   {browser(940, 170, 948, 740, shop, "bralina.ch/boutique/vetements-de-travail")}
-  <span class="mq" style="left:940px;top:935px">Maquette indicative · articles dessinés · boutique PrestaShop</span>
+  <span class="mq" style="left:940px;top:935px">Maquette indicative · articles dessinés</span>
   {foot("Notre proposition", right=1000)}
 </section>''')
 
@@ -635,7 +635,6 @@ P(f'''<section class="page">
   {T("Moins d’e-mails.<br>Plus de temps pour<br>ton atelier.", size=56, style="position:absolute;left:120px;top:200px;width:800px")}
   <div class="cmp19" style="left:120px;top:420px;width:800px"><div class="h"><span>Aujourd’hui</span><span></span><span>Avec la nouvelle plateforme</span></div>{cmp_}</div>
   <p class="stmt" style="left:120px;top:812px;width:800px;font-size:22px">L’objectif : permettre à Bralina de traiter davantage de commandes avec une organisation plus efficace.</p>
-  <p class="note3" style="left:120px;top:900px;width:800px;font-size:15px">La connexion automatique aux catalogues et aux stocks de tes fournisseurs reste une option, soumise à une étude technique.</p>
   {browser(990, 170, 898, 740, admin, "bralina.ch/admin")}
   <span class="mq" style="left:990px;top:935px">Maquette indicative · données fictives</span>
   {foot("Notre proposition", right=960)}
@@ -751,7 +750,6 @@ def case(d, i=1):
   <div class="cres {d.get("rv", "")}" style="left:120px;top:{d.get("rtop", 660)}px;width:900px">{res}</div>
   <p class="cbr" style="left:120px;top:{d.get("btop", 792)}px;width:900px"><span>Pour Bralina</span>{d["bralina"]}</p>
   <div class="half-r" style="left:1080px;background-image:url({d["img"]});background-position:{d.get("bp", "50% 0%")};background-color:#EDEDEA">{d.get("cap", "")}</div>
-  <p class="csrc" style="left:120px;top:{d.get("stop", 918)}px;width:900px">{d["src"]}</p>
   {foot("Nos références", right=880)}
 </section>'''
 for i, d in enumerate(CASES, 1):
@@ -759,7 +757,7 @@ for i, d in enumerate(CASES, 1):
 
 # 26 Trois mois offerts
 SEC["Ton accompagnement"] = len(pages) + 1
-P(opener("06", "Ton accompagnement", "Ton<br>accompagnement.", "Comment nous travaillons avec toi : la méthode, le calendrier de réalisation et les trois mois qui suivent la mise en ligne."))
+P(opener("06", "Ton accompagnement", "Ton<br>accompagnement.", "Comment nous travaillons avec toi : les étapes du projet et le calendrier de réalisation."))
 ACC = ["Une stratégie de lancement adaptée à ta clientèle.", "Les premières actions de communication auprès de tes clients et partenaires.",
        "L’analyse des visites, des demandes et des commandes.", "Des recommandations concrètes pour améliorer tes ventes.", "Un bilan complet après trois mois."]
 acc = "".join(f'<div class="ck">{ico("check", 22, "#0A0A0A", 1.8)}<span>{a}</span></div>' for a in ACC)
@@ -810,31 +808,32 @@ P(f'''<section class="page">
   {foot("Ton accompagnement")}
 </section>''')
 
-# 28 Calendrier
-TASKS = [("Cadrage et organisation", 1, 2, 0), ("Design et validation des maquettes", 3, 4, 0),
-         ("Développement du site vitrine", 5, 7, 1), ("Développement de la boutique", 5, 9, 1),
-         ("Intégration du configurateur", 7, 10, 1), ("Traductions et référencement", 9, 11, 1),
-         ("Tests et formation", 11, 11, 2), ("Mise en ligne", 12, 12, 2), ("Accompagnement marketing offert", 13, 15, 3)]
-COLS = [f"S{i}" for i in range(1, 13)] + ["M1", "M2", "M3"]
-gx, cw, GAPX = 740, 70, 24
-colx = lambda i: gx + i * cw + (GAPX if i >= 12 else 0)
-g = f'<div class="after" style="left:{colx(12)}px;width:{3*cw}px"></div><span class="afl" style="left:{colx(12)}px;width:{3*cw}px">Après la mise en ligne</span>'
+# 28 Calendrier — 6 semaines (décision de Diego, 15.12.2026)
+TASKS = [("Cadrage et organisation", 1, 1, 0), ("Design et validation des maquettes", 2, 2, 0),
+         ("Développement du site vitrine", 3, 4, 1), ("Développement de la boutique", 3, 5, 1),
+         ("Intégration du configurateur", 4, 5, 1), ("Traductions et référencement", 5, 5, 1),
+         ("Tests et formation", 6, 6, 2), ("Mise en ligne", 6, 6, 2), ("Accompagnement marketing offert", 7, 9, 3)]
+COLS = [f"S{i}" for i in range(1, 7)] + ["M1", "M2", "M3"]
+gx, WK, MW, GAPX = 740, 140, 70, 24
+colx = lambda i: gx + i * WK if i < 6 else gx + 6 * WK + GAPX + (i - 6) * MW
+colw = lambda i: WK if i < 6 else MW
+g = f'<div class="after" style="left:{colx(6)}px;width:{3*MW}px"></div><span class="afl" style="left:{colx(6)}px;width:{3*MW}px">Après la mise en ligne</span>'
 for i, c in enumerate(COLS):
-    g += f'<div class="wk3" style="left:{colx(i):.0f}px;width:{cw}px">{c}</div>'
-for i in range(13):
-    g += f'<div class="vl3" style="left:{gx + i*cw:.0f}px"></div>'
-for k, (t, s, e, p) in enumerate(TASKS):
+    g += f'<div class="wk3" style="left:{colx(i):.0f}px;width:{colw(i)}px">{c}</div>'
+for i in range(7):
+    g += f'<div class="vl3" style="left:{gx + i*WK:.0f}px"></div>'
+for k, (t, s_, e, p_) in enumerate(TASKS):
     y = 410 + k * 52
     g += f'<div class="tl3" style="top:{y-3}px">{t}</div>'
-    g += f'<div class="br3 p{p}" style="top:{y}px;left:{colx(s-1) + 4:.0f}px;width:{(e-s+1)*cw - 8:.0f}px"></div>'
+    g += f'<div class="br3 p{p_}" style="top:{y}px;left:{colx(s_-1) + 4:.0f}px;width:{colx(e-1) + colw(e-1) - colx(s_-1) - 8:.0f}px"></div>'
 ym = 410 + len(TASKS) * 52 + 4
-for w, lab in [(4, "Maquettes validées"), (12, "Mise en ligne"), (15, "Bilan à 3 mois")]:
-    xx = colx(w - 1) + cw
+for w, lab in [(2, "Maquettes validées"), (6, "Mise en ligne"), (9, "Bilan à 3 mois")]:
+    xx = colx(w - 1) + colw(w - 1)
     g += f'<div class="ml3" style="left:{xx - 11:.0f}px;top:{ym}px"></div><div class="mlt" style="left:{xx - 90:.0f}px;top:{ym+28}px">{lab}</div>'
 P(f'''<section class="page">
   {mark()}
   {kick("06", "Ton accompagnement")}
-  {T("Douze semaines pour<br>donner vie à ton projet.", size=64, style="position:absolute;left:120px;top:200px;width:900px")}
+  {T("Six semaines pour<br>donner vie à ton projet.", size=64, style="position:absolute;left:120px;top:200px;width:900px")}
   <p class="lead3" style="position:absolute;left:1100px;top:214px;width:700px;font-size:20px">Le calendrier définitif sera fixé au démarrage, selon la disponibilité de tes contenus et des données de tes fournisseurs. Les trois mois d’accompagnement commencent à la mise en ligne.</p>
   {g}
   <div class="lg3 h" style="left:120px;top:{ym+4}px"><span><i class="p0"></i>Cadrer et concevoir</span><span><i class="p1"></i>Développer</span><span><i class="p2"></i>Tester et lancer</span><span><i class="p3"></i>Accompagner</span></div>
@@ -870,15 +869,15 @@ P(f'''<section class="page">
 
 # 30 Détail de l'offre
 COST = [("Cadrage et architecture", "Organisation du catalogue, parcours et règles commerciales", "750.–"),
-        ("Direction artistique et expérience utilisateur", "Univers graphique et maquettes personnalisées", "1’800.–"),
+        ("Direction artistique et expérience utilisateur", "Univers graphique et maquettes personnalisées", "2’500.–"),
         ("Création du site vitrine", "Atelier, techniques, réalisations et demande de devis", "1’500.–"),
-        ("Développement de la boutique e-commerce PrestaShop", "Catalogue, paiements, comptes clients et administration", "4’500.–"),
-        ("Intégration et adaptation du configurateur textile", "Logo, emplacement, aperçu et calcul du prix", "3’000.–"),
+        ("Développement de la boutique en ligne", "Catalogue, paiements, comptes clients et administration", "4’500.–"),
+        ("Intégration et adaptation du configurateur textile", "Logo, emplacement, aperçu et calcul du prix", "1’500.–"),
         ("Référencement et mesure des performances", "Pages optimisées pour Google et tableau de bord", "1’200.–"),
         ("Déploiement multilingue", "Français, allemand et anglais", "1’500.–")]
-assert sum(int(m.replace("’", "").replace(".–", "")) for _, _, m in COST) == 14250
+assert sum(int(m.replace("’", "").replace(".–", "")) for _, _, m in COST) == 13450
 crows = "".join(f'<div class="cr3"><span class="n">0{k+1}</span><span><b>{a}</b><em>{b}</em></span><span class="a">{m}</span></div>' for k, (a, b, m) in enumerate(COST))
-crows += '<div class="cr3 tt"><span></span><span><b>Investissement total</b></span><span class="a">14’250.–</span></div>'
+crows += '<div class="cr3 tt"><span></span><span><b>Investissement total</b></span><span class="a">13’450.–</span></div>'
 INC = ["Tests et mise en production.", "Formation de ton équipe.", "Guide d’utilisation.",
        "Stratégie marketing de lancement offerte.", "Trois mois d’accompagnement marketing offerts."]
 inc = "".join(f'<div>{ico("check", 20, "#FFFFFF", 1.8)}<span>{a}</span></div>' for a in INC)
@@ -888,8 +887,9 @@ P(f'''<section class="page">
   {T("Ce que comprend ton projet.", size=60, style="position:absolute;left:120px;top:200px;width:1100px")}
   <div class="cost3" style="left:120px;top:310px;width:1000px"><div class="ch3"><span>N°</span><span>Prestation</span><span>CHF</span></div>{crows}</div>
   <div class="panel3" style="left:1240px">
-    <div class="tot"><span class="k">Investissement total</span><span class="v">CHF 14’250.–</span></div>
-    <div class="inc" style="top:400px"><span class="k">Également compris</span>{inc}</div>
+    <div class="tot"><span class="k">Investissement total</span><span class="v">CHF 13’450.–</span></div>
+    <div class="inc" style="top:310px"><span class="k">Également compris</span>{inc}</div>
+    <div class="opt10"><span class="k">En option</span><div><span>Boutique dédiée à un club<em>Modèle duplicable pour chaque club partenaire</em></span><b>CHF 1’500.–</b></div><div><span>Maintenance et assistance<em>Mises à jour, sécurité, sauvegardes et assistance</em><em class="fr">Offerte avec un contrat mensuel de suivi marketing</em></span><b>CHF 800.–<em>par année</em></b></div></div>
     <p class="pn30">Le configurateur repose sur l’intégration et l’adaptation d’une solution existante, dont la faisabilité sera confirmée avant la signature. Le catalogue initial comprend les collections choisies lors du cadrage, à partir des données fournisseurs exploitables.</p>
   </div>
   {foot("Ton investissement", right=800)}
@@ -899,7 +899,7 @@ P(f'''<section class="page">
 EVO = [("Boutique dédiée aux clubs", "CHF 1’500.– · option", "Une boutique aux couleurs d’un club partenaire : chaque membre y commande et paie ses équipements, avec son nom et son numéro.",
         "Un modèle réutilisable pour tes prochains partenariats sportifs.", None),
        ("Connexion aux fournisseurs", "Sur devis · selon faisabilité", "Mise à jour automatique des produits, des tarifs et des disponibilités depuis les catalogues de tes fournisseurs, lorsque ceux-ci le permettent.", "Une étude technique précède toute offre.", None),
-       ("Maintenance et assistance", "CHF 1’200.– par année", "", "", ["Mises à jour de PrestaShop et des modules.", "Correctifs de sécurité.", "Contrôle des sauvegardes.",
+       ("Maintenance et assistance", "CHF 1’200.– par année", "", "", ["Mises à jour de la plateforme et des modules.", "Correctifs de sécurité.", "Contrôle des sauvegardes.",
         "Surveillance du fonctionnement de la boutique.", "Assistance pour les questions d’utilisation et les anomalies.", "Hors nouveaux développements, facturés sur devis."])]
 EVI = ["construire", "lien", "bouclier"]
 def evo(k, t, pz, d, d2, lst):
@@ -912,7 +912,7 @@ P(f'''<section class="page">
   {mark()}
   {kick("07", "Ton investissement")}
   {T("Options et maintenance.", size=64, style="position:absolute;left:120px;top:200px;width:1000px")}
-  <p class="lead3" style="position:absolute;left:1100px;top:214px;width:700px;font-size:21px">Ces postes ne font pas partie du forfait de CHF 14’250.–. Tu pourras les ajouter au lancement ou plus tard, selon tes besoins.</p>
+  <p class="lead3" style="position:absolute;left:1100px;top:214px;width:700px;font-size:21px">Ces postes ne font pas partie du forfait de CHF 13’450.–. Tu pourras les ajouter au lancement ou plus tard, selon tes besoins.</p>
   <div class="evs" style="top:380px">{"".join(evo(k, *e) for k, e in enumerate(EVO))}</div>
   {foot("Ton investissement")}
 </section>''')
@@ -923,11 +923,11 @@ P(f'''<section class="page ink">
   {mark(True)}
   {kick("07", "Ton investissement", dark=True)}
   {T("Ton investissement.", dark=True, size=44, style="position:absolute;left:120px;top:200px")}
-  <div class="hero22"><span class="v">CHF 14’250.–</span><span class="c">Pour la réalisation de ta plateforme complète. Montant hors TVA.</span></div>
+  <div class="hero22"><span class="v">CHF 13’450.–</span><span class="c">Pour la réalisation de ta plateforme complète. Montant hors TVA.</span></div>
   <div class="facts3" style="left:120px;top:500px;width:1060px">
-    <div><span class="v">50 %</span><b>À la commande</b><span class="c">CHF 7’125.–</span></div>
-    <div><span class="v">50 %</span><b>À la mise en ligne</b><span class="c">CHF 7’125.–</span></div>
-    <div><span class="v">12 semaines</span><b>Délai prévisionnel</b><span class="c">Dès le démarrage</span></div>
+    <div><span class="v">50 %</span><b>À la commande</b><span class="c">CHF 6’725.–</span></div>
+    <div><span class="v">50 %</span><b>À la mise en ligne</b><span class="c">CHF 6’725.–</span></div>
+    <div><span class="v">6 semaines</span><b>Délai prévisionnel</b><span class="c">Dès le démarrage</span></div>
   </div>
   <span class="kick dk" style="left:120px;top:705px">Les prochaines étapes</span>
   <div class="next3" style="left:120px;top:735px;width:1060px">
@@ -935,7 +935,6 @@ P(f'''<section class="page ink">
     <div><span>02</span>Atelier de cadrage et confirmation du configurateur.</div>
     <div><span>03</span>Démarrage de la réalisation de ta plateforme.</div>
   </div>
-  <p class="fine" style="left:120px;top:905px;width:1060px">Non compris : hébergement, nom de domaine, frais de transaction, licences payantes éventuelles, production photographique et développements complémentaires. PrestaShop ne prélève aucune commission sur tes ventes ; les prestataires de paiement (carte, TWINT) appliquent leurs propres frais. Aucun travail supplémentaire n’est engagé sans ton accord.</p>
   {foot("Ton investissement", dark=True, right=740, num=True)}
 </section>''')
 
@@ -959,8 +958,22 @@ P(f'''<section class="page ink">
 </section>''')
 
 # ---------- assemblage ----------
+# v10 : l'accompagnement offert et le partenariat club viennent juste après la présentation du prix (demande de Diego, 15.12.2026).
+def _take(marker):
+    i = next(k for k, pg in enumerate(pages) if marker in pg)
+    return pages.pop(i)
+_club = _take("Transformer un partenariat<br>avec un club")
+_acc = _take("Trois mois<br>d’accompagnement offerts.")
+for a, b in (("<b>04</b>Notre proposition", "<b>07</b>Ton investissement"), ("<b>06</b>Ton accompagnement", "<b>07</b>Ton investissement"),
+             (">Notre proposition<", ">Ton investissement<"), (">Ton accompagnement<", ">Ton investissement<")):
+    _club, _acc = _club.replace(a, b), _acc.replace(a, b)
+_take("Options et maintenance.")  # options regroupées sur la page du prix (Diego, 15.12.2026)
+_ip = next(k for k, pg in enumerate(pages) if "Ce que comprend ton projet." in pg)
+pages[_ip + 1:_ip + 1] = [_acc]  # page club retirée (Diego, 15.12.2026) : l’option club figure dans « Options et maintenance »
+for _k, _s in enumerate(SECTIONS):
+    SEC[_s] = next(i + 1 for i, pg in enumerate(pages) if f'<span class="nb9">0{_k + 2}</span>' in pg)
 TT = len(pages)
-assert TT == 39, TT
+assert TT == 37, TT
 toc = "".join(f'<div class="toc-r"><span class="n">0{i+2}</span><span class="tt">{s}</span><span class="p">{SEC[s]:02d}</span></div>' for i, s in enumerate(SECTIONS))
 pages = [pg.replace("§TOC§", toc).replace("§PG§", f"{i+1:02d} / {TT}") for i, pg in enumerate(pages)]
 CSS = "\n".join((HERE / f).read_text() for f in ("style.css", "v3.css", "v5.css", "v8.css", "v9.css"))

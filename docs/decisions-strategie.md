@@ -2,6 +2,15 @@
 
 Format : date, décision, raison, remplace, statut, source. Entrée la plus récente en haut.
 
+## 15.12.2026 — Forfait ramené à CHF 13’450.– et PrestaShop retiré du document
+
+- **Décision** : direction artistique et expérience utilisateur à CHF 2’500.– (au lieu de 1’800.–) ; intégration et adaptation du configurateur textile à CHF 1’500.– (au lieu de 3’000.–). Total CHF 13’450.– hors TVA, payé 50 % à la commande et 50 % à la mise en ligne (CHF 6’725.– chacun). Options inchangées : boutique de club CHF 1’500.–, connexion fournisseurs sur devis, maintenance CHF 1’200.– par année. Le nom PrestaShop n’apparaît plus dans la proposition. La page « Transformer un partenariat avec un club » est retirée ; l’accompagnement offert est présenté juste après le prix.
+- **Raison** : décision de Diego ; le client n’a pas besoin de connaître la technologie utilisée.
+- **Remplace** : forfait de CHF 14’250.– (entrée « Architecture V2 » ci-dessous), qui a toujours sept postes.
+- **Statut** : appliqué dans le PDF v10 (38 pages, `offre/proposition/`). Choix technique interne inchangé.
+- **Complément (même jour)** : connexion aux fournisseurs retirée de l’offre. Boutique de club (modèle duplicable, CHF 1’500.–) et maintenance (CHF 1’200.– par année) présentées en option sur la page du prix ; page « Options et maintenance » supprimée. PDF v10 : 37 pages. Maintenance ramenée à CHF 800.– par année, offerte avec un contrat mensuel de suivi marketing (décision de Diego). Délai prévisionnel ramené de 12 à 6 semaines (planning refait). Paragraphe « Non compris » (hébergement, domaine, frais de transaction, licences, photos, développements complémentaires) retiré du PDF à la demande de Diego : ces exclusions sont à reprendre dans le contrat.
+- **Source** : retours de Diego du 15.12.2026 sur la v10.
+
 ## 15.12.2026 — Tutoiement de Samuel et proposition sans formule de lettre
 
 - **Décision** : la proposition tutoie Samuel. Plus de « Bonjour Samuel », de lieu et date, ni de signature de Diego avec son nom ; les pages d'ouverture de section ne gardent que le titre et une phrase d'introduction. Les textes des maquettes du site (lus par les clients de Bralina) restent au vouvoiement.
