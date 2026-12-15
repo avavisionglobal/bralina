@@ -107,3 +107,4 @@ Retours : en attente.
 - Options regroupées sur la page du prix (boutique club duplicable CHF 1’500.–, maintenance CHF 1’200.–/an) ; connexion fournisseurs retirée (option et mention page 22) ; page Options supprimée. 37 pages.
 - Maintenance : CHF 800.– par année, offerte avec un contrat mensuel de suivi marketing (Diego).
 - Délai 6 semaines (titre, planning S1–S6, page conditions). Paragraphe « Non compris » retiré (Diego).
+- Brouillon Gmail créé le 15.12.2026 (id r1186279029927809420, à info@bralina.ch, non envoyé) avec Proposition_Contrast_Bralina_envoi.pdf : même contenu que la v10, images recompressées (5,7 Mo, limite 10 Mo), contrôlé dans Aperçu.
