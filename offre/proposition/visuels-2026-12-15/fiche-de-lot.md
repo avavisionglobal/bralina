@@ -53,3 +53,10 @@ Retours : en attente.
   - text-wrap : balance sur les titres, pretty sur les textes.
   - Navigateurs des maquettes (p. 12 à 15) recadrés dans la page (ils débordaient à droite et coupaient produits et photos).
   - Contrôle désormais fait avec le moteur d'Apple (sips), en plus de poppler.
+
+## v7 · 15.12.2026 — plus d'explication, pages de texte
+- Retour Diego sur v6 : « ne pas avoir peur » des grandes pages de texte comme dans les références, expliquer davantage ce qu'on a compris et ce que le site apporte, s'inspirer du travail de Codex. Enregistré.
+- Source du texte : analyse Codex du 15.12.2026 (session `~/.codex/sessions/2026/12/15/rollout-2026-12-15T13-46-49-…`), sections « Ce que nous avons compris » 01–05, « Notre proposition » 01–08 et conclusion commerciale, adaptées.
+- 6 pages ajoutées (32 pages) : « Un potentiel commercial encore inexploité » (texte seul), « Une organisation qui doit suivre votre croissance » (image gen-commande + texte), ouverture « Faire de votre site internet un outil qui développe le chiffre d’affaires de Bralina » (déclaration), « Vendre davantage à vos clients actuels » (image gen-club + texte, option CHF 1’500.–), « Mesurer ce que votre site vous rapporte » (texte + indicateurs), « Un investissement pour les prochaines années de Bralina » (déclaration sur gen-fils).
+- Textes enrichis : p. 07 (ambition, présence en ligne), p. 09 (sponsoring → opportunité commerciale), boutique (devis conservé pour les projets complexes).
+- Aucune génération (0 crédit) : images du lot du 15.12 réutilisées.

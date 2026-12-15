@@ -1,4 +1,4 @@
-# Proposition Contrast × Bralina — v6 (15.12.2026) : date, pages Bralina (réalisations, aujourd’hui/demain, apports), téléphone p10
+# Proposition Contrast × Bralina — v7 (15.12.2026) : pages de texte (compris, potentiel, organisation, clubs, mesure, résumé) d’après l’analyse Codex du 15.12 ; : date, pages Bralina (réalisations, aujourd’hui/demain, apports), téléphone p10
 # Texte : architecture V2 validée par Diego le 15.12.2026 (23 pages, forfait CHF 14’250.–).
 # DA : v4 (palette neutre noir/blanc/gris, Space Mono pour les libellés, blocs arrondis), structure inspirée de
 # Tribal Worldwide et R/West. Photos : atelier Bralina (bralina.ch), lot Higgsfield visuels-2026-12-15 (fiche-de-lot.md),
@@ -105,6 +105,50 @@ SITE_NAV = ('<div class="sn">' + LOGO_B + '<span>Boutique</span><span>Personnali
 SW = ["#1F2A44", "#111111", "#F4F4F2", "#B3202A", "#2E4A3B", "#5B5F66"]
 def swatches(cols, size=14):
     return '<span class="sws">' + "".join(f'<i style="background:{c};width:{size}px;height:{size}px"></i>' for c in cols) + '</span>'
+
+
+# ---------- gabarits éditoriaux (pages de texte, image + texte, déclaration) ----------
+def edito(sec_n, sec, title, lead, paras, pull=None, tsize=70, cols=True):
+    body = "".join(f"<p>{x}</p>" for x in paras)
+    pl = f'<p class="pull7" style="left:120px;bottom:170px;width:620px">{pull}</p>' if pull else ""
+    return f"""<section class="page">
+  {mark()}
+  {kick(sec_n, sec)}
+  {T(title, size=tsize, style="position:absolute;left:120px;top:200px;width:700px")}
+  {pl}
+  <div class="ed7" style="left:900px;top:210px;width:900px"><p class="lead7">{lead}</p><div class="{"c2" if cols else "c1"}">{body}</div></div>
+  {foot(sec)}
+</section>"""
+
+def imgtext(sec_n, sec, img, title, paras, items=None, pull=None, bp="50% 50%", tsize=62, dark=False):
+    body = "".join(f"<p>{x}</p>" for x in paras)
+    li = ""
+    if items:
+        li = '<div class="it7">' + "".join(f'<div>{ico("check", 20, "#FFFFFF" if dark else "#0A0A0A", 1.8)}<span>{x}</span></div>' for x in items) + "</div>"
+    pl = f'<p class="pull7 in">{pull}</p>' if pull else ""
+    return f"""<section class="page{" ink" if dark else ""}">
+  <div class="half-l" style="width:820px;background-image:url(img/{img});background-position:{bp}"></div>
+  {mark(dark, left=960)}
+  {kick(sec_n, sec, left=960, dark=dark)}
+  <div class="it7w{" dk" if dark else ""}" style="left:960px;top:200px;width:840px">
+    {T(title, dark=dark, size=tsize)}
+    <div class="bd7">{body}</div>{li}{pl}
+  </div>
+  {foot(sec, dark=dark, left=960)}
+</section>"""
+
+def statement(sec_n, sec, title, big, paras, dark=True, img=None):
+    body = "".join(f"<p>{x}</p>" for x in paras)
+    bg = f'<div class="bleed" style="background-image:url(img/{img})"></div><div class="veil7"></div>' if img else ""
+    return f"""<section class="page{" ink" if dark else ""}">
+  {bg}
+  {mark(dark)}
+  {kick(sec_n, sec, dark=dark)}
+  <span class="kick{" dk" if dark else ""}" style="left:120px;top:250px">{title}</span>
+  <p class="big7{" dk" if dark else ""}">{big}</p>
+  <div class="st7{" dk" if dark else ""}">{body}</div>
+  {foot(sec, dark=dark)}
+</section>"""
 
 # =====================================================================================
 # 01 Couverture
@@ -217,10 +261,10 @@ P(f'''<section class="page">
   {T("Un savoir-faire reconnu.<br>De nouvelles ambitions.", size=68, style="position:absolute;left:120px;top:200px;width:900px")}
   <div class="body3 sm" style="left:120px;top:390px;width:800px">
     <p>Au fil des années, Bralina a développé une expertise dans la personnalisation textile auprès des entreprises, des clubs sportifs, des associations et des particuliers.</p>
-    <p>Votre atelier, votre réseau et la qualité de vos réalisations vous ont permis de construire une clientèle fidèle.</p>
-    <p><b>Aujourd’hui, vous souhaitez franchir une nouvelle étape dans le développement de votre entreprise.</b></p>
+    <p>Votre savoir-faire, votre réseau et la qualité de vos réalisations constituent aujourd’hui de véritables forces commerciales.</p>
+    <p><b>Votre ambition est désormais de poursuivre cette croissance, dans le canton de Neuchâtel et dans de nouvelles régions de Suisse. Pour y parvenir, votre présence en ligne doit prendre une plus grande place dans votre développement commercial.</b></p>
   </div>
-  <div class="cks" style="left:120px;top:690px;width:800px">{amb}</div>
+  <div class="cks" style="left:120px;top:720px;width:800px">{amb}</div>
   <div class="half-r" style="left:1080px;background-image:url(img/bralina-production.jpg);background-position:50% 50%"><span class="cap">L’atelier Bralina, au Landeron</span></div>
   {foot("Ce que nous avons compris", right=900)}
 </section>''')
@@ -264,13 +308,30 @@ P(f'''<section class="page">
     <p>Intéressé par vos prestations, il sort son téléphone et recherche votre entreprise sur Google.</p>
     <p class="q">Que découvre-t-il à ce moment-là ?</p>
     <p>Votre site internet constitue souvent le premier contact avec un futur client. Il doit immédiatement refléter votre professionnalisme, présenter vos réalisations et permettre à cette personne de concrétiser son projet.</p>
-    <p>Les investissements que vous réalisez déjà dans votre visibilité et vos partenariats méritent d’être pleinement exploités.</p>
+    <p><b>Vous investissez déjà dans votre notoriété grâce à vos partenariats et à votre sponsoring. Chaque investissement dans votre visibilité devrait pouvoir se prolonger par une opportunité commerciale.</b></p>
   </div>
   <div class="half-r" style="left:900px;background-image:url(img/gen-terrain-bralina.jpg);background-position:48% 50%"></div>
   <div style="position:absolute;left:1560px;top:400px;z-index:3">{phone8}</div>
   {foot("Ce que nous avons compris", right=1080)}
 </section>''')
 
+
+# 08c Un potentiel commercial encore inexploité (page de texte)
+P(edito("03", "Ce que nous avons compris", "Un potentiel<br>commercial encore<br>inexploité.",
+  "Aujourd’hui, une grande partie de votre développement repose sur votre réseau, le bouche-à-oreille et les relations construites au fil des années.",
+  ["C’est une force. C’est aussi une limite : votre croissance dépend des personnes qui vous connaissent déjà.",
+   "Pendant ce temps, des entreprises, des clubs et des particuliers recherchent chaque jour sur internet un fournisseur capable de broder, d’imprimer ou de personnaliser leurs textiles.",
+   "Ils tapent « vêtements de travail personnalisés », « maillots de club brodés » ou « écussons sur mesure », à Neuchâtel, à Berne ou à Lausanne. Ils comparent les sites qu’ils trouvent, puis contactent ceux qui leur inspirent confiance.",
+   "Être visible sur ces recherches, et dans leur langue, vous permet d’aller chercher cette clientèle indépendamment de votre réseau actuel."],
+  pull="Ces clients potentiels ne connaissent pas encore Bralina."))
+
+# 08d Une organisation qui doit accompagner votre croissance (image + texte)
+P(imgtext("03", "Ce que nous avons compris", "gen-commande.jpg", "Une organisation<br>qui doit suivre<br>votre croissance.",
+  ["Aujourd’hui, le traitement des demandes et des commandes passe surtout par le téléphone et l’e-mail. Chaque commande mobilise votre équipe à plusieurs reprises.",
+   "Avec davantage de clients, cette charge augmentera elle aussi. L’enjeu est de traiter plus de commandes tout en préservant la qualité de votre accompagnement et le temps consacré à votre métier."],
+  items=["Envoyer les catalogues.", "Récupérer les logos dans le bon format.", "Rassembler les tailles et les quantités.",
+         "Répondre aux demandes de prix.", "Faire valider les visuels.", "Informer le client de l’avancement."],
+  bp="50% 50%", tsize=58))
 
 # 08b Aujourd'hui / demain
 AD = [("personne", "Une entreprise", "qui veut habiller ses équipes",
@@ -309,8 +370,15 @@ P(f'''<section class="page">
 </section>''')
 
 # =====================================================================================
-# 10 La vision globale
+
+# 10a Ouverture de la proposition (déclaration)
 SEC["Notre proposition"] = len(pages) + 1
+P(statement("04", "Notre proposition", "Notre conviction",
+  "Faire de votre site internet un outil qui développe le chiffre d’affaires de Bralina.",
+  ["Nous proposons de réunir au sein d’une même plateforme un site vitrine, une boutique en ligne, un outil de personnalisation textile et un espace de gestion.",
+   "Cette plateforme accompagnera vos clients depuis leur première recherche sur internet jusqu’à la validation de leur commande. Elle permettra aussi à votre équipe de traiter facilement l’activité qu’elle génère."]))
+
+# 10 La vision globale
 CARDS = [("bralina-ecussons.jpg", "Clubs sportifs"), ("bralina-beg.jpg", "Entreprises"),
          ("bralina-pompiers.jpg", "Associations"), ("bralina-servette.jpg", "Fanions et écussons")]
 home = (SITE_NAV +
@@ -388,10 +456,10 @@ P(f'''<section class="page">
   {T("Votre entreprise,<br>accessible 24h/24.", style="position:absolute;left:120px;top:200px;width:760px", size=68)}
   <div class="body3 sm" style="left:120px;top:380px;width:700px">
     <p>Vos clients pourront découvrir vos collections, sélectionner leurs articles et passer commande directement depuis votre site internet.</p>
-    <p>Le parcours sera conçu pour faciliter chaque étape de l’achat.</p>
+    <p>Pour les projets plus complexes, une demande de devis détaillée restera disponible. Vous vendez directement les articles courants et gardez une approche personnalisée pour les projets à forte valeur.</p>
   </div>
-  <div class="cks two" style="left:120px;top:590px;width:760px">{feat}</div>
-  <p class="note3" style="left:120px;top:830px;width:700px">La boutique sera développée sous PrestaShop, une solution e-commerce qui vous permettra de conserver la maîtrise de votre plateforme et de vos données.</p>
+  <div class="cks two" style="left:120px;top:620px;width:760px">{feat}</div>
+  <p class="note3" style="left:120px;top:860px;width:700px">La boutique sera développée sous PrestaShop, une solution e-commerce qui vous permettra de conserver la maîtrise de votre plateforme et de vos données.</p>
   {browser(940, 170, 948, 740, shop, "bralina.ch/boutique/vetements-de-travail")}
   <span class="mq" style="left:940px;top:935px">Maquette indicative · articles dessinés</span>
   {foot("Notre proposition", right=1000)}
@@ -517,6 +585,32 @@ P(f'''<section class="page">
 </section>''')
 
 
+# 15c Vos clients existants : boutiques de club et d'entreprise (image + texte)
+P(imgtext("04", "Notre proposition", "gen-club.jpg", "Vendre davantage<br>à vos clients actuels.",
+  ["Nous pouvons créer des boutiques dédiées à vos clubs partenaires, avec une sélection d’articles déjà personnalisés à leurs couleurs.",
+   "Chaque membre accède à la boutique de son club, choisit ses équipements, sa taille, son nom et son numéro, puis commande et paie individuellement. Plus de listes à rassembler, plus de relances.",
+   "Le même principe s’applique aux entreprises qui renouvellent leurs vêtements de travail ou équipent de nouveaux collaborateurs."],
+  pull="Des commandes récurrentes, des partenaires plus fidèles et davantage de ventes auprès de votre clientèle actuelle.",
+  bp="50% 50%", tsize=58) .replace("</h2>", '</h2><span class="pill" style="margin-top:22px;align-self:flex-start">Option · CHF 1’500.–</span>', 1))
+
+# 15d Mesurer ce que l'investissement rapporte (page de texte + indicateurs)
+KPI = ["Les nouveaux clients acquis.", "Les demandes de devis reçues.", "Les commandes passées en ligne.", "Le chiffre d’affaires de la boutique.",
+       "La provenance géographique des clients.", "Les articles les plus commandés.", "La fréquence des commandes récurrentes."]
+kpi = "".join(f'<div>{ico("mesure", 22, "#0A0A0A", 1.6)}<span>{k}</span></div>' for k in KPI)
+P(f"""<section class="page">
+  {mark()}
+  {kick("04", "Notre proposition")}
+  {T("Mesurer ce que<br>votre site<br>vous rapporte.", size=70, style="position:absolute;left:120px;top:200px;width:700px")}
+  <p class="pull7" style="left:120px;bottom:170px;width:620px">Un site internet est un investissement. Vous devez pouvoir en mesurer le retour.</p>
+  <div class="ed7" style="left:900px;top:210px;width:900px">
+    <p class="lead7">Une fois la plateforme en ligne, vous saurez précisément ce qu’elle apporte à Bralina.</p>
+    <div class="c1"><p>Nous installerons dès le lancement les outils qui suivent vos principaux indicateurs commerciaux. Vous les retrouverez dans un tableau de bord simple, sans avoir à devenir spécialiste du marketing.</p></div>
+    <div class="kp7">{kpi}</div>
+    <div class="c1"><p>Ces chiffres indiquent ce qui fonctionne, les régions qui répondent et les prochains investissements à faire.</p></div>
+  </div>
+  {foot("Notre proposition")}
+</section>""")
+
 # 15b Ce que le site apporte à Bralina
 GAIN = [("personne", "Plus de demandes", "Les entreprises et les clubs qui vous découvrent trouvent tout de suite vos réalisations, vos articles et le moyen de commander."),
         ("panier", "Des ventes, même atelier fermé", "Vos clients commandent et paient en ligne, le soir comme le week-end, par carte ou TWINT."),
@@ -577,6 +671,13 @@ P(f'''<section class="page">
   </div>
   {foot("Votre développement commercial", right=880)}
 </section>''')
+
+# 17b Un investissement pour les prochaines années (déclaration sur photo)
+P(statement("05", "Votre développement commercial", "En résumé",
+  "Un investissement pour les prochaines années de Bralina.",
+  ["Vous avez consacré des années à développer votre savoir-faire, votre réseau et votre réputation. Notre ambition est de capitaliser sur ce que vous avez construit.",
+   "Être découvert par de nouveaux clients. Vendre dans de nouvelles régions. Faciliter les commandes de vos partenaires. Libérer du temps pour votre équipe. <b>Faire de votre site une nouvelle source de chiffre d’affaires.</b>"],
+  img="gen-fils.jpg"))
 
 # =====================================================================================
 # 18 Les étapes de réalisation
