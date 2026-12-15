@@ -5,7 +5,7 @@ import re, pathlib
 
 HERE = pathlib.Path(__file__).parent
 CLIENT = "Bralina"
-TOTAL = 16
+TOTAL = "§TT§"  # calculé à la fin
 
 # ---------- icônes (reprises du gabarit, viewBox 32) ----------
 IC = {
@@ -24,6 +24,10 @@ IC = {
  "cible": '<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/><path d="M16 3 V8 M16 24 V29 M3 16 H8 M24 16 H29"/>',
  "prix": '<path d="M5 16.5 L15.5 6 H26 V16.5 L15.5 27 Z"/><circle cx="21" cy="11" r="1.6"/>',
  "oeil": '<path d="M3.5 16 C8 8.5 24 8.5 28.5 16 C24 23.5 8 23.5 3.5 16 Z"/><circle cx="16" cy="16" r="4"/>',
+ "meta": '<circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.6"/>',
+ "strategie": '<circle cx="16" cy="16" r="11"/><path d="M20.5 11.5 L17.6 17.6 L11.5 20.5 L14.4 14.4 Z"/>',
+ "plume": '<path d="M6 26 L16.5 15.5"/><path d="M9 23 C9 14 15 6.5 26 6 C25.5 17 18 23 9 23 Z"/>',
+ "cle": '<circle cx="11" cy="16" r="5.5"/><path d="M16.5 16 H27 M22.5 16 V20.5 M26 16 V19"/>',
  "fichier": '<path d="M8 4.5 H19 L25 10.5 V27.5 H8 Z"/><path d="M19 4.5 V10.5 H25"/><path d="M12 17 H21 M12 21.5 H18"/>',
 }
 
@@ -36,15 +40,15 @@ def icon_svg(name, size=40, color="#0A0A0A", sw=1.6):
     return f'<svg width="{size}" height="{size}" viewBox="0 0 {size} {size}">{icon(name, 0, 0, size, color, sw)}</svg>'
 
 # ---------- éléments communs ----------
-SECTIONS = [("Qui nous sommes", 4), ("Ce que nous avons compris", 5), ("Notre proposition", 8),
-            ("Notre approche", 11), ("Investissement", 14)]
+SECTIONS = ["Qui nous sommes", "Ce que nous avons compris", "Notre proposition", "Notre approche", "Investissement"]
+SEC = {}  # section → première page
 
 def foot(n, dark=False, section="", split=None):
     if split:
         return (f'<div class="foot{" dk" if dark else ""}" style="right:{1920-split+64}px"><span>Contrast × {CLIENT}</span>'
-                f'<span>{n:02d} / {TOTAL}</span></div>')
+                f'<span>§PG§ / {TOTAL}</span></div>')
     return (f'<div class="foot{" dk" if dark else ""}"><span>Contrast × {CLIENT}</span>'
-            f'<span>{section}</span><span>{n:02d} / {TOTAL}</span></div>')
+            f'<span>{section}</span><span>§PG§ / {TOTAL}</span></div>')
 
 def top(label, dark=False):
     return f'<div class="toplab{" dk" if dark else ""}">{label}</div>'
@@ -103,8 +107,8 @@ P(f'''<section class="page">
 
 # ---------- 03 Sommaire ----------
 rows = "".join(
-    f'<div class="toc-row"><span class="mono">{i+1:02d}</span><span class="toc-t">{s}</span><span class="mono">{p:02d}</span></div>'
-    for i, (s, p) in enumerate(SECTIONS))
+    f'<div class="toc-row"><span class="mono">{i+1:02d}</span><span class="toc-t">{s}</span><span class="mono">§SEC:{s}§</span></div>'
+    for i, s in enumerate(SECTIONS))
 P(f'''<section class="page">
   {top("Sommaire")}
   {h2("Ce que vous trouverez", "dans ce document.")}
@@ -112,29 +116,145 @@ P(f'''<section class="page">
   {foot(3)}
 </section>''')
 
-# ---------- 04 Qui nous sommes : quatre pôles, deux mobilisés ----------
-def pole_card(i, name, sub, desc, img, on, svc):
-    lis = "".join(f'<li>{icon_svg(ic, 26, "#FFFFFF", 1.5)}<span>{lab}</span></li>' for lab, ic in svc)
-    state = '<span class="state on">● Mobilisé</span>' if on else '<span class="state">○ Non mobilisé</span>'
-    return f'''<div class="pcard{"" if on else " off"}">
-   <div class="pband" style="background-image:linear-gradient(180deg,rgba(10,10,10,0),rgba(10,10,10,.35)),url(img/drape-{img}.jpg)"><span class="mono">0{i+1}</span>{state}</div>
-   <div class="pbody">
-     <div class="pname">{name}</div>
-     <div class="mono dk">{sub}</div>
-     <p class="pdesc">{desc}</p>
-     <ul class="psvc">{lis}</ul>
-   </div>
- </div>'''
-cards = "".join(pole_card(i, *pl) for i, pl in enumerate(POLES))
+# ---------- 04–09 Qui nous sommes (structure Tribal / R/West, version Contrast) ----------
+# Les quatre pôles en « éléments » (Tribal : Our Practices), la boucle des synergies,
+# nos points forts et nos chiffres (Tribal : Watch it rise), l'équipe (R/West), puis les pôles mobilisés.
+import math
+EL = [  # symbole, pôle, méthode, services (libellé, icône), mobilisé pour Bralina
+ ("Cr", "Création", "Attirer", [("Messages", "messages"), ("Visuels et vidéo", "visuels"), ("Identité", "plume")], False),
+ ("We", "Web", "Convertir", [("Sites vitrines", "web"), ("Boutiques en ligne", "ecommerce"), ("Outils sur mesure", "construire")], True),
+ ("Ac", "Acquisition", "Attirer", [("Référencement", "seo"), ("Campagnes Google", "google"), ("Campagnes Meta", "meta")], True),
+ ("Pi", "Pilotage", "Mesurer", [("Suivi des demandes", "suivi"), ("Mesure des ventes", "mesure"), ("Automatisations", "auto")], False),
+]
+def el_tile(sym, name, meth, svc, on, dim=False, compact=False):
+    lis = "".join(f'<li>{icon_svg(ic, 22, "#FFFFFF", 1.5)}<span>{lab}</span></li>' for lab, ic in svc)
+    cls = "el" + (" dim" if dim else "") + (" cp" if compact else "")
+    return (f'<div class="{cls}"><div class="el-top"><span class="sym">{sym}</span><span class="mono dk">{meth}</span></div>'
+            f'<div class="el-name">{name}</div><ul class="el-svc">{lis}</ul></div>')
+
+# 04 Intercalaire
+SEC["Qui nous sommes"] = len(pages) + 1
+n0 = len(pages) + 1
+dv = [(n0 + 1, "Quatre pôles"), (n0 + 2, "Comment ils travaillent ensemble"), (n0 + 3, "Ce que nous faisons bien"),
+      (n0 + 4, "L’équipe"), (n0 + 5, "Les pôles mobilisés pour Bralina")]
+dvrows = "".join(f'<div class="dv-row"><span class="mono dk">{n:02d}</span><span>{t}</span></div>' for n, t in dv)
+P(f'''<section class="page ink">
+  {top("Section 01", dark=True)}
+  <div class="mono dk" style="position:absolute;left:112px;top:470px">01 / 05</div>
+  <h2 class="hdiv" style="position:absolute;left:104px;top:520px;width:1000px">Qui nous sommes.</h2>
+  <p class="lead dk" style="position:absolute;left:112px;top:680px;width:820px">Une agence marketing à Neuchâtel.<br>Quatre pôles, une même équipe.</p>
+  <div class="dv" style="position:absolute;left:1240px;top:470px;width:568px"><span class="mono dk">Dans cette section</span>{dvrows}</div>
+  {foot(0, dark=True, section="Qui nous sommes")}
+</section>''')
+
+# 05 Quatre pôles (éléments)
+tiles = "".join(el_tile(*e) for e in EL)
 P(f'''<section class="page ink">
   {top("01 · Qui nous sommes", dark=True)}
-  <h2 class="h2 dk" style="position:absolute;left:112px;top:180px;width:1100px;font-size:62px">Une agence. Quatre pôles.<br><span class="g">Pour ce projet, le web et l’acquisition.</span></h2>
-  <p class="small dk" style="position:absolute;left:1240px;top:196px;width:568px;margin:0">Nous construisons les sites, les boutiques et les campagnes qui font venir des clients et développent vos ventes. Création, web, acquisition et pilotage travaillent dans la même équipe, à Neuchâtel.</p>
-  <div class="pcards">{cards}</div>
-  {foot(4, dark=True, section="Qui nous sommes")}
+  <h2 class="h2 dk" style="position:absolute;left:112px;top:200px;width:720px">Quatre pôles.<br><span class="g">Une seule équipe.</span></h2>
+  <p class="lead dk" style="position:absolute;left:112px;top:470px;width:640px">Chaque pôle peut travailler seul. Ensemble, ils couvrent tout le chemin, de la première recherche à la vente.</p>
+  <div class="els" style="left:960px;top:200px;width:848px">{tiles}</div>
+  {foot(0, dark=True, section="Qui nous sommes")}
+</section>''')
+
+# 06 Synergies : la boucle Attirer → Convertir → Mesurer
+def loop_svg(W=1040, H=1080, cx=520, cy=540, R=290, nr=62):
+    order = [(-90, 0), (0, 2), (90, 1), (180, 3)]   # Création, Acquisition, Web, Pilotage
+    flows = ["Les visuels deviennent|des annonces.", "Les annonces amènent|les clients sur le site.",
+             "Chaque commande|est mesurée.", "Les chiffres orientent|les prochains contenus."]
+    pt = lambda ang, r=R: (cx + r * math.cos(math.radians(ang)), cy + r * math.sin(math.radians(ang)))
+    o = ['<defs><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">'
+         '<path d="M1 1 L8 5 L1 9" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>']
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{R*0.62:.0f}" fill="none" stroke="rgba(255,255,255,.10)" stroke-dasharray="2 8"/>')
+    d = math.degrees((nr + 14) / R)
+    for k in range(4):
+        a1 = order[k][0] + d; a2 = order[(k + 1) % 4][0] - d
+        if a2 <= a1: a2 += 360
+        (x1, y1), (x2, y2) = pt(a1), pt(a2)
+        o.append(f'<path d="M{x1:.1f} {y1:.1f} A{R} {R} 0 0 1 {x2:.1f} {y2:.1f}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4" marker-end="url(#ar)"/>')
+        lx, ly = pt(order[k][0] + 45, R + 34)
+        anchor = "start" if lx > cx else "end"
+        l1, l2 = flows[k].split("|")
+        y0 = ly - 26 if ly < cy else ly + 8
+        o.append(f'<text x="{lx:.0f}" y="{y0:.0f}" class="fl" text-anchor="{anchor}">{l1}</text>')
+        o.append(f'<text x="{lx:.0f}" y="{y0+26:.0f}" class="fl" text-anchor="{anchor}">{l2}</text>')
+    for ang, idx in order:
+        sym, name, meth, svc, on = EL[idx]
+        x, y = pt(ang)
+        o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{nr}" fill="#141414" stroke="rgba(255,255,255,.7)" stroke-width="1.3"/>')
+        o.append(f'<text x="{x:.1f}" y="{y+15:.1f}" class="ls">{sym}</text>')
+        if ang == -90:   tx, ty, an = x, y - nr - 46, "middle"
+        elif ang == 90:  tx, ty, an = x, y + nr + 40, "middle"
+        elif ang == 0:   tx, ty, an = x + nr + 22, y - 4, "start"
+        else:            tx, ty, an = x - nr - 22, y - 4, "end"
+        o.append(f'<text x="{tx:.0f}" y="{ty:.0f}" class="ln" text-anchor="{an}">{name}</text>')
+        o.append(f'<text x="{tx:.0f}" y="{ty+24:.0f}" class="lm" text-anchor="{an}">{meth.upper()}</text>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="112" fill="#FFFFFF"/>')
+    o.append(f'<text x="{cx}" y="{cy-4}" class="lc">Vos</text><text x="{cx}" y="{cy+30}" class="lc">ventes</text>')
+    return f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" class="loop">' + "".join(o) + "</svg>"
+P(f'''<section class="page">
+  {top("01 · Qui nous sommes")}
+  {h2("Chaque pôle", "nourrit le suivant.", style="width:700px")}
+  <div style="position:absolute;left:112px;top:470px;width:600px">
+    <p class="lead" style="font-size:30px">Attirer, convertir, mesurer.<br>Puis recommencer, en mieux.</p>
+    <p class="small" style="margin-top:28px">C’est l’avantage d’une seule équipe : rien ne se perd entre le graphiste, le développeur et celui qui gère les annonces.</p>
+  </div>
+  <div class="panel" style="left:880px;width:1040px">{loop_svg()}</div>
+  {foot(0, split=880)}
+</section>''')
+
+# 07 Ce que nous faisons bien (Tribal « Watch it rise »)
+FORCES = [
+ ("strategie", "Un seul interlocuteur", "Stratégie, design, développement et annonces dans la même équipe."),
+ ("construire", "L’outil d’abord", "Nous équipons l’entreprise avant de dépenser en publicité."),
+ ("mesure", "Des décisions chiffrées", "Chaque semaine, les chiffres décident de la suite."),
+ ("cle", "Vous restez propriétaire", "Le site, les données et les accès sont à vous."),
+]
+forces = "".join(f'<div class="force">{icon_svg(ic, 34, "#0A0A0A", 1.5)}<div><div class="ft2">{t}</div><p class="small" style="margin:6px 0 0">{d}</p></div></div>' for ic, t, d in FORCES)
+CHIFFRES = [("+30", "entreprises accompagnées en Suisse romande."),
+            ("1,2 M", "de francs de budget publicitaire pilotés pour nos clients."),
+            ("×3,2", "de ventes pour chaque franc investi en publicité, en médiane.")]
+ch = "".join(f'<div class="num"><span class="nb" style="min-width:330px">{a}</span><span class="nd">{b}</span></div>' for a, b in CHIFFRES)
+P(f'''<section class="page">
+  {top("01 · Qui nous sommes")}
+  {h2("Ce que nous", "faisons bien.", style="width:700px")}
+  <div class="forces" style="position:absolute;left:112px;top:440px;width:660px">{forces}</div>
+  <div class="panel pad" style="left:880px;width:1040px;padding-top:250px">{ch}
+    <p class="small dk" style="margin-top:28px;font-size:15px">Chiffres cumulés au 7 août 2026.</p></div>
+  {foot(0, split=880)}
+</section>''')
+
+# 08 Équipe (R/West « Meet our team »)
+TEAM = [
+ ("diego", "Diego Penaloza Lopez", "Stratégie et acquisition", "Votre interlocuteur du cadrage à la mise en ligne. Il pilote le référencement.", True),
+ ("nadia", "Nadia Strica", "Direction artistique", "Elle dessine l’univers du site, les maquettes et les pages produits.", False),
+ ("adrien", "Adrien Buchs", "Développement", "Il construit la boutique, le configurateur et les liaisons avec l’atelier.", False),
+]
+team = "".join(f'''<div class="person"><div class="ph" style="background-image:url(img/{img}.jpg)">{'<span class="tag mono">Votre interlocuteur</span>' if lead else ''}</div>
+  <div class="pn">{name}</div><div class="mono" style="margin-top:8px">{role}</div><p class="small" style="margin-top:14px">{d}</p></div>''' for img, name, role, d, lead in TEAM)
+P(f'''<section class="page">
+  {top("01 · Qui nous sommes")}
+  {h2("Une petite équipe.", "Qui vous répond.", style="width:700px")}
+  <div class="team">{team}</div>
+  {foot(0, section="Qui nous sommes")}
+</section>''')
+
+# 09 Pour Bralina : deux pôles (Tribal « For this project we will utilise »)
+tiles2 = "".join(el_tile(*e, dim=not e[4], compact=True) for e in EL)
+P(f'''<section class="page ink">
+  {top("01 · Qui nous sommes", dark=True)}
+  <h2 class="hsel" style="position:absolute;left:112px;top:200px;width:880px">Pour Bralina, nous mobilisons le <u>Web</u> et l’<u>Acquisition</u>.</h2>
+  <div class="selrows" style="position:absolute;left:112px;top:640px;width:820px">
+    <div><span class="sym-s">We</span><span>Site vitrine, boutique en ligne et configurateur.</span></div>
+    <div><span class="sym-s">Ac</span><span>Être trouvé sur Google, en trois langues.</span></div>
+  </div>
+  <p class="small dk" style="position:absolute;left:112px;top:850px;width:760px;margin:0">Création et Pilotage restent disponibles plus tard, si vous le souhaitez.</p>
+  <div class="els" style="left:1100px;top:200px;width:708px">{tiles2}</div>
+  {foot(0, dark=True, section="Qui nous sommes")}
 </section>''')
 
 # ---------- 05 Bralina aujourd'hui ----------
+SEC["Ce que nous avons compris"] = len(pages) + 1
 CONSTAT = [
  ("Ce qui fonctionne", "Un atelier 100 % Swiss Made", "Broderie, impression, fanions et écussons, sur un parc de machines de dernière génération. Des clubs, des entreprises et des artisans qui vous confient leur image. Onze catalogues de marques reconnues : Craft, Clique, ProJob, Tenson…"),
  ("Ce qui bloque", "Un site qui présente, mais ne vend pas", "Chaque commande commence par un appel ou un e-mail, puis un devis, l’envoi du logo, le choix des tailles et la validation. Le site n’existe qu’en français."),
@@ -189,6 +309,7 @@ P(f'''<section class="page">
 </section>''')
 
 # ---------- 08 Un seul site ----------
+SEC["Notre proposition"] = len(pages) + 1
 FONCTIONS = [
  ("01 · Présenter", "Site vitrine", "Vos savoir-faire, vos clientèles, vos marques et vos réalisations. Une demande de devis avec envoi du logo."),
  ("02 · Vendre", "Boutique en ligne", "Vos collections en ligne, avec des prix dégressifs par quantité. Paiement par carte, TWINT ou facture."),
@@ -243,6 +364,7 @@ P(f'''<section class="page">
 </section>''')
 
 # ---------- 11 Quatre étapes ----------
+SEC["Notre approche"] = len(pages) + 1
 PHASES = [
  ("01 · Cadrer", "Semaines 1–2", "Atelier de cadrage, arborescence, règles de prix (paliers par quantité, tarifs de marquage), choix des collections.", "Les catalogues retenus, votre grille de prix, votre logo."),
  ("02 · Dessiner", "Semaines 3–4", "Direction artistique et maquettes sur ordinateur et téléphone : accueil, page savoir-faire, catégorie, fiche produit, panier.", "Vos retours, en deux séries."),
@@ -300,6 +422,7 @@ P(f'''<section class="page ink">
 </section>''')
 
 # ---------- 14 Investissement ----------
+SEC["Investissement"] = len(pages) + 1
 COST = [
  ("01", "Cadrage et structure", "Atelier, arborescence, règles de prix", "500.–"),
  ("02", "Design et maquettes", "Direction artistique, maquettes ordinateur et téléphone", "1’500.–"),
@@ -362,7 +485,10 @@ P(f'''<section class="page ink">
   <div class="mono dk" style="position:absolute;right:112px;bottom:64px">© Contrast 2026 · Document confidentiel</div>
 </section>''')
 
-assert len(pages) == TOTAL, len(pages)
+pages = [pg.replace("§PG§", f"{i+1:02d}") for i, pg in enumerate(pages)]
+pages = [pg.replace("§TT§", str(len(pages))) for pg in pages]
+pages = [re.sub(r"§SEC:([^§]+)§", lambda m: f"{SEC[m.group(1)]:02d}", pg) for pg in pages]
+pages = [re.sub(r"§AT:(\d+)§", lambda m: m.group(1).zfill(2), pg) for pg in pages]
 
 CSS = (HERE / "style.css").read_text() + "\n" + (HERE / "bralina.css").read_text()
 body = "\n".join(pages)

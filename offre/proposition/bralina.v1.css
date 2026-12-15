@@ -1,0 +1,55 @@
+/* Compléments au gabarit Contrast (style.css reste la source, inchangé) */
+
+/* couverture */
+.cover-lead{font-size:54px;line-height:1.1;letter-spacing:-.03em;color:#fff;font-weight:400}
+.cover-sub{font-size:26px;line-height:1.4;color:#8F8F8F}
+
+/* lignes à trois colonnes (constat, fonctions, étapes) */
+.rows{display:flex;flex-direction:column}
+.row3{display:grid;grid-template-columns:210px 1fr;gap:32px;padding:30px 0;border-bottom:1px solid #E2E2E2;align-items:start}
+.row3:first-child{border-top:1px solid #0A0A0A}
+.row3 .rt{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
+.row3 .body{margin:0}
+.row3.last .rt{color:#0A0A0A}
+
+/* photos côte à côte */
+.duo{position:absolute;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.duo div{background-size:cover;background-position:center;height:100%}
+
+/* parcours client (fond sombre) */
+.path div{display:grid;grid-template-columns:70px 250px 1fr;padding:19px 0;border-top:1px solid rgba(255,255,255,.16);font-size:21px;line-height:1.4;color:#BDBDBD}
+.path div:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.path b{font-weight:500;color:#fff;font-size:22px}
+.path div.last b,.path div.last span:last-child{color:#fff}
+
+/* configurateur */
+.feat{display:grid;grid-template-columns:84px 1fr;gap:28px;padding:30px 0;border-bottom:1px solid rgba(255,255,255,.14);align-items:center}
+.feat:first-of-type{border-top:1px solid rgba(255,255,255,.14)}
+.feat .ft{font-size:30px;letter-spacing:-.02em;color:#fff;line-height:1.15}
+.feat p{font-size:20px;line-height:1.45;color:#A8A8A8;margin-top:6px}
+
+/* étapes : tableau Contrast / Bralina */
+.phead,.prow{display:grid;grid-template-columns:330px 1fr 470px;gap:40px;align-items:start}
+.phead{padding-bottom:16px;border-bottom:1px solid #0A0A0A}
+.prow{padding:28px 0;border-bottom:1px solid #E2E2E2}
+.prow .pt{font-size:30px;letter-spacing:-.02em;line-height:1.1}
+.prow .body{margin:0;font-size:21px}
+.prow .you{font-size:20px;line-height:1.45;color:#5A5A5A}
+
+/* coûts : colonnes sans durée, lignes plus serrées */
+.costs.b .chead,.costs.b .crow{grid-template-columns:60px 1fr 190px}
+.costs.b .crow{padding:12px 0;font-size:20px;line-height:1.3}
+.costs.b .crow .g{font-size:17px}
+.costs.b .ctot{padding:20px 0}
+.costs.b .amt{font-size:24px}
+.opt{border-top:1px solid #E2E2E2;padding:22px 0 0;margin-top:26px}
+.opt .ot{display:flex;justify-content:space-between;font-size:23px;font-weight:500;letter-spacing:-.01em}
+
+/* conditions : trois chiffres sur fond sombre */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.facts div{border-top:1px solid rgba(255,255,255,.22);padding-top:18px;display:flex;flex-direction:column;gap:10px}
+.facts .fb{font-size:60px;letter-spacing:-.045em;line-height:1;color:#fff;white-space:nowrap}
+.facts .fd{font-size:18px;line-height:1.4;color:#9A9A9A}
+
+/* placeholder à compléter */
+.todo{border:1px solid rgba(255,255,255,.3);padding:28px 32px;color:#BDBDBD;font-size:22px;line-height:1.5}

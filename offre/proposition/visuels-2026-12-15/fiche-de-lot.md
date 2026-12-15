@@ -1,0 +1,29 @@
+# Lot : bralina-offre-01 · version 1 · statut : produit (15.12.2026)
+
+Objectif et audience : images éditoriales de la proposition commerciale Contrast × Bralina (PDF 16:9). Lecteur : Samuel Braz, gérant de l'atelier de broderie Bralina Sàrl.
+Format et nombre : 6 images (5 en 16:9, 1 en 3:4).
+Mode : exploration (une image par usage de page).
+Exemples (hors marque, structure seulement) : réponses W3C de Tribal Worldwide (VIA Outlets, Wren Kitchens, IA/Wireframes) et de R/West, retenues par Diego (captures dans CONTRAST/SOURCES-DESIGN/generated/offres-2026-12-14/references).
+  On reprend : photo plein cadre de couverture et d'intercalaire, moitié de page photo face à un texte court, vraie matière du métier du client.
+  On ne copie pas : marques, chiffres, personnes ni images des agences.
+Angle : « Votre atelier, ouvert en ligne » — montrer le métier réel (machines, fils, textiles brodés), pas un bureau.
+Interdits (retours Contrast 14.12) : rendu IA visible, lumière dorée, halo, étincelles, grain argentique, look années 60, écrans allumés, texte, lettres, logos ou marques dans l'image.
+Assets réels réutilisés : photos bralina.ch (écussons FC Bassecourt, BEG SA, amicale de Cologny, fanion Servette) ; logo Contrast ; portraits équipe du site Contrast.
+Fabrication : Higgsfield, demande explicite de Diego (« X-Field ou autre ») le 15.12.2026.
+  - Objets et lieux : GPT Image 2.6 (modèle par défaut Higgsfield), qualité high, 2k — devis 2 crédits/image.
+  - Mains d'une brodeuse au travail : Soul 2.0 (personne réaliste), 2k — devis 0,12 crédit.
+Texte, logo, chiffres et maquettes du site : composés en HTML, jamais générés.
+
+| # | Usage dans le PDF | Fichier | Modèle | Job ID | Coût devisé |
+|---|---|---|---|---|---|
+| A | Couverture | raw/A-machine.png → img/gen-machine.jpg | gpt_image_2_6 | 63a5b50c-9c95-4f84-a891-5ddcc0007671 | 2 |
+| B | Intercalaire « Ce que nous avons compris » | raw/B-fils.png → img/gen-fils.jpg | gpt_image_2_6 | aad06c5e-eab6-41c4-8291-c76b7fe7b12f | 2 |
+| C | Page atelier (mains au travail) | raw/C-mains.png, retouche locale C-mains-inpaint.png (faux logo de machine effacé) → img/gen-mains.jpg | soul_2 | 67f53bb7-e1ab-4891-b184-c1ddb3355b82 | 0,12 |
+| D | Boutique de club (maillots brodés) | raw/D-club.png → img/gen-club.jpg | gpt_image_2_6 | fea3c3fe-6355-497b-af0a-c68bb7a79bfa | 2 |
+| E | Intercalaire « Notre proposition » / Merci | raw/E-aiguille.png → img/gen-aiguille.jpg | gpt_image_2_6 | 728d9e30-3367-4d67-af7a-f47c1bc1f54e | 2 |
+| F | Commande prête à l'atelier | raw/F-commande.png → img/gen-commande.jpg | gpt_image_2_6 | b9292168-849a-4205-ae61-37fbf25fbfaf | 2 |
+
+Personnes : générées et fictives ; jamais présentées comme l'équipe de Bralina ni comme un client.
+Générations : 6 soumises, 6 terminées, aucune relance. Coût devisé total : 10,12 crédits (5 × 2 + 0,12) ; débit réel à relever dans les transactions Higgsfield.
+Contrôle (15.12, lecture à l'écran) : A, B, D, E, F sans texte ni logo lisible ; C portait un faux logo de fabricant sur la machine, effacé en retouche locale gratuite (OpenCV). Mains de C plausibles. Écussons de D et emblèmes de F abstraits.
+Retours : en attente.

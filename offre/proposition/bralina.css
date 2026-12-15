@@ -53,3 +53,38 @@
 
 /* placeholder à compléter */
 .todo{border:1px solid rgba(255,255,255,.3);padding:28px 32px;color:#BDBDBD;font-size:22px;line-height:1.5}
+
+/* ---- v2 · Qui nous sommes : pôles en éléments (structure Tribal) ---- */
+.els{position:absolute;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.el{border:1.5px solid rgba(255,255,255,.85);padding:26px 28px 24px;color:#fff;display:flex;flex-direction:column}
+.el-top{display:flex;justify-content:space-between;align-items:flex-start}
+.sym{font-size:104px;font-weight:500;letter-spacing:-.05em;line-height:.9}
+.el-name{font-size:28px;letter-spacing:-.015em;padding:18px 0 16px;border-bottom:1px solid rgba(255,255,255,.25)}
+.el-svc{list-style:none;margin:14px 0 0;padding:0}
+.el-svc li{display:flex;align-items:center;gap:14px;font-size:18px;color:#CFCFCF;padding:7px 0}
+.el.cp{padding:20px 22px}
+.el.cp .sym{font-size:84px}
+.el.cp .el-name{font-size:24px;padding:12px 0 12px}
+.el.cp .el-svc li{font-size:16px;padding:5px 0}
+.el.dim{border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.18)}
+.el.dim .el-name{border-color:rgba(255,255,255,.08)}
+.el.dim .el-svc li{color:rgba(255,255,255,.18)}
+.el.dim .el-svc svg,.el.dim .mono{opacity:.2}
+/* boucle des synergies */
+.loop .fl{font-family:'Figtree',sans-serif;font-size:19px;fill:#A8A8A8}
+.loop .ls{font-family:'Figtree',sans-serif;font-size:42px;font-weight:500;fill:#fff;text-anchor:middle;letter-spacing:-.04em}
+.loop .ln{font-family:'Figtree',sans-serif;font-size:24px;fill:#fff;letter-spacing:-.01em}
+.loop .lm{font-family:'Space Mono',monospace;font-size:13px;fill:#8F8F8F;letter-spacing:.12em}
+.loop .lc{font-family:'Figtree',sans-serif;font-size:30px;fill:#0A0A0A;text-anchor:middle;letter-spacing:-.02em}
+/* points forts */
+.forces{display:flex;flex-direction:column}
+.force{display:grid;grid-template-columns:34px 1fr;gap:26px;align-items:start;padding:22px 0;border-top:1px solid #E2E2E2}
+.force:last-child{border-bottom:1px solid #E2E2E2}
+.ft2{font-size:25px;letter-spacing:-.015em;color:#0A0A0A}
+/* pôles mobilisés */
+.hsel{font-weight:400;font-size:78px;line-height:1.08;letter-spacing:-.04em;color:#fff}
+.hsel u{text-decoration:none;box-shadow:inset 0 -6px 0 #C9875A}
+.selrows{display:flex;flex-direction:column}
+.selrows div{display:grid;grid-template-columns:90px 1fr;align-items:baseline;padding:18px 0;border-top:1px solid rgba(255,255,255,.18);font-size:24px;color:#fff}
+.selrows div:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.sym-s{font-size:34px;font-weight:500;letter-spacing:-.04em}
