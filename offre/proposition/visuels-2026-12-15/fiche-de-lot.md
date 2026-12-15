@@ -39,3 +39,17 @@ Retours : en attente.
 - Réutilisés sans génération : photos bralina.ch (dont `bralina-production.jpg`), lot du 15.12 (machine, aiguille, club, commande), bureau Kuia, portraits.
 - Composé en HTML/SVG : maquettes (accueil, réalisations, boutique avec vêtements dessinés, configurateur avec logo fictif « Durand », administration avec données fictives), carte des cantons (fond Code for Germany « click_that_hood », `data/ch-cantons.geojson`).
 - Retours : en attente.
+
+## v6 · 15.12.2026 — date et place de Bralina
+- Retour Diego sur v5 : mettre la date du jour ; bug du mockup mobile ; « on ne parle pas assez de Bralina et de ce que ça peut lui apporter un nouveau site ». Enregistré.
+- Date : 15 décembre 2026 sur la couverture et en tête de la lettre (La Grande-Béroche).
+- Téléphone de la page « Une plateforme pour développer Bralina » (p. 12, ex-p. 10) : coupé en bas de page → réduit à 86 % et replacé dans la page.
+- Trois pages ajoutées (26 pages) : « Votre travail parle pour vous » (photos réelles bralina.ch : BEG SA · FC Coffrane, FC Bassecourt, Amicale des sapeurs-pompiers de Cologny, Servette FC Chênois Féminin), « Ce qui change pour vos clients et pour votre atelier » (aujourd’hui / demain), « Ce que votre nouveau site apportera à Bralina » (six apports).
+- Aucune génération (0 crédit) : photos réelles et composition HTML.
+- Les descriptions « Aujourd’hui » sont des hypothèses déduites de l’absence de boutique en ligne : à faire confirmer par Diego.
+- Page 19 CLOWN.ART : ajout de la photo produit `img/clown-produits.jpg`, reprise du site Contrast (`contrast-site-v5/impulsion/assets/clown-produits.jpg`). Pas de génération.
+- Retour Diego (15.12) : « bug lorsqu'on met des mockups avec des filtres noirs par-dessous, partout » ; demander text-wrap et une mise en page soignée. Enregistré.
+  - Cause : les ombres floues (box-shadow) des navigateurs et téléphones sont rendues en rectangles gris par le moteur PDF d'Apple (Aperçu), pas par Chrome. Ombres supprimées, remplacées par un filet de 1 px.
+  - text-wrap : balance sur les titres, pretty sur les textes.
+  - Navigateurs des maquettes (p. 12 à 15) recadrés dans la page (ils débordaient à droite et coupaient produits et photos).
+  - Contrôle désormais fait avec le moteur d'Apple (sips), en plus de poppler.

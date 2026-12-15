@@ -1,4 +1,4 @@
-# Proposition Contrast × Bralina — v5 (15.12.2026)
+# Proposition Contrast × Bralina — v6 (15.12.2026) : date, pages Bralina (réalisations, aujourd’hui/demain, apports), téléphone p10
 # Texte : architecture V2 validée par Diego le 15.12.2026 (23 pages, forfait CHF 14’250.–).
 # DA : v4 (palette neutre noir/blanc/gris, Space Mono pour les libellés, blocs arrondis), structure inspirée de
 # Tribal Worldwide et R/West. Photos : atelier Bralina (bralina.ch), lot Higgsfield visuels-2026-12-15 (fiche-de-lot.md),
@@ -118,7 +118,7 @@ P(f'''<section class="page ink">
   <div class="cover-meta">
     <div><span>Proposition commerciale préparée pour</span><b>Samuel Braz</b></div>
     <div><span>Entreprise</span><b>Bralina Sàrl — Le Landeron</b></div>
-    <div><span>Contrast</span><b>Décembre 2026</b></div>
+    <div><span>Date</span><b>15 décembre 2026</b></div>
   </div>
   {foot("Contrast × Bralina", dark=True, num=False)}
 </section>''')
@@ -128,6 +128,7 @@ P(f'''<section class="page">
   {mark()}
   {kick("01", "Introduction")}
   {T("Bonjour Samuel.", style="position:absolute;left:120px;top:200px;width:700px")}
+  <span class="kick" style="left:880px;top:228px">La Grande-Béroche, le 15 décembre 2026</span>
   <div class="letter" style="left:120px;top:400px;width:640px">
     <p>À la suite de nos échanges, nous avons pris le temps de comprendre votre activité, vos ambitions et les prochaines étapes que vous souhaitez franchir avec Bralina.</p>
     <p>Vous disposez aujourd’hui d’un véritable savoir-faire, d’un réseau solide et d’une clientèle établie. Votre souhait est désormais de poursuivre ce développement et de faire connaître votre entreprise dans de nouvelles régions.</p>
@@ -224,6 +225,31 @@ P(f'''<section class="page">
   {foot("Ce que nous avons compris", right=900)}
 </section>''')
 
+
+# 07b Vos réalisations — photos réelles de bralina.ch, noms visibles sur les pièces
+REFS = [("bralina-beg.jpg", "BEG SA · FC Coffrane", "Vêtements de travail et de club", "50% 50%"),
+        ("bralina-ecussons.jpg", "FC Bassecourt", "Écussons brodés", "50% 50%"),
+        ("bralina-pompiers.jpg", "Amicale des sapeurs-pompiers de Cologny", "T-shirts brodés", "50% 60%"),
+        ("bralina-servette.jpg", "Servette FC Chênois Féminin", "Fanion du titre 2020/2021", "50% 40%")]
+refs = "".join(f'<div class="rf"><i style="background-image:url(img/{im});background-position:{bp}"></i><span class="rfc"><b>{c}</b>{d}</span></div>' for im, c, d, bp in REFS)
+SKL = ["Broderie", "Impression textile", "Sublimation", "Flocage", "Écussons", "Fanions"]
+CLI = ["Entreprises", "Clubs sportifs", "Associations", "Particuliers"]
+P(f'''<section class="page">
+  {mark()}
+  {kick("03", "Ce que nous avons compris")}
+  {T("Votre travail<br>parle pour vous.", size=68, style="position:absolute;left:120px;top:200px;width:760px")}
+  <div class="body3 sm" style="left:120px;top:390px;width:640px">
+    <p>Des vêtements de BEG SA aux écussons du FC Bassecourt, en passant par le fanion du Servette FC Chênois Féminin, vos réalisations montrent la qualité de votre atelier mieux que n’importe quel discours.</p>
+    <p><b>Ce sont elles qui convaincront vos futurs clients. Votre nouveau site les mettra au premier plan.</b></p>
+  </div>
+  <span class="kick" style="left:120px;top:690px">Vos savoir-faire</span>
+  <div class="pls" style="left:120px;top:724px;width:680px">{"".join(f'<span class="pill">{x}</span>' for x in SKL)}</div>
+  <span class="kick" style="left:120px;top:850px">Vos clients</span>
+  <div class="pls" style="left:120px;top:884px;width:680px">{"".join(f'<span class="pill g">{x}</span>' for x in CLI)}</div>
+  <div class="rfg">{refs}</div>
+  {foot("Ce que nous avons compris", right=1080)}
+</section>''')
+
 # 08 Le constat
 phone8 = ('<div class="phn"><div class="pc"><div class="srch">' + ico("google", 18, "#5E5E5E", 1.8) + '<span>bralina</span></div>'
           '<div class="res"><span class="ru">bralina.ch</span><b>Bralina — Broderie et impression textile</b>'
@@ -243,6 +269,30 @@ P(f'''<section class="page">
   <div class="half-r" style="left:900px;background-image:url(img/gen-terrain-bralina.jpg);background-position:48% 50%"></div>
   <div style="position:absolute;left:1560px;top:400px;z-index:3">{phone8}</div>
   {foot("Ce que nous avons compris", right=1080)}
+</section>''')
+
+
+# 08b Aujourd'hui / demain
+AD = [("personne", "Une entreprise", "qui veut habiller ses équipes",
+       "Elle découvre votre site, puis doit vous écrire ou vous appeler pour connaître les articles disponibles et leur prix.",
+       "Elle choisit ses vestes, place son logo, voit le prix selon la quantité et commande ou demande un devis en quelques minutes.", ""),
+      ("cible", "Un club", "qui équipe ses joueurs",
+       "Le responsable rassemble les tailles, les noms et les numéros de chacun, puis vous transmet la liste.",
+       "Il commande les maillots en ligne, avec les noms et les numéros, et suit l’avancement de sa commande.", "Avec la boutique de club en option, chaque membre commande et paie sa propre tenue."),
+      ("construire", "Votre atelier", "qui reçoit la commande",
+       "Chaque commande demande plusieurs échanges : tailles, fichier du logo, emplacement, validation du prix.",
+       "La commande arrive complète, avec les tailles, le logo, l’emplacement, l’aperçu validé et le paiement. Elle part en production.", "")]
+def adcol(ic, t, st, a, d, n):
+    nt = f'<p class="adn">{n}</p>' if n else ""
+    return (f'<div class="ad"><div class="adh">{ico(ic, 36, "#0A0A0A", 1.5)}<div><b>{t}</b><span>{st}</span></div></div>'
+            f'<div class="ada"><span class="adl">Aujourd’hui</span><p>{a}</p></div>'
+            f'<div class="add"><span class="adl">Demain, avec votre nouveau site</span><p>{d}</p>{nt}</div></div>')
+P(f'''<section class="page">
+  {mark()}
+  {kick("03", "Ce que nous avons compris")}
+  {T("Ce qui change pour vos clients<br>et pour votre atelier.", size=64, style="position:absolute;left:120px;top:200px;width:1200px")}
+  <div class="ads">{"".join(adcol(*a) for a in AD)}</div>
+  {foot("Ce que nous avons compris")}
 </section>''')
 
 # 09 Nos objectifs
@@ -287,9 +337,9 @@ P(f'''<section class="page">
   <p class="lead3" style="position:absolute;left:120px;top:370px;width:600px;font-size:22px">Nous proposons de réunir quatre fonctionnalités complémentaires au sein d’une même plateforme.</p>
   <div class="fcs" style="left:120px;top:480px;width:600px">{fct}</div>
   <p class="note3" style="left:120px;top:880px;width:600px">Une plateforme accessible sur ordinateur, tablette et smartphone, disponible en français, en allemand et en anglais.</p>
-  {browser(820, 170, 1240, 760, home)}
-  <div style="position:absolute;left:740px;top:520px;z-index:3">{phone}</div>
-  <span class="mq" style="left:1100px;top:950px">Maquette indicative</span>
+  {browser(800, 170, 1088, 740, home)}
+  <div style="position:absolute;left:740px;top:470px;z-index:3;transform:scale(.86);transform-origin:0 0">{phone}</div>
+  <span class="mq" style="left:1180px;top:935px">Maquette indicative</span>
   {foot("Notre proposition", right=1200)}
 </section>''')
 
@@ -312,8 +362,8 @@ P(f'''<section class="page">
   {T("Une vitrine à la hauteur<br>de votre travail.", size=66, style="position:absolute;left:120px;top:200px;width:860px")}
   <p class="lead3" style="position:absolute;left:120px;top:370px;width:740px;font-size:22px">Votre nouveau site internet présentera l’étendue de votre expertise et permettra à chaque visiteur de trouver rapidement la solution correspondant à son besoin.</p>
   <div class="vbs" style="left:120px;top:540px;width:760px">{vit}</div>
-  {browser(980, 170, 1080, 760, realis, "bralina.ch/realisations")}
-  <span class="mq" style="left:980px;top:950px">Maquette indicative</span>
+  {browser(960, 170, 928, 740, realis, "bralina.ch/realisations")}
+  <span class="mq" style="left:960px;top:935px">Maquette indicative</span>
   {foot("Notre proposition", right=1000)}
 </section>''')
 
@@ -342,8 +392,8 @@ P(f'''<section class="page">
   </div>
   <div class="cks two" style="left:120px;top:590px;width:760px">{feat}</div>
   <p class="note3" style="left:120px;top:830px;width:700px">La boutique sera développée sous PrestaShop, une solution e-commerce qui vous permettra de conserver la maîtrise de votre plateforme et de vos données.</p>
-  {browser(960, 170, 1100, 760, shop, "bralina.ch/boutique/vetements-de-travail")}
-  <span class="mq" style="left:960px;top:950px">Maquette indicative · articles dessinés</span>
+  {browser(940, 170, 948, 740, shop, "bralina.ch/boutique/vetements-de-travail")}
+  <span class="mq" style="left:940px;top:935px">Maquette indicative · articles dessinés</span>
   {foot("Notre proposition", right=1000)}
 </section>''')
 
@@ -377,8 +427,8 @@ P(f'''<section class="page ink">
   <p class="lead3 dk" style="position:absolute;left:120px;top:350px;width:640px;font-size:21px">Vos clients pourront personnaliser leurs produits directement en ligne et visualiser le résultat avant de passer commande.</p>
   <div class="stps" style="left:120px;top:470px;width:640px">{steps}</div>
   <p class="note3 dk" style="left:120px;top:870px;width:640px">Votre équipe recevra les informations et les fichiers nécessaires au contrôle du visuel et à la préparation de la production.</p>
-  {browser(860, 170, 1180, 740, cfg, "bralina.ch/personnaliser")}
-  <span class="mq dk" style="left:860px;top:930px">Maquette indicative · logo fictif</span>
+  {browser(840, 170, 1048, 740, cfg, "bralina.ch/personnaliser")}
+  <span class="mq dk" style="left:840px;top:935px">Maquette indicative · logo fictif</span>
   {foot("Notre proposition", dark=True, right=1200)}
 </section>''')
 
@@ -466,6 +516,24 @@ P(f'''<section class="page">
   {foot("Notre proposition")}
 </section>''')
 
+
+# 15b Ce que le site apporte à Bralina
+GAIN = [("personne", "Plus de demandes", "Les entreprises et les clubs qui vous découvrent trouvent tout de suite vos réalisations, vos articles et le moyen de commander."),
+        ("panier", "Des ventes, même atelier fermé", "Vos clients commandent et paient en ligne, le soir comme le week-end, par carte ou TWINT."),
+        ("fichier", "Des commandes prêtes à produire", "Tailles, quantités, logo et emplacement arrivent en une seule fois. Moins d’allers-retours, moins d’erreurs."),
+        ("auto", "Du temps rendu à l’atelier", "Confirmations, suivi et documents partent automatiquement. Vous vous concentrez sur la production."),
+        ("globe", "De nouvelles régions", "Un site en français, en allemand et en anglais, préparé pour Google, pour être trouvé au-delà de votre réseau."),
+        ("bouclier", "Un outil qui vous appartient", "Aucun abonnement de plateforme ni commission sur vos ventes. Votre boutique et vos données restent les vôtres.")]
+gain = "".join(f'<div class="gn6">{ico(i, 36, "#0A0A0A", 1.5)}<b>{t}</b><span>{d}</span></div>' for i, t, d in GAIN)
+P(f'''<section class="page">
+  {mark()}
+  {kick("04", "Notre proposition")}
+  {T("Ce que votre nouveau site<br>apportera à Bralina.", size=64, style="position:absolute;left:120px;top:200px;width:1100px")}
+  <p class="stmt" style="left:1180px;top:214px;width:620px;font-size:24px">Votre savoir-faire reste le même. Le site lui donne plus de portée et vous fait gagner du temps.</p>
+  <div class="gns">{gain}</div>
+  {foot("Notre proposition")}
+</section>''')
+
 # =====================================================================================
 # 16 Notre expertise marketing — CLOWN.ART
 SEC["Votre développement commercial"] = len(pages) + 1
@@ -479,6 +547,7 @@ P(f'''<section class="page">
     <p>Une fois votre plateforme opérationnelle, nous pourrons vous accompagner dans le développement de votre clientèle grâce à votre réseau existant, vos partenariats et des campagnes marketing ciblées.</p>
     <p>Chaque action pourra être mesurée afin d’identifier les investissements qui contribuent à votre chiffre d’affaires.</p>
   </div>
+  <div class="climg" style="left:120px;top:620px;width:700px;height:330px;background-image:url(img/clown-produits.jpg)"><span class="cap">CLOWN.ART · Kit de dessin</span></div>
   <div class="panel3" style="left:940px">
     <div class="cl"><span class="pill dk">Une expérience concrète</span><b class="clt">CLOWN.ART</b><span class="cls">Campagne e-commerce Black Friday 2026</span></div>
     <div class="bns h">{cl}</div>

@@ -178,3 +178,37 @@
 .end23{position:absolute;left:120px;top:810px;width:860px;display:flex;justify-content:space-between;align-items:flex-end}
 .end23 .sig{width:190px;margin:0 0 6px -6px}
 .end23 .ct{display:flex;flex-direction:column;gap:6px;font-size:18px;text-align:right}
+
+/* ---------- v6 : pages Bralina ---------- */
+.pls{position:absolute;display:flex;flex-wrap:wrap;gap:10px}
+.pls .pill{font-size:12px;padding:9px 15px}
+.pill.g{border-color:transparent;background:var(--card)}
+.rfg{position:absolute;left:900px;top:32px;right:32px;bottom:32px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px}
+.rf{position:relative;border-radius:var(--r);overflow:hidden}
+.rf i{position:absolute;inset:0;background-size:cover}
+.rfc{position:absolute;left:18px;bottom:18px;right:18px;display:flex;flex-direction:column;gap:3px;background:rgba(255,255,255,.94);border-radius:16px;padding:12px 16px;font-size:15px;color:var(--g)}
+.rfc b{font-size:17px;font-weight:600;color:var(--ink)}
+.ads{position:absolute;left:120px;right:120px;top:400px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ad{display:flex;flex-direction:column;gap:14px}
+.adh{display:flex;gap:16px;align-items:center;padding-bottom:16px}
+.adh b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em}.adh span{display:block;font-size:17px;color:var(--g);margin-top:2px}
+.ada,.add{border-radius:22px;padding:24px 28px}
+.ada{background:var(--card);min-height:170px}
+.add{background:#0A0A0A;color:#fff;min-height:260px}
+.adl{display:block;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);margin-bottom:12px}
+.add .adl{color:#9A9A9A}
+.ada p{font-size:20px;line-height:1.5;color:#3A3A3A}
+.add p{font-size:21px;line-height:1.5;color:#fff}
+.add p.adn{font-size:15px;color:#A8A8A8;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18)}
+.gns{position:absolute;left:120px;right:120px;top:420px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.gn6{background:var(--card);border-radius:24px;padding:30px 34px 32px;display:flex;flex-direction:column;gap:12px;min-height:250px}
+.gn6 b{font-size:26px;font-weight:600;letter-spacing:-.02em;margin-top:10px}
+.gn6 span{font-size:18px;line-height:1.5;color:var(--g)}
+.climg{position:absolute;border-radius:24px;background-size:cover;background-position:50% 55%;overflow:hidden}
+
+/* ---------- v6.1 : rendu fidèle dans Aperçu (pas d'ombre floue) et césures soignées ---------- */
+.brw,.browser{box-shadow:none;border:1px solid rgba(10,10,10,.14)}
+.phn,.phone{box-shadow:none}
+.amn span.on{box-shadow:none;border:1px solid rgba(10,10,10,.12)}
+h1,h2,h3,.t,.stmt,.cover-t,.cover-s,b,.q,.v{text-wrap:balance}
+p,li,span,em{text-wrap:pretty}
