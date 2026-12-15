@@ -32,3 +32,10 @@ Retours : en attente.
 - Retour Diego sur v3 : pas d'orange (le cuivre est retiré partout), design plus moderne. Enregistré.
 - Intercalaire « Qui nous sommes. » (p. 04) : image réutilisée, pas de nouvelle génération (0 crédit) — `CONTRAST/SOURCES-DESIGN/gabarit-offre/2026-12-14/v4-retouche-E/plateau-final.png` (bureau inspiré de Kuia Neuchâtel, Higgsfield Seedream 5.5, job fe65b3e0-6fb2-493f-ac35-e758fe0a42f6), exportée en `img/kuia-plateau.jpg`.
 - Image générée : elle évoque nos futurs bureaux, ce n'est pas une photo réelle.
+
+## v5 · 15.12.2026 — architecture V2 (23 pages, CHF 14’250.–)
+- Nouvelle image, page 08 « Que se passe-t-il après avoir vu votre logo ? » : bord de terrain de football, panneaux publicitaires vierges, sans personne ni texte. Higgsfield gpt_image_2_6, high, 2k, 16:9, job a2875700-5ca6-4071-8bed-ea308b528e4d, devis 2 crédits. Brut : `raw/G-terrain-a2875700.png`.
+- Logo officiel Bralina (`offre/presentation/assets/logo-bralina-transparent.png`) posé en composition sur le panneau central (ImageMagick, mode produit), jamais généré → `img/gen-terrain-bralina.jpg`.
+- Réutilisés sans génération : photos bralina.ch (dont `bralina-production.jpg`), lot du 15.12 (machine, aiguille, club, commande), bureau Kuia, portraits.
+- Composé en HTML/SVG : maquettes (accueil, réalisations, boutique avec vêtements dessinés, configurateur avec logo fictif « Durand », administration avec données fictives), carte des cantons (fond Code for Germany « click_that_hood », `data/ch-cantons.geojson`).
+- Retours : en attente.
