@@ -84,3 +84,13 @@ Retours : en attente.
   - La classe `.sh` entrait en conflit avec la v3 ; renommée.
   - Les espaces fines (U+202F) avant `: ; ? ! %` sont maintenant réellement appliquées. Elles manquaient déjà dans la V7.
 - Retour client : en attente.
+
+## V9 · 15.12.2026 — transitions entre sections et logos clients
+
+- Demande de Diego : rendre les changements de partie plus clairs (il n’avait pas compris que les études de cas étaient nos références) et ajouter « Ils nous font confiance » avec les logos du site Contrast.
+- Six pages d’ouverture (02 à 07), fond noir : grand numéro, titre, une phrase sur ce que la partie apporte à Samuel, sommaire de la partie avec numéros de page calculés.
+- Ouverture 05 : « Trois projets que nous avons réalisés », les trois références annoncées, bandeau clair « Ils nous font confiance » avec les 9 logos du bandeau du site (contrast-site-v5/assets/02-logo-*.png), passés en niveaux de gris (Qliq assombri) dans img/clients/.
+- Pages de cas : repère « Nos références · projet N sur 3 ».
+- Renvoi « (page 13) » devenu calculé (page 15).
+- 39 pages, rendu Aperçu contrôlé page par page. Aucune génération, 0 crédit. V8 conservée.
+- Retours client : en attente.

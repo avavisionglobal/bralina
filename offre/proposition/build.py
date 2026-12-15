@@ -151,6 +151,33 @@ def statement(sec_n, sec, title, big, paras, dark=True, img=None):
 </section>"""
 
 
+# ---------- v9 : pages d'ouverture de section (transition claire entre les parties) ----------
+CLIENTS = [("masini", "Masini Groupe", 78), ("zuttion", "Zuttion Solution", 50), ("qliq", "Qliq", 62), ("michel-wolf", "Michel Wolf SA", 74),
+           ("eli10", "eli10", 46), ("burkinature", "Burkinature", 74), ("clown", "CLOWN.ART", 64), ("bissap", "Bissap Drink", 52), ("nuee", "Nuée", 40)]
+def opener(n, sec, title, lead, items, refs=False):
+    start = len(pages) + 1
+    lst = "".join(f'<div><span class="i">{k+1:02d}</span><span class="x">{t}</span><span class="p">{start + o:02d}</span></div>'
+                  for k, (t, o) in enumerate(items))
+    top = {3: 600, 4: 560, 5: 480}[len(items)]
+    if not refs:
+        return f"""<section class="page ink sx">
+  {mark(True)}
+  <span class="nb9">{n}</span>
+  {T(title, dark=True, size=88, style=f"position:absolute;left:120px;top:{top}px;width:760px")}
+  <div class="rt" style="left:1000px;top:{top+4}px;width:800px"><p class="lead">{lead}</p><div class="lst">{lst}</div></div>
+  {foot(sec, dark=True)}
+</section>"""
+    logos = "".join(f'<img src="img/clients/{f}.png" alt="{a}" style="height:{h}px">' for f, a, h in CLIENTS)
+    return f"""<section class="page ink sx">
+  {mark(True)}
+  <span class="nb9 sm">{n}</span>
+  {T(title, dark=True, size=80, style="position:absolute;left:120px;top:376px;width:800px")}
+  <div class="rt" style="left:1000px;top:380px;width:800px"><p class="lead">{lead}</p><div class="lst">{lst}</div></div>
+  <div class="band9"><span class="kick" style="left:120px;top:44px">Ils nous font confiance</span><div class="lg9">{logos}</div></div>
+  {foot(sec)}
+</section>"""
+
+
 # ---------- données à compléter par les preuves vérifiées (voir fiche-de-lot) ----------
 # Chiffres d'agence : seulement ceux affichés publiquement ou présentés en direction (02.10.2026).
 # Le ×3,2 « médian » de v7 est retiré : aucun calcul ne le soutient. Pas de photo de bureau réelle : panneau typographique.
@@ -258,6 +285,7 @@ P(f'''<section class="page">
 # =====================================================================================
 # 04 Contrast
 SEC["Qui sommes-nous ?"] = len(pages) + 1
+P(opener("02", "Qui sommes-nous ?", "Qui sommes-nous ?", "Avant de parler de Bralina, nous vous présentons l’agence et les personnes qui travailleront avec vous sur ce projet.", [("L’agence et ses chiffres", 1), ("Quatre expertises réunies", 2), ("Vos interlocuteurs", 3)]))
 P(CONTRAST_PAGE)
 
 # 05 Nos expertises
@@ -296,6 +324,7 @@ P(f'''<section class="page">
 # =====================================================================================
 # 07 Savoir-faire et ambitions
 SEC["Ce que nous avons compris"] = len(pages) + 1
+P(opener("03", "Ce que nous avons compris", "Ce que nous<br>avons compris.", "Ce que nous avons retenu de nos échanges : la force de votre atelier, ce qui limite aujourd’hui vos ventes et le temps que demande chaque commande.", [("Votre savoir-faire et vos réalisations", 1), ("Votre visibilité et votre potentiel", 3), ("Le temps passé sur chaque commande", 5), ("Trois objectifs pour Bralina", 8)]))
 AMB = ["Renforcer votre présence dans le canton de Neuchâtel.", "Gagner des clients dans de nouvelles régions de Suisse.",
        "Donner à votre image le niveau de votre travail.", "Traiter davantage de commandes sans alourdir votre organisation."]
 amb = "".join(f'<div class="ck">{ico("check", 24, "#0A0A0A", 1.8)}<span>{a}</span></div>' for a in AMB)
@@ -421,6 +450,7 @@ P(f'''<section class="page">
 </section>''')
 
 # 13 Simulation du temps économisé (15 minutes par commande)
+SIM_PG = len(pages) + 1
 SIM = [(30, "7 h 30", 90), (50, "12 h 30", 150), (100, "25 heures", 300), (150, "37 h 30", 450)]
 for c, m, a in SIM:
     assert c * 15 * 12 / 60 == a
@@ -458,6 +488,7 @@ P(f'''<section class="page">
 # =====================================================================================
 # 15 La plateforme
 SEC["Notre proposition"] = len(pages) + 1
+P(opener("04", "Notre proposition", "Notre<br>proposition.", "La plateforme que nous proposons de construire pour Bralina, et ce qu’elle change concrètement pour vos clients, vos partenaires et votre équipe.", [("Une plateforme, trois usages", 1), ("La vitrine et la boutique en ligne", 2), ("Le configurateur textile", 4), ("Toute la Suisse et vos clubs", 6), ("La mesure des résultats", 8)]))
 CARDS = [("bralina-ecussons.jpg", "Clubs sportifs"), ("bralina-beg.jpg", "Entreprises"),
          ("bralina-pompiers.jpg", "Associations"), ("bralina-servette.jpg", "Fanions et écussons")]
 home = (SITE_NAV +
@@ -713,13 +744,14 @@ P(f'''<section class="page">
 # =====================================================================================
 # 23–25 Études de cas
 SEC["Nos références"] = len(pages) + 1
-def case(d):
+P(opener("05", "Nos références", "Trois projets que<br>nous avons réalisés.", "Avant de vous demander votre confiance, voici ce que nous avons déjà construit pour d’autres entreprises. Chacun de ces projets répond à un enjeu que l’on retrouve chez Bralina.", [("Masini Groupe · plus de demandes grâce au site", 1), ("CLOWN.ART · une boutique en ligne qui vend", 2), ("Bissap Drink · une marque lancée et commandable en ligne", 3)], refs=True))
+def case(d, i=1):
     res = "".join(f'<div><span class="v">{v}</span><span class="c">{c}</span></div>' for v, c in d["res"])
     blk = "".join(f'<div><span class="kick" style="position:static">{k}</span><p>{t}</p></div>' for k, t in d["blocks"])
     logo = f'<img class="clogo" src="{d["logo"]}" style="height:{d.get("lh", 44)}px">' if d.get("logo") else ""
     return f'''<section class="page">
   {mark()}
-  {kick("05", "Nos références")}
+  {kick("05", f"Nos références · projet {i} sur 3")}
   <div class="csh" style="left:120px;top:190px;width:900px">{logo}<span class="pill g">{d["sector"]}</span></div>
   {T(d["title"], size=50, style="position:absolute;left:120px;top:270px;width:900px")}
   <div class="cblk" style="left:120px;top:430px;width:900px">{blk}</div>
@@ -729,11 +761,12 @@ def case(d):
   <p class="csrc" style="left:120px;top:{d.get("stop", 918)}px;width:900px">{d["src"]}</p>
   {foot("Nos références", right=880)}
 </section>'''
-for d in CASES:
-    P(case(d))
+for i, d in enumerate(CASES, 1):
+    P(case(d, i))
 
 # 26 Trois mois offerts
 SEC["Votre accompagnement"] = len(pages) + 1
+P(opener("06", "Votre accompagnement", "Votre<br>accompagnement.", "Comment nous travaillons avec vous : la méthode, le calendrier de réalisation et les trois mois qui suivent la mise en ligne.", [("Trois mois d’accompagnement offerts", 1), ("Un projet construit avec vous", 2), ("Douze semaines de réalisation", 3)]))
 ACC = ["Une stratégie de lancement adaptée à votre clientèle.", "Les premières actions de communication auprès de vos clients et partenaires.",
        "L’analyse des visites, des demandes et des commandes.", "Des recommandations concrètes pour améliorer vos ventes.", "Un bilan complet après trois mois."]
 acc = "".join(f'<div class="ck">{ico("check", 22, "#0A0A0A", 1.8)}<span>{a}</span></div>' for a in ACC)
@@ -818,6 +851,7 @@ P(f'''<section class="page">
 # =====================================================================================
 # 29 Potentiel économique (hypothèses)
 SEC["Votre investissement"] = len(pages) + 1
+P(opener("07", "Votre investissement", "Votre<br>investissement.", "Ce que la plateforme peut représenter pour Bralina, ce que comprend le projet et son prix, poste par poste.", [("Le potentiel de votre investissement", 1), ("Ce que comprend votre projet", 2), ("Options et maintenance", 3), ("Prix et conditions", 4)]))
 BASKET = 300
 SCN = [(n, n * BASKET * 12) for n in (5, 10, 15, 20)]
 assert [v for _, v in SCN] == [18000, 36000, 54000, 72000]
@@ -835,7 +869,7 @@ P(f'''<section class="page">
   </div>
   <div class="hl29" style="left:120px;top:590px;width:700px"><span class="k">Scénario intermédiaire</span><span class="v">CHF 36’000.–</span>
     <span class="c">de chiffre d’affaires annuel supplémentaire, avec 10 commandes de plus par mois.</span>
-    <span class="c2">À ajouter aux 300 heures par an qu’économiseraient 100 commandes mensuelles traitées en ligne (page 13).</span></div>
+    <span class="c2">À ajouter aux 300 heures par an qu’économiseraient 100 commandes mensuelles traitées en ligne (page {SIM_PG}).</span></div>
   <div class="bars29" style="left:940px;top:200px;width:860px;height:610px"><span class="kick" style="position:absolute;left:0;top:0">Chiffre d’affaires annuel supplémentaire</span>{bars}</div>
   <p class="disc" style="left:940px;top:905px;width:860px">Simulations indicatives. Les volumes de commandes, le panier moyen et les économies de temps sont des hypothèses à adapter aux données réelles de Bralina. Le chiffre d’affaires ne correspond pas au bénéfice.</p>
   {foot("Votre investissement")}
@@ -935,10 +969,10 @@ P(f'''<section class="page ink">
 
 # ---------- assemblage ----------
 TT = len(pages)
-assert TT == 33, TT
+assert TT == 39, TT
 toc = "".join(f'<div class="toc-r"><span class="n">0{i+2}</span><span class="tt">{s}</span><span class="p">{SEC[s]:02d}</span></div>' for i, s in enumerate(SECTIONS))
 pages = [pg.replace("§TOC§", toc).replace("§PG§", f"{i+1:02d} / {TT}") for i, pg in enumerate(pages)]
-CSS = "\n".join((HERE / f).read_text() for f in ("style.css", "v3.css", "v5.css", "v8.css"))
+CSS = "\n".join((HERE / f).read_text() for f in ("style.css", "v3.css", "v5.css", "v8.css", "v9.css"))
 body = "\n".join(pages)
 for ch in (":", ";", "?", "!", "%"):
     body = re.sub(r"(?<=[^\s>]) " + re.escape(ch), "\u202f" + ch, body)
