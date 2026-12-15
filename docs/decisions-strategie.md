@@ -2,6 +2,14 @@
 
 Format : date, décision, raison, remplace, statut, source. Entrée la plus récente en haut.
 
+## 15.12.2026 — Tutoiement de Samuel et proposition sans formule de lettre
+
+- **Décision** : la proposition tutoie Samuel. Plus de « Bonjour Samuel », de lieu et date, ni de signature de Diego avec son nom ; les pages d'ouverture de section ne gardent que le titre et une phrase d'introduction. Les textes des maquettes du site (lus par les clients de Bralina) restent au vouvoiement.
+- **Raison** : Diego connaît Samuel depuis des années. Ils ont travaillé ensemble lorsque Diego était vendeur dans une autre entreprise, pas chez Contrast.
+- **Remplace** : vouvoiement et lettre signée des versions v1 à v9.
+- **Statut** : appliqué dans le PDF v10 (39 pages, `offre/proposition/`).
+- **Source** : retour de Diego du 15.12.2026 sur la v9.
+
 ## 15.12.2026 — Angle commercial : le site comme investissement qui rapporte
 
 - **Décision** : présenter la refonte du site comme un investissement commercial articulé autour de trois objectifs : acquérir (nouveaux clients, nouvelles régions), vendre (boutique en ligne) et optimiser (traitement des demandes et des commandes). Le texte explique d'abord ce que Bralina y gagne, puis ce que nous construisons.

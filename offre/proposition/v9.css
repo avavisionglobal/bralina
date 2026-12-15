@@ -1,6 +1,6 @@
 /* v9 · pages d'ouverture de section et bandeau « Ils nous font confiance » */
-.sx .nb9{position:absolute;left:104px;top:178px;font-size:330px;font-weight:500;letter-spacing:-.06em;line-height:.8;color:#fff}
-.sx .nb9.sm{font-size:190px;top:180px}
+.sx .nb9{position:absolute;left:104px;top:190px;font-size:380px;font-weight:500;letter-spacing:-.06em;line-height:.8;color:#fff}
+
 .sx .t{text-wrap:balance}
 .sx .rt{position:absolute}
 .sx .lead{font-size:30px;line-height:1.35;letter-spacing:-.01em;color:#fff;margin:0 0 48px;text-wrap:pretty}
@@ -12,3 +12,5 @@
 .band9 .kick{color:#0A0A0A}
 .lg9{position:absolute;left:120px;right:120px;top:96px;height:96px;display:flex;align-items:center;justify-content:space-between}
 .lg9 img{display:block;width:auto;max-width:180px;object-fit:contain}
+.end33 .ct{align-items:flex-start;text-align:left}
+.me10{margin-top:26px;padding-top:22px;border-top:1px solid #0A0A0A}.me10 .kick{display:block;margin-bottom:14px;color:#0A0A0A}.me10 b{color:#0A0A0A;font-weight:600}

@@ -94,3 +94,11 @@ Retours : en attente.
 - Renvoi « (page 13) » devenu calculé (page 15).
 - 39 pages, rendu Aperçu contrôlé page par page. Aucune génération, 0 crédit. V8 conservée.
 - Retours client : en attente.
+
+## V10 · 15.12.2026 — tutoiement et pages d'ouverture épurées
+
+- Tutoiement de Samuel dans tout le document (112 passages revus un par un) ; maquettes du site laissées au vouvoiement.
+- Page 2 : « Ton ambition pour Bralina. » remplace « Bonjour Samuel. » ; lieu, date et signature retirés. Conclusion : « Samuel, » et signature retirés, coordonnées conservées.
+- Pages d'ouverture : sommaire de section retiré, seuls numéro, titre et phrase d'introduction restent. Bandeau « Ils nous font confiance » conservé.
+- Rendu Aperçu contrôlé sur les 39 pages. Aucune génération, 0 crédit. V9 conservée.
+- Ajout (même jour) en page 2 : encadré « Un milieu que je connais » — Diego a été vendeur deux ans dans un magasin de sport partenaire de Bralina (nom du magasin non cité, à confirmer).
