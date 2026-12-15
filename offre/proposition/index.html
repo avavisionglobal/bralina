@@ -171,316 +171,440 @@ body{font-family:Figtree,sans-serif;color:#0A0A0A;-webkit-print-color-adjust:exa
 .livs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
 .liv{border:1px solid rgba(255,255,255,.22);padding:22px 20px;display:flex;flex-direction:column;gap:18px;font-size:21px;line-height:1.3;color:#fff;min-height:130px}
 
-/* Compléments au gabarit Contrast (style.css reste la source, inchangé) */
+/* ===== v3 · DA Tribal / R/West, version Contrast (15.12.2026) ===== */
+:root{--cu:#C9875A;--ink:#0A0A0A;--g:#5E5E5E;--line:#E3E3E3}
+.page{background:#FFFFFF}
+.dot{color:var(--cu)}
+.mark{position:absolute;top:84px;width:150px}
+.ft{position:absolute;bottom:56px;display:flex;justify-content:space-between;align-items:flex-end;z-index:6;font-size:15px;font-weight:600;color:var(--ink)}
+.ft>div{display:flex;flex-direction:column;gap:14px}
+.ft i{display:block;width:200px;height:1.5px;background:var(--ink)}
+.ft .pg{font-size:13px;font-weight:400;color:#9A9A9A;letter-spacing:.04em}
+.ft.dk{color:#fff}.ft.dk i{background:#fff}.ft.dk .pg{color:#8F8F8F}
 
-/* couverture */
-.cover-lead{font-size:54px;line-height:1.1;letter-spacing:-.03em;color:#fff;font-weight:400}
-.cover-sub{font-size:26px;line-height:1.4;color:#8F8F8F}
+/* titres gras + point cuivre */
+.t{font-weight:700;font-size:76px;line-height:1.02;letter-spacing:-.035em;color:var(--ink)}
+.t.dk{color:#fff}
+.lead3{font-size:26px;line-height:1.4;color:#3A3A3A;letter-spacing:-.01em}
+.body3{position:absolute}.body3 p{font-size:21px;line-height:1.55;color:#3A3A3A;margin-bottom:18px}
+.kick{position:absolute;font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cu)}
+.kick.dk{color:var(--cu)}
 
-/* lignes à trois colonnes (constat, fonctions, étapes) */
-.rows{display:flex;flex-direction:column}
-.row3{display:grid;grid-template-columns:210px 1fr;gap:32px;padding:30px 0;border-bottom:1px solid #E2E2E2;align-items:start}
-.row3:first-child{border-top:1px solid #0A0A0A}
-.row3 .rt{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
-.row3 .body{margin:0}
-.row3.last .rt{color:#0A0A0A}
+/* plein cadre */
+.bleed{position:absolute;inset:0;background-size:cover}
+.veil-l{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,8,.88) 0%,rgba(8,8,8,.72) 32%,rgba(8,8,8,.15) 62%,rgba(8,8,8,0) 80%),linear-gradient(0deg,rgba(8,8,8,.55) 0%,rgba(8,8,8,0) 30%)}
+.half-r{position:absolute;top:0;right:0;height:1080px;background-size:cover}
+.half-l{position:absolute;top:0;left:0;height:1080px;background-size:cover}
+.cover-t{position:absolute;left:112px;top:330px;font-weight:700;font-size:200px;line-height:.9;letter-spacing:-.055em;color:#fff}
+.cover-s{position:absolute;left:120px;top:560px;font-size:44px;font-weight:500;letter-spacing:-.02em;color:#fff}
+.cover-meta{position:absolute;left:120px;top:760px;display:flex;gap:64px}
+.cover-meta div{display:flex;flex-direction:column;gap:6px}
+.cover-meta span{font-size:14px;color:rgba(255,255,255,.62)}
+.cover-meta b{font-size:19px;font-weight:500;color:#fff}
+.divb{position:absolute;left:112px;bottom:230px;width:1500px}
+.hdiv3{font-weight:700;font-size:140px;line-height:.95;letter-spacing:-.05em;color:#fff;width:1500px}
+.divsub{margin:34px 0 0 8px;width:900px;font-size:30px;line-height:1.35;color:rgba(255,255,255,.78);letter-spacing:-.01em}
 
-/* photos côte à côte */
-.duo{position:absolute;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.duo div{background-size:cover;background-position:center;height:100%}
+/* lettre */
+.letter{position:absolute}.letter p{font-size:22px;line-height:1.6;color:#3A3A3A;margin-bottom:22px}
+.sig{display:block;width:220px;margin:18px 0 6px -6px}
+.signame{font-size:18px;font-weight:600;display:flex;flex-direction:column;gap:4px}
+.signame span{font-weight:400;color:var(--g);font-size:16px}
 
-/* parcours client (fond sombre) */
-.path div{display:grid;grid-template-columns:70px 250px 1fr;padding:19px 0;border-top:1px solid rgba(255,255,255,.16);font-size:21px;line-height:1.4;color:#BDBDBD}
-.path div:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
-.path b{font-weight:500;color:#fff;font-size:22px}
-.path div.last b,.path div.last span:last-child{color:#fff}
+/* sommaire */
+.toc3{position:absolute;border-top:1.5px solid var(--ink)}
+.toc-r{display:grid;grid-template-columns:80px 1fr 80px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line)}
+.toc-r .n{font-size:18px;font-weight:600;color:var(--cu)}
+.toc-r .tt{font-size:44px;font-weight:600;letter-spacing:-.025em}
+.toc-r .p{text-align:right;font-size:18px;color:#9A9A9A}
 
-/* configurateur */
-.feat{display:grid;grid-template-columns:84px 1fr;gap:28px;padding:30px 0;border-bottom:1px solid rgba(255,255,255,.14);align-items:center}
-.feat:first-of-type{border-top:1px solid rgba(255,255,255,.14)}
-.feat .ft{font-size:30px;letter-spacing:-.02em;color:#fff;line-height:1.15}
-.feat p{font-size:20px;line-height:1.45;color:#A8A8A8;margin-top:6px}
+/* réseau One Agency */
+.slate{position:absolute;top:0;height:1080px;background:#2A2E35}
+.net3 .nl{font-family:Figtree;font-size:14px;font-weight:600;letter-spacing:.06em;fill:#fff;text-anchor:middle}
+.net3 .nc{font-family:Figtree;font-size:26px;font-weight:600;fill:#0A0A0A;text-anchor:middle;letter-spacing:-.01em}
 
-/* étapes : tableau Contrast / Bralina */
-.phead,.prow{display:grid;grid-template-columns:330px 1fr 470px;gap:40px;align-items:start}
-.phead{padding-bottom:16px;border-bottom:1px solid #0A0A0A}
-.prow{padding:28px 0;border-bottom:1px solid #E2E2E2}
-.prow .pt{font-size:30px;letter-spacing:-.02em;line-height:1.1}
-.prow .body{margin:0;font-size:21px}
-.prow .you{font-size:20px;line-height:1.45;color:#5A5A5A}
+/* points forts + chiffres */
+.forces3{position:absolute;border-top:1px solid var(--line)}
+.fz{display:grid;grid-template-columns:30px 1fr;gap:26px;padding:22px 0;border-bottom:1px solid var(--line)}
+.fz b{display:block;font-size:24px;font-weight:600;letter-spacing:-.015em}
+.fz span{display:block;font-size:18px;line-height:1.45;color:var(--g);margin-top:4px}
+.panel3{position:absolute;top:0;height:1080px;background:#0A0A0A;color:#fff}
+.bns{position:absolute;left:0;right:0;top:170px;display:flex;flex-direction:column;align-items:center;gap:54px}
+.bn{display:flex;flex-direction:column;align-items:center;gap:12px}
+.bn .v{font-size:132px;font-weight:700;letter-spacing:-.05em;line-height:.95;color:var(--cu)}
+.bn .c{font-size:22px;color:#fff;text-align:center;max-width:520px}
+.src{position:absolute;left:0;right:0;bottom:64px;text-align:center;font-size:14px;color:#8F8F8F}
 
-/* coûts : colonnes sans durée, lignes plus serrées */
-.costs.b .chead,.costs.b .crow{grid-template-columns:60px 1fr 190px}
-.costs.b .crow{padding:12px 0;font-size:20px;line-height:1.3}
-.costs.b .crow .g{font-size:17px}
-.costs.b .ctot{padding:20px 0}
-.costs.b .amt{font-size:24px}
-.opt{border-top:1px solid #E2E2E2;padding:22px 0 0;margin-top:26px}
-.opt .ot{display:flex;justify-content:space-between;font-size:23px;font-weight:500;letter-spacing:-.01em}
+/* équipe */
+.team3{position:absolute;left:880px;right:120px;top:200px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.pp{display:flex;flex-direction:column}
+.ph3{width:100%;aspect-ratio:4/5;background-size:cover;background-position:center top;position:relative}
+.tag3{position:absolute;left:14px;bottom:14px;background:var(--cu);color:#fff;font-size:13px;font-weight:600;padding:7px 12px}
+.pp b{font-size:24px;font-weight:600;margin-top:22px;letter-spacing:-.01em}
+.pp .role{font-size:16px;color:var(--cu);font-weight:600;margin-top:6px}
+.pp .d{font-size:17px;color:var(--g);line-height:1.45;margin-top:10px}
 
-/* conditions : trois chiffres sur fond sombre */
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.facts div{border-top:1px solid rgba(255,255,255,.22);padding-top:18px;display:flex;flex-direction:column;gap:10px}
-.facts .fb{font-size:60px;letter-spacing:-.045em;line-height:1;color:#fff;white-space:nowrap}
-.facts .fd{font-size:18px;line-height:1.4;color:#9A9A9A}
-
-/* placeholder à compléter */
-.todo{border:1px solid rgba(255,255,255,.3);padding:28px 32px;color:#BDBDBD;font-size:22px;line-height:1.5}
-
-/* ---- v2 · Qui nous sommes : pôles en éléments (structure Tribal) ---- */
-.els{position:absolute;display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.el{border:1.5px solid rgba(255,255,255,.85);padding:26px 28px 24px;color:#fff;display:flex;flex-direction:column}
-.el-top{display:flex;justify-content:space-between;align-items:flex-start}
-.sym{font-size:104px;font-weight:500;letter-spacing:-.05em;line-height:.9}
-.el-name{font-size:28px;letter-spacing:-.015em;padding:18px 0 16px;border-bottom:1px solid rgba(255,255,255,.25)}
-.el-svc{list-style:none;margin:14px 0 0;padding:0}
-.el-svc li{display:flex;align-items:center;gap:14px;font-size:18px;color:#CFCFCF;padding:7px 0}
-.el.cp{padding:20px 22px}
-.el.cp .sym{font-size:84px}
-.el.cp .el-name{font-size:24px;padding:12px 0 12px}
-.el.cp .el-svc li{font-size:16px;padding:5px 0}
-.el.dim{border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.18)}
-.el.dim .el-name{border-color:rgba(255,255,255,.08)}
-.el.dim .el-svc li{color:rgba(255,255,255,.18)}
-.el.dim .el-svc svg,.el.dim .mono{opacity:.2}
-/* boucle des synergies */
-.loop .fl{font-family:'Figtree',sans-serif;font-size:19px;fill:#A8A8A8}
-.loop .ls{font-family:'Figtree',sans-serif;font-size:42px;font-weight:500;fill:#fff;text-anchor:middle;letter-spacing:-.04em}
-.loop .ln{font-family:'Figtree',sans-serif;font-size:24px;fill:#fff;letter-spacing:-.01em}
-.loop .lm{font-family:'Space Mono',monospace;font-size:13px;fill:#8F8F8F;letter-spacing:.12em}
-.loop .lc{font-family:'Figtree',sans-serif;font-size:30px;fill:#0A0A0A;text-anchor:middle;letter-spacing:-.02em}
-/* points forts */
-.forces{display:flex;flex-direction:column}
-.force{display:grid;grid-template-columns:34px 1fr;gap:26px;align-items:start;padding:22px 0;border-top:1px solid #E2E2E2}
-.force:last-child{border-bottom:1px solid #E2E2E2}
-.ft2{font-size:25px;letter-spacing:-.015em;color:#0A0A0A}
 /* pôles mobilisés */
-.hsel{font-weight:400;font-size:78px;line-height:1.08;letter-spacing:-.04em;color:#fff}
-.hsel u{text-decoration:none;box-shadow:inset 0 -6px 0 #C9875A}
-.selrows{display:flex;flex-direction:column}
-.selrows div{display:grid;grid-template-columns:90px 1fr;align-items:baseline;padding:18px 0;border-top:1px solid rgba(255,255,255,.18);font-size:24px;color:#fff}
-.selrows div:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
-.sym-s{font-size:34px;font-weight:500;letter-spacing:-.04em}
+.hsel3{position:absolute;left:120px;top:250px;width:820px;font-weight:700;font-size:78px;line-height:1.06;letter-spacing:-.035em;color:#fff}
+.hsel3 u{text-decoration:none;box-shadow:inset 0 -8px 0 var(--cu)}
+.els3{position:absolute;left:1080px;top:180px;width:720px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.el3{border:1.5px solid #fff;padding:24px 26px;height:330px;display:flex;flex-direction:column;color:#fff}
+.el3 .sym{font-size:96px;font-weight:700;letter-spacing:-.05em;line-height:.9}
+.el3 b{font-size:24px;font-weight:600;padding:16px 0 14px;border-bottom:1px solid rgba(255,255,255,.3)}
+.el3 ul{list-style:none;margin-top:12px}
+.el3 li{display:flex;align-items:center;gap:12px;font-size:16px;color:#D0D0D0;padding:5px 0}
+.el3.off{border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.2)}
+.el3.off b{border-color:rgba(255,255,255,.08)}
+.el3.off li{color:rgba(255,255,255,.18)}.el3.off svg{opacity:.18}
+
+/* constat */
+.cs3{position:absolute;border-top:1.5px solid var(--ink)}
+.cs{display:grid;grid-template-columns:260px 1fr;gap:30px;padding:30px 0;border-bottom:1px solid var(--line)}
+.cs .k{font-size:15px;font-weight:600;color:var(--cu);letter-spacing:.04em;text-transform:uppercase;padding-top:5px}
+.cs p{font-size:23px;line-height:1.5;color:#1F1F1F}
+
+/* objectifs */
+.goals3{position:absolute;left:120px;right:120px;top:420px;display:grid;grid-template-columns:repeat(3,1fr);gap:56px}
+.g3{border-top:1.5px solid var(--ink);padding-top:30px;display:flex;flex-direction:column}
+.g3 .gi{margin-bottom:22px}
+.g3 .gn{font-size:16px;font-weight:600;color:var(--cu)}
+.g3 b{font-size:30px;font-weight:600;letter-spacing:-.02em;margin-top:8px;line-height:1.15}
+.g3 p{font-size:19px;line-height:1.5;color:var(--g);margin-top:14px;min-height:118px}
+.kp{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:18px;font-weight:500}
+.kp span{display:block;font-size:13px;color:#9A9A9A;font-weight:400;margin-bottom:6px;letter-spacing:.04em;text-transform:uppercase}
+
+/* fonctions du site */
+.fcs{position:absolute;border-top:1px solid var(--line)}
+.fc{display:grid;grid-template-columns:30px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.fc b{display:block;font-size:24px;font-weight:600}.fc span{display:block;font-size:18px;color:var(--g);margin-top:4px}
+.note3{position:absolute;font-size:17px;line-height:1.5;color:var(--g)}
+.mq{position:absolute;font-size:13px;color:#9A9A9A;letter-spacing:.06em;text-transform:uppercase}
+.mq.dk{color:#8F8F8F}
+
+/* navigateur + site maquette */
+.brw{position:absolute;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.20),0 0 0 1px rgba(0,0,0,.07);z-index:2}
+.bb{height:44px;background:#F0F0F0;display:flex;align-items:center;gap:8px;padding:0 18px}
+.bb i{width:12px;height:12px;border-radius:50%;background:#D5D5D5}
+.bb .url{margin-left:28px;background:#fff;border-radius:7px;height:26px;width:380px;display:flex;align-items:center;padding:0 14px;font-size:13px;color:#7A7A7A}
+.bc{position:relative;color:#0A0A0A}
+.sn{display:flex;align-items:center;gap:30px;height:70px;padding:0 40px;border-bottom:1px solid #EEE;font-size:15px}
+.sn .lg,.pt .lg{font-weight:800;letter-spacing:.22em;font-size:20px;margin-right:24px}
+.sn em{margin-left:auto;font-style:normal;font-size:13px;color:#7A7A7A}
+.sh{display:grid;grid-template-columns:1fr 1fr;height:400px}
+.sht{padding:56px 40px 0 40px}
+.ey{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7A7A7A}
+.sht h3{font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1.03;margin-top:16px}
+.sht p{font-size:16px;line-height:1.5;color:#555;margin-top:16px;max-width:420px}
+.btns{display:flex;gap:12px;margin-top:26px}
+.b1{display:inline-block;background:#0A0A0A;color:#fff;font-size:14px;font-weight:600;padding:13px 20px;border-radius:999px}
+.b2{display:inline-block;border:1.5px solid #0A0A0A;font-size:14px;font-weight:600;padding:12px 20px;border-radius:999px}
+.shi{background-size:cover;background-position:60% 50%}
+.scards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:22px 40px}
+.scards div{display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:600}
+.scards i{display:block;height:160px;background-size:cover;background-position:center;border-radius:6px}
+/* téléphone */
+.phn{width:300px;height:610px;border-radius:46px;background:#111;padding:11px;box-shadow:0 40px 80px rgba(0,0,0,.28);position:relative;z-index:3}
+.pc{width:100%;height:100%;border-radius:36px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.pt{display:flex;justify-content:space-between;align-items:center;padding:30px 20px 14px}
+.pt .lg{font-size:15px;margin:0}
+.pim{display:block;height:250px;background-size:cover;background-position:center}
+.pb{padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.pb b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.sw{display:flex;gap:8px}.sw i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.tiers{display:flex;gap:6px}
+.tiers span{font-size:12px;padding:6px 10px;border:1px solid #DDD;border-radius:6px;color:#555}
+.tiers span.on{background:#0A0A0A;color:#fff;border-color:#0A0A0A}
+.pb .b1{text-align:center;margin-top:4px}
+/* configurateur */
+.cf{display:grid;grid-template-columns:1.1fr 1fr;height:626px}
+.cfl{background:#F3F3F1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.polo{width:380px;height:400px}
+.hint{font-size:13px;color:#666;background:#fff;padding:6px 12px;border-radius:999px}
+.cfr{padding:40px 40px;display:flex;flex-direction:column;gap:18px}
+.cfr .pn{font-size:30px;font-weight:700;letter-spacing:-.025em}
+.cfr .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cfr .lab{width:110px;font-size:13px;color:#777}
+.chip{font-size:13px;padding:7px 12px;border:1px solid #DDD;border-radius:999px}
+.chip.on{background:#0A0A0A;color:#fff;border-color:#0A0A0A}
+.sz{display:flex;flex-direction:column;align-items:center;font-size:12px;color:#777;border:1px solid #DDD;border-radius:6px;padding:5px 12px}
+.sz b{font-size:15px;color:#0A0A0A}
+.cfr .b1{align-self:flex-start;margin-top:8px}
+.ftcs{position:absolute;display:grid;grid-template-columns:1fr 1fr;gap:34px 40px}
+.ftc{display:flex;flex-direction:column;gap:10px;border-top:1px solid rgba(255,255,255,.22);padding-top:18px}
+.ftc b{font-size:22px;font-weight:600;color:#fff}.ftc span{font-size:17px;color:#A8A8A8}
+
+/* parcours */
+.steps3{position:absolute;border-top:1.5px solid var(--ink)}
+.st{display:grid;grid-template-columns:56px 30px 1fr;gap:22px;align-items:start;padding:20px 0;border-bottom:1px solid var(--line)}
+.sn3{font-size:16px;font-weight:600;color:var(--cu);padding-top:4px}
+.st b{display:block;font-size:23px;font-weight:600}.st span{display:block;font-size:18px;color:var(--g);margin-top:3px}
+
+/* option club */
+.price3{position:absolute;display:flex;flex-direction:column;gap:8px;border-top:1.5px solid var(--ink);padding-top:22px;width:700px}
+.price3 .v{font-size:72px;font-weight:700;letter-spacing:-.04em;color:var(--cu)}
+.price3 .c{font-size:18px;color:var(--g)}
+
+/* méthode */
+.meth{position:absolute;width:1700px;height:640px}
+.meth .pnm{font-family:Figtree;font-size:30px;font-weight:700;text-anchor:middle;letter-spacing:-.02em}
+.meth .pwk{font-family:Figtree;font-size:17px;text-anchor:middle}
+.meth .loopl{font-family:Figtree;font-size:16px;font-weight:600;fill:#9A5F38;text-anchor:middle}
+.mc{position:absolute;top:400px;width:330px}
+.mc ul{list-style:none;border-top:1.5px solid var(--ink)}
+.mc li{font-size:18px;padding:9px 0;border-bottom:1px solid var(--line)}
+.mc p{font-size:15px;color:var(--g);margin-top:14px;line-height:1.45}
+.mc p b{color:var(--ink);font-weight:600}
+
+/* calendrier */
+.wk3{position:absolute;top:370px;text-align:center;font-size:14px;color:#8A8A8A;font-weight:600}
+.vl3{position:absolute;top:400px;height:470px;border-left:1px solid #EDEDED}
+.tl3{position:absolute;left:120px;width:540px;font-size:20px;color:#1F1F1F}
+.br3{position:absolute;height:26px;border-radius:13px}
+.br3.p0{background:#0A0A0A}.br3.p1{background:var(--cu)}.br3.p2{border:1.5px solid #0A0A0A;background:#fff}
+.ml3{position:absolute;width:22px;height:22px;background:var(--cu);transform:rotate(45deg)}
+.mlt{position:absolute;width:180px;text-align:center;font-size:14px;font-weight:600}
+.lg3{position:absolute;display:flex;flex-direction:column;gap:10px;font-size:15px;color:#555}
+.lg3 i{display:inline-block;width:30px;height:12px;border-radius:6px;margin-right:12px;vertical-align:0}
+.lg3 i.p0{background:#0A0A0A}.lg3 i.p1{background:var(--cu)}.lg3 i.p2{border:1.5px solid #0A0A0A}
+
+/* référence */
+.todo3{position:absolute;left:1240px;top:440px;width:560px;border:1.5px solid var(--cu);padding:26px 28px;font-size:18px;line-height:1.5;color:#E8E8E8}
+
+/* coûts */
+.cost3{position:absolute}
+.ch3,.cr3{display:grid;grid-template-columns:70px 1fr 170px;gap:20px;align-items:baseline}
+.ch3{font-size:13px;color:#8A8A8A;letter-spacing:.06em;text-transform:uppercase;padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
+.ch3 span:last-child,.cr3 .a{text-align:right}
+.cr3{padding:13px 0;border-bottom:1px solid var(--line)}
+.cr3 .n{font-size:15px;font-weight:600;color:var(--cu)}
+.cr3 b{font-size:22px;font-weight:600}.cr3 em{display:block;font-style:normal;font-size:16px;color:var(--g);margin-top:3px}
+.cr3 .a{font-size:24px;font-weight:500;letter-spacing:-.01em}
+.tot{position:absolute;left:80px;right:80px;top:230px;display:flex;flex-direction:column;gap:12px}
+.tot .k{font-size:16px;color:#A8A8A8;letter-spacing:.06em;text-transform:uppercase}
+.tot .v{font-size:96px;font-weight:700;letter-spacing:-.045em;color:var(--cu);white-space:nowrap;line-height:1}
+.tot .c{font-size:18px;color:#CFCFCF}
+.ex{position:absolute;left:80px;right:80px;top:600px;border-top:1px solid rgba(255,255,255,.2)}
+.ex div{display:grid;grid-template-columns:1fr auto;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.ex b{font-size:21px;font-weight:600}.ex span{grid-column:1;font-size:15px;color:#A8A8A8;margin-top:4px}
+.ex em{grid-row:1/3;grid-column:2;font-style:normal;font-size:22px;align-self:center}
+
+/* conditions */
+.facts3{position:absolute;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.facts3 div{display:flex;flex-direction:column;gap:12px;border-top:1px solid rgba(255,255,255,.25);padding-top:20px}
+.facts3 .v{font-size:66px;font-weight:700;letter-spacing:-.04em;color:var(--cu);white-space:nowrap}
+.facts3 .c{font-size:18px;color:#CFCFCF;line-height:1.45}
+.next3{position:absolute;border-top:1px solid rgba(255,255,255,.2)}
+.next3 div{display:grid;grid-template-columns:70px 1fr;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:24px;color:#fff}
+.next3 span{color:var(--cu);font-weight:600;font-size:17px;padding-top:5px}
+.fine{position:absolute;font-size:14px;line-height:1.55;color:#8F8F8F}
+
+/* merci */
+.end3{position:absolute;left:120px;right:120px;top:700px;display:grid;grid-template-columns:1.5fr 1fr 1.1fr .9fr;gap:48px;border-top:1px solid rgba(255,255,255,.2);padding-top:32px}
+.end3>div{display:flex;flex-direction:column;gap:8px;font-size:20px;color:#fff}
+.end3 .k{font-size:13px;color:#8F8F8F;letter-spacing:.06em;text-transform:uppercase}
+.end3 b{font-weight:600}
+.who3{flex-direction:row !important;gap:24px !important}
+.who3 img{width:96px;height:120px;object-fit:cover;filter:grayscale(1)}
+.who3>div{display:flex;flex-direction:column;gap:8px}
 </style></head><body><section class="page ink">
-  <img src="img/bralina-ecussons.jpg" style="position:absolute;left:1240px;top:0;width:680px;height:1080px;object-fit:cover;object-position:50% 50%">
-  <img class="logo" src="img/logo-white.svg" style="left:112px;top:96px;width:210px">
-  <div class="mono dk" style="position:absolute;left:112px;top:330px">Proposition commerciale · RE-[N°]</div>
-  <h1 class="h1" style="position:absolute;left:104px;top:380px;width:1080px">Bralina.</h1>
-  <p class="cover-lead" style="position:absolute;left:112px;top:570px;width:1060px">Votre atelier, ouvert en ligne.</p>
-  <p class="cover-sub" style="position:absolute;left:112px;top:650px;width:900px">Un site vitrine, une boutique en ligne et un configurateur pour vos textiles personnalisés.</p>
-  <div class="scope" style="position:absolute;left:112px;top:790px;width:1016px"><span class="mono dk">Périmètre</span><span class="">○ Création</span><span class="on">● Web</span><span class="on">● Acquisition</span><span class="">○ Pilotage</span></div>
-  <div class="coverrow" style="right:792px;gap:72px">
-    <div><span class="mono dk">Préparé pour</span><span>Samuel Braz, Bralina Sàrl</span></div>
-    <div><span class="mono dk">Par</span><span>Diego Penaloza Lopez</span></div>
-    <div><span class="mono dk">Date</span><span>[JJ.MM.2026]</span></div>
+  <div class="bleed" style="background-image:url(img/gen-machine.jpg);background-position:60% 50%"></div>
+  <div class="veil-l"></div>
+  <img class="mark" src="img/logo-white.svg" style="left:120px">
+  <h1 class="cover-t">Bralina<span class="dot">.</span></h1>
+  <p class="cover-s">Votre atelier, ouvert en ligne.</p>
+  <div class="cover-meta">
+    <div><span>Proposition commerciale</span><b>RE-[N°]</b></div>
+    <div><span>Préparée pour</span><b>Samuel Braz, Bralina Sàrl</b></div>
+    <div><span>Date</span><b>[JJ.MM.2026]</b></div>
   </div>
+  <div class="ft dk" style="left:120px;right:120px"><div><i></i><span>Contrast × Bralina</span></div></div>
 </section>
 <section class="page">
-  <div class="toplab">Lettre</div>
-  <h2 class="h2" style="position:absolute;left:112px;top:200px;width:620px">Contrast × <br><span class="g">Bralina.</span></h2>
-  <div class="cols2" style="position:absolute;left:880px;top:208px;width:928px">
-    <div>
-      <p class="body">Bonjour Samuel,</p>
-      <p class="body">Vous nous avez décrit ce que vous attendez : un site où vos clients choisissent leurs vêtements, placent leur logo et commandent eux-mêmes, sans passer par un devis.</p>
-      <p class="body">Le savoir-faire est déjà là : l’atelier, les machines, les catalogues et les clubs qui vous font confiance. Ce qui manque, c’est une vitrine qui vend pendant que vous brodez.</p>
-    </div>
-    <div>
-      <p class="body">Ce document reprend ce que nous avons compris, la solution que nous proposons et ce qu’elle représente en temps et en budget. Une seule plateforme, qui vous appartient : pas d’abonnement, pas de commission sur vos ventes.</p>
-      <p class="body">Vous avez un seul interlocuteur, du premier atelier à la mise en ligne.</p>
-      <div class="sign"><span class="signame">Diego Penaloza Lopez</span><span class="mono">Fondateur, Contrast</span></div>
-    </div>
+  <img class="mark" src="img/logo.svg" style="left:120px">
+  <h2 class="t" style="position:absolute;left:120px;top:220px;width:700px">Bonjour Samuel<span class="dot">.</span></h2>
+  <div class="letter" style="left:120px;top:400px;width:620px">
+    <p>Vous nous avez décrit ce que vous attendez : un site où vos clients choisissent leurs vêtements, placent leur logo et commandent eux-mêmes, sans passer par un devis.</p>
+    <p>Le savoir-faire est déjà là. Il manque une vitrine qui vend pendant que vous brodez.</p>
   </div>
-  <div class="foot"><span>Contrast × Bralina</span><span></span><span>02 / 21</span></div>
+  <div class="letter" style="left:880px;top:400px;width:620px">
+    <p>Ce document reprend ce que nous avons compris, la solution que nous proposons et son budget. Une seule plateforme, qui vous appartient.</p>
+    <p>Vous avez un seul interlocuteur, du premier atelier à la mise en ligne.</p>
+    <img class="sig" src="img/signature-diego.svg">
+    <div class="signame">Diego Penaloza Lopez<span>Fondateur, Contrast</span></div>
+  </div>
+  <div class="ft" style="left:120px;right:120px"><div><i></i><span>Lettre</span></div><span class="pg">02 / 22</span></div>
 </section>
 <section class="page">
-  <div class="toplab">Sommaire</div>
-  <h2 class="h2" style="">Ce que vous trouverez<br><span class="g">dans ce document.</span></h2>
-  <div class="toc" style="position:absolute;left:880px;top:200px;width:928px"><div class="toc-row"><span class="mono">01</span><span class="toc-t">Qui nous sommes</span><span class="mono">04</span></div><div class="toc-row"><span class="mono">02</span><span class="toc-t">Ce que nous avons compris</span><span class="mono">10</span></div><div class="toc-row"><span class="mono">03</span><span class="toc-t">Notre proposition</span><span class="mono">13</span></div><div class="toc-row"><span class="mono">04</span><span class="toc-t">Notre approche</span><span class="mono">16</span></div><div class="toc-row"><span class="mono">05</span><span class="toc-t">Investissement</span><span class="mono">19</span></div></div>
-  <div class="foot"><span>Contrast × Bralina</span><span></span><span>03 / 21</span></div>
+  <img class="mark" src="img/logo.svg" style="left:120px">
+  <h2 class="t" style="position:absolute;left:120px;top:220px">Au sommaire<span class="dot">.</span></h2>
+  <div class="toc3" style="left:880px;top:220px;width:920px"><div class="toc-r"><span class="n">01</span><span class="tt">Qui nous sommes</span><span class="p">04</span></div><div class="toc-r"><span class="n">02</span><span class="tt">Ce que nous avons compris</span><span class="p">09</span></div><div class="toc-r"><span class="n">03</span><span class="tt">Notre proposition</span><span class="p">12</span></div><div class="toc-r"><span class="n">04</span><span class="tt">Notre méthode</span><span class="p">17</span></div><div class="toc-r"><span class="n">05</span><span class="tt">Investissement</span><span class="p">20</span></div></div>
+  <div class="ft" style="left:120px;right:120px"><div><i></i><span>Sommaire</span></div><span class="pg">03 / 22</span></div>
 </section>
 <section class="page ink">
-  <div class="toplab dk">Section 01</div>
-  <div class="mono dk" style="position:absolute;left:112px;top:470px">01 / 05</div>
-  <h2 class="hdiv" style="position:absolute;left:104px;top:520px;width:1000px">Qui nous sommes.</h2>
-  <p class="lead dk" style="position:absolute;left:112px;top:680px;width:820px">Une agence marketing à Neuchâtel.<br>Quatre pôles, une même équipe.</p>
-  <div class="dv" style="position:absolute;left:1240px;top:470px;width:568px"><span class="mono dk">Dans cette section</span><div class="dv-row"><span class="mono dk">05</span><span>Quatre pôles</span></div><div class="dv-row"><span class="mono dk">06</span><span>Comment ils travaillent ensemble</span></div><div class="dv-row"><span class="mono dk">07</span><span>Ce que nous faisons bien</span></div><div class="dv-row"><span class="mono dk">08</span><span>L’équipe</span></div><div class="dv-row"><span class="mono dk">09</span><span>Les pôles mobilisés pour Bralina</span></div></div>
-  <div class="foot dk"><span>Contrast × Bralina</span><span>Qui nous sommes</span><span>04 / 21</span></div>
+  <img class="mark" src="img/logo-white.svg" style="left:120px">
+  <div class="divb"><h2 class="hdiv3">Qui nous sommes<span class="dot">.</span></h2>
+  <p class="divsub">Une agence marketing à Neuchâtel. Quatre pôles, une même équipe.</p></div>
+  <div class="ft dk" style="left:120px;right:120px"><div><i></i><span>Qui nous sommes</span></div><span class="pg">04 / 22</span></div>
+</section>
+<section class="page">
+  <img class="mark" src="img/logo.svg" style="left:120px">
+  <h2 class="t" style="position:absolute;left:120px;top:220px;width:700px">Une agence.<br>Quatre pôles<span class="dot">.</span></h2>
+  <div class="body3" style="left:120px;top:480px;width:620px">
+    <p>Création, web, acquisition et pilotage sous un même toit. Nous travaillons ensemble, du développement à la publicité, sur les mêmes chiffres.</p>
+    <p>Chaque mission mobilise seulement les pôles utiles à votre objectif.</p>
+  </div>
+  <div class="slate" style="left:920px;width:1000px"><svg width="1000" height="1080" viewBox="0 0 1000 1080" class="net3"><circle cx="500" cy="520" r="330" fill="none" stroke="rgba(255,255,255,.14)"/><line x1="500.0" y1="190.0" x2="694.0" y2="253.0" stroke="rgba(255,255,255,.10)"/><line x1="500.0" y1="190.0" x2="813.8" y2="622.0" stroke="rgba(255,255,255,.10)"/><line x1="500" y1="520" x2="500.0" y2="190.0" stroke="rgba(255,255,255,.14)"/><line x1="694.0" y1="253.0" x2="813.8" y2="418.0" stroke="rgba(255,255,255,.10)"/><line x1="694.0" y1="253.0" x2="694.0" y2="787.0" stroke="rgba(255,255,255,.10)"/><line x1="500" y1="520" x2="694.0" y2="253.0" stroke="rgba(255,255,255,.14)"/><line x1="813.8" y1="418.0" x2="813.8" y2="622.0" stroke="rgba(255,255,255,.10)"/><line x1="813.8" y1="418.0" x2="500.0" y2="850.0" stroke="rgba(255,255,255,.10)"/><line x1="500" y1="520" x2="813.8" y2="418.0" stroke="rgba(255,255,255,.14)"/><line x1="813.8" y1="622.0" x2="694.0" y2="787.0" stroke="rgba(255,255,255,.10)"/><line x1="813.8" y1="622.0" x2="306.0" y2="787.0" stroke="rgba(255,255,255,.10)"/><line x1="500" y1="520" x2="813.8" y2="622.0" stroke="rgba(255,255,255,.14)"/><line x1="694.0" y1="787.0" x2="500.0" y2="850.0" stroke="rgba(255,255,255,.10)"/><line x1="694.0" y1="787.0" x2="186.2" y2="622.0" stroke="rgba(255,255,255,.10)"/><line x1="500" y1="520" x2="694.0" y2="787.0" stroke="rgba(255,255,255,.14)"/><line x1="500.0" y1="850.0" x2="306.0" y2="787.0" stroke="rgba(255,255,255,.10)"/><line x1="500.0" y1="850.0" x2="186.2" y2="418.0" stroke="rgba(255,255,255,.10)"/><line x1="500" y1="520" x2="500.0" y2="850.0" stroke="rgba(255,255,255,.14)"/><line x1="306.0" y1="787.0" x2="186.2" y2="622.0" stroke="rgba(255,255,255,.10)"/><line x1="306.0" y1="787.0" x2="306.0" y2="253.0" stroke="rgba(255,255,255,.10)"/><line x1="500" y1="520" x2="306.0" y2="787.0" stroke="rgba(255,255,255,.14)"/><line x1="186.2" y1="622.0" x2="186.2" y2="418.0" stroke="rgba(255,255,255,.10)"/><line x1="186.2" y1="622.0" x2="500.0" y2="190.0" stroke="rgba(255,255,255,.10)"/><line x1="500" y1="520" x2="186.2" y2="622.0" stroke="rgba(255,255,255,.14)"/><line x1="186.2" y1="418.0" x2="306.0" y2="253.0" stroke="rgba(255,255,255,.10)"/><line x1="186.2" y1="418.0" x2="694.0" y2="253.0" stroke="rgba(255,255,255,.10)"/><line x1="500" y1="520" x2="186.2" y2="418.0" stroke="rgba(255,255,255,.14)"/><line x1="306.0" y1="253.0" x2="500.0" y2="190.0" stroke="rgba(255,255,255,.10)"/><line x1="306.0" y1="253.0" x2="813.8" y2="418.0" stroke="rgba(255,255,255,.10)"/><line x1="500" y1="520" x2="306.0" y2="253.0" stroke="rgba(255,255,255,.14)"/><circle cx="500.0" cy="190.0" r="48" fill="#3A3F47" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><g transform="translate(482.0 172.0) scale(1.1250)" fill="none" stroke="#FFFFFF" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="22" height="15" rx="3"/><path d="M11 22 L9 27 L16 22"/><path d="M10 12.5 H22 M10 16.5 H18"/></g><text x="500.0" y="126.0" class="nl">MESSAGES</text><circle cx="694.0" cy="253.0" r="48" fill="#3A3F47" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><g transform="translate(676.0 235.0) scale(1.1250)" fill="none" stroke="#FFFFFF" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="22" height="16" rx="2"/><path d="M14 12.5 L20 16 L14 19.5 Z"/></g><text x="694.0" y="189.0" class="nl">VISUELS ET VIDÉO</text><circle cx="813.8" cy="418.0" r="48" fill="#3A3F47" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><g transform="translate(795.8 400.0) scale(1.1250)" fill="none" stroke="#FFFFFF" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="24" height="18" rx="2"/><path d="M4 12 H28"/><path d="M7 9.5 H7.2 M9.6 9.5 H9.8 M12.2 9.5 H12.4"/></g><text x="813.8" y="354.0" class="nl">SITES WEB</text><circle cx="813.8" cy="622.0" r="48" fill="#3A3F47" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><g transform="translate(795.8 604.0) scale(1.1250)" fill="none" stroke="#FFFFFF" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12 H25 L23.5 27 H8.5 Z"/><path d="M12 12 V10 A4 4 0 0 1 20 10 V12"/></g><text x="813.8" y="698.0" class="nl">BOUTIQUES EN LIGNE</text><circle cx="694.0" cy="787.0" r="48" fill="#3A3F47" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><g transform="translate(676.0 769.0) scale(1.1250)" fill="none" stroke="#FFFFFF" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round"><path d="M5 24 L12 17 L17 21 L27 11"/><path d="M21 11 H27 V17"/></g><text x="694.0" y="863.0" class="nl">RÉFÉRENCEMENT</text><circle cx="500.0" cy="850.0" r="48" fill="#3A3F47" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><g transform="translate(482.0 832.0) scale(1.1250)" fill="none" stroke="#FFFFFF" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="7.5"/><path d="M19.5 19.5 L26.5 26.5"/></g><text x="500.0" y="926.0" class="nl">GOOGLE ADS</text><circle cx="306.0" cy="787.0" r="48" fill="#3A3F47" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><g transform="translate(288.0 769.0) scale(1.1250)" fill="none" stroke="#FFFFFF" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.6"/></g><text x="306.0" y="863.0" class="nl">META ADS</text><circle cx="186.2" cy="622.0" r="48" fill="#3A3F47" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><g transform="translate(168.2 604.0) scale(1.1250)" fill="none" stroke="#FFFFFF" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8 H26 L18.5 17 V24 L13.5 26.5 V17 Z"/></g><text x="186.2" y="698.0" class="nl">SUIVI DES DEMANDES</text><circle cx="186.2" cy="418.0" r="48" fill="#3A3F47" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><g transform="translate(168.2 400.0) scale(1.1250)" fill="none" stroke="#FFFFFF" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round"><path d="M5 26.5 H27"/><path d="M8.5 26 V19 M13.5 26 V12 M18.5 26 V15.5 M23.5 26 V8"/></g><text x="186.2" y="354.0" class="nl">MESURE</text><circle cx="306.0" cy="253.0" r="48" fill="#3A3F47" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><g transform="translate(288.0 235.0) scale(1.1250)" fill="none" stroke="#FFFFFF" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round"><path d="M24.5 13.5 A8.8 8.8 0 0 0 9.2 10.6"/><path d="M7.5 18.5 A8.8 8.8 0 0 0 22.8 21.4"/><path d="M8.6 5.8 V10.8 H13.6"/><path d="M23.4 26.2 V21.2 H18.4"/></g><text x="306.0" y="189.0" class="nl">AUTOMATISATIONS</text><circle cx="500" cy="520" r="92" fill="#C9875A"/><text x="500" y="516" class="nc">Votre</text><text x="500" y="546" class="nc">projet</text></svg></div>
+  <div class="ft" style="left:120px;right:1120px"><div><i></i><span>Qui nous sommes</span></div><span class="pg">05 / 22</span></div>
+</section>
+<section class="page">
+  <img class="mark" src="img/logo.svg" style="left:120px">
+  <h2 class="t" style="position:absolute;left:120px;top:220px;width:660px">Ce que nous faisons bien<span class="dot">.</span></h2>
+  <div class="forces3" style="left:120px;top:470px;width:640px"><div class="fz"><svg width="30" height="30" viewBox="0 0 30 30"><g transform="translate(0.0 0.0) scale(0.9375)" fill="none" stroke="#0A0A0A" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="11" r="5"/><path d="M6.5 27 C7.5 20.5 11.5 18 16 18 C20.5 18 24.5 20.5 25.5 27"/></g></svg><div><b>Un seul interlocuteur</b><span>Stratégie, design, développement et annonces dans la même équipe.</span></div></div><div class="fz"><svg width="30" height="30" viewBox="0 0 30 30"><g transform="translate(0.0 0.0) scale(0.9375)" fill="none" stroke="#0A0A0A" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="18" width="9.5" height="8.5"/><rect x="17" y="18" width="9.5" height="8.5"/><rect x="11.25" y="7.5" width="9.5" height="8.5"/></g></svg><div><b>L’outil d’abord</b><span>Nous équipons l’entreprise avant de dépenser en publicité.</span></div></div><div class="fz"><svg width="30" height="30" viewBox="0 0 30 30"><g transform="translate(0.0 0.0) scale(0.9375)" fill="none" stroke="#0A0A0A" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"><path d="M5 26.5 H27"/><path d="M8.5 26 V19 M13.5 26 V12 M18.5 26 V15.5 M23.5 26 V8"/></g></svg><div><b>Des décisions chiffrées</b><span>Chaque semaine, les chiffres décident de la suite.</span></div></div><div class="fz"><svg width="30" height="30" viewBox="0 0 30 30"><g transform="translate(0.0 0.0) scale(0.9375)" fill="none" stroke="#0A0A0A" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="16" r="5.5"/><path d="M16.5 16 H27 M22.5 16 V20.5 M26 16 V19"/></g></svg><div><b>Vous restez propriétaire</b><span>Le site, les données et les accès sont à vous.</span></div></div></div>
+  <div class="panel3" style="left:920px;width:1000px"><div class="bns"><div class="bn"><span class="v">+30</span><span class="c">entreprises accompagnées en Suisse romande.</span></div><div class="bn"><span class="v">1,2 M</span><span class="c">de francs de publicité pilotés pour nos clients.</span></div><div class="bn"><span class="v">×3,2</span><span class="c">de ventes par franc investi en publicité, en médiane.</span></div></div>
+    <p class="src">Chiffres cumulés au 7 août 2026.</p></div>
+  <div class="ft" style="left:120px;right:1120px"><div><i></i><span>Qui nous sommes</span></div><span class="pg">06 / 22</span></div>
+</section>
+<section class="page">
+  <img class="mark" src="img/logo.svg" style="left:120px">
+  <h2 class="t" style="position:absolute;left:120px;top:220px;width:640px">Une petite équipe.<br>Qui vous répond<span class="dot">.</span></h2>
+  <div class="team3"><div class="pp"><div class="ph3" style="background-image:url(img/diego.jpg)"><span class="tag3">Votre interlocuteur</span></div>
+  <b>Diego Penaloza Lopez</b><span class="role">Stratégie et acquisition</span><span class="d">Votre interlocuteur, du cadrage à la mise en ligne.</span></div><div class="pp"><div class="ph3" style="background-image:url(img/nadia.jpg)"></div>
+  <b>Nadia Strica</b><span class="role">Direction artistique</span><span class="d">Elle dessine l’univers du site et les maquettes.</span></div><div class="pp"><div class="ph3" style="background-image:url(img/adrien.jpg)"></div>
+  <b>Adrien Buchs</b><span class="role">Développement</span><span class="d">Il construit la boutique et le configurateur.</span></div></div>
+  <div class="ft" style="left:120px;right:120px"><div><i></i><span>Qui nous sommes</span></div><span class="pg">07 / 22</span></div>
 </section>
 <section class="page ink">
-  <div class="toplab dk">01 · Qui nous sommes</div>
-  <h2 class="h2 dk" style="position:absolute;left:112px;top:200px;width:720px">Quatre pôles.<br><span class="g">Une seule équipe.</span></h2>
-  <p class="lead dk" style="position:absolute;left:112px;top:470px;width:640px">Chaque pôle peut travailler seul. Ensemble, ils couvrent tout le chemin, de la première recherche à la vente.</p>
-  <div class="els" style="left:960px;top:200px;width:848px"><div class="el"><div class="el-top"><span class="sym">Cr</span><span class="mono dk">Attirer</span></div><div class="el-name">Création</div><ul class="el-svc"><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="22" height="15" rx="3"/><path d="M11 22 L9 27 L16 22"/><path d="M10 12.5 H22 M10 16.5 H18"/></g></svg><span>Messages</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="22" height="16" rx="2"/><path d="M14 12.5 L20 16 L14 19.5 Z"/></g></svg><span>Visuels et vidéo</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><path d="M6 26 L16.5 15.5"/><path d="M9 23 C9 14 15 6.5 26 6 C25.5 17 18 23 9 23 Z"/></g></svg><span>Identité</span></li></ul></div><div class="el"><div class="el-top"><span class="sym">We</span><span class="mono dk">Convertir</span></div><div class="el-name">Web</div><ul class="el-svc"><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="24" height="18" rx="2"/><path d="M4 12 H28"/><path d="M7 9.5 H7.2 M9.6 9.5 H9.8 M12.2 9.5 H12.4"/></g></svg><span>Sites vitrines</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12 H25 L23.5 27 H8.5 Z"/><path d="M12 12 V10 A4 4 0 0 1 20 10 V12"/></g></svg><span>Boutiques en ligne</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="18" width="9.5" height="8.5"/><rect x="17" y="18" width="9.5" height="8.5"/><rect x="11.25" y="7.5" width="9.5" height="8.5"/></g></svg><span>Outils sur mesure</span></li></ul></div><div class="el"><div class="el-top"><span class="sym">Ac</span><span class="mono dk">Attirer</span></div><div class="el-name">Acquisition</div><ul class="el-svc"><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><path d="M5 24 L12 17 L17 21 L27 11"/><path d="M21 11 H27 V17"/></g></svg><span>Référencement</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="7.5"/><path d="M19.5 19.5 L26.5 26.5"/></g></svg><span>Campagnes Google</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.6"/></g></svg><span>Campagnes Meta</span></li></ul></div><div class="el"><div class="el-top"><span class="sym">Pi</span><span class="mono dk">Mesurer</span></div><div class="el-name">Pilotage</div><ul class="el-svc"><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8 H26 L18.5 17 V24 L13.5 26.5 V17 Z"/></g></svg><span>Suivi des demandes</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><path d="M5 26.5 H27"/><path d="M8.5 26 V19 M13.5 26 V12 M18.5 26 V15.5 M23.5 26 V8"/></g></svg><span>Mesure des ventes</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><path d="M24.5 13.5 A8.8 8.8 0 0 0 9.2 10.6"/><path d="M7.5 18.5 A8.8 8.8 0 0 0 22.8 21.4"/><path d="M8.6 5.8 V10.8 H13.6"/><path d="M23.4 26.2 V21.2 H18.4"/></g></svg><span>Automatisations</span></li></ul></div></div>
-  <div class="foot dk"><span>Contrast × Bralina</span><span>Qui nous sommes</span><span>05 / 21</span></div>
-</section>
-<section class="page">
-  <div class="toplab">01 · Qui nous sommes</div>
-  <h2 class="h2" style="width:700px">Chaque pôle<br><span class="g">nourrit le suivant.</span></h2>
-  <div style="position:absolute;left:112px;top:470px;width:600px">
-    <p class="lead" style="font-size:30px">Attirer, convertir, mesurer.<br>Puis recommencer, en mieux.</p>
-    <p class="small" style="margin-top:28px">C’est l’avantage d’une seule équipe : rien ne se perd entre le graphiste, le développeur et celui qui gère les annonces.</p>
-  </div>
-  <div class="panel" style="left:880px;width:1040px"><svg width="1040" height="1080" viewBox="0 0 1040 1080" class="loop"><defs><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><circle cx="520" cy="540" r="180" fill="none" stroke="rgba(255,255,255,.10)" stroke-dasharray="2 8"/><path d="M595.1 259.9 A290 290 0 0 1 800.1 464.9" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4" marker-end="url(#ar)"/><text x="749" y="285" class="fl" text-anchor="start">Les visuels deviennent</text><text x="749" y="311" class="fl" text-anchor="start">des annonces.</text><path d="M800.1 615.1 A290 290 0 0 1 595.1 820.1" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4" marker-end="url(#ar)"/><text x="749" y="777" class="fl" text-anchor="start">Les annonces amènent</text><text x="749" y="803" class="fl" text-anchor="start">les clients sur le site.</text><path d="M444.9 820.1 A290 290 0 0 1 239.9 615.1" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4" marker-end="url(#ar)"/><text x="291" y="777" class="fl" text-anchor="end">Chaque commande</text><text x="291" y="803" class="fl" text-anchor="end">est mesurée.</text><path d="M239.9 464.9 A290 290 0 0 1 444.9 259.9" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4" marker-end="url(#ar)"/><text x="291" y="285" class="fl" text-anchor="end">Les chiffres orientent</text><text x="291" y="311" class="fl" text-anchor="end">les prochains contenus.</text><circle cx="520.0" cy="250.0" r="62" fill="#141414" stroke="rgba(255,255,255,.7)" stroke-width="1.3"/><text x="520.0" y="265.0" class="ls">Cr</text><text x="520" y="142" class="ln" text-anchor="middle">Création</text><text x="520" y="166" class="lm" text-anchor="middle">ATTIRER</text><circle cx="810.0" cy="540.0" r="62" fill="#141414" stroke="rgba(255,255,255,.7)" stroke-width="1.3"/><text x="810.0" y="555.0" class="ls">Ac</text><text x="894" y="536" class="ln" text-anchor="start">Acquisition</text><text x="894" y="560" class="lm" text-anchor="start">ATTIRER</text><circle cx="520.0" cy="830.0" r="62" fill="#141414" stroke="rgba(255,255,255,.7)" stroke-width="1.3"/><text x="520.0" y="845.0" class="ls">We</text><text x="520" y="932" class="ln" text-anchor="middle">Web</text><text x="520" y="956" class="lm" text-anchor="middle">CONVERTIR</text><circle cx="230.0" cy="540.0" r="62" fill="#141414" stroke="rgba(255,255,255,.7)" stroke-width="1.3"/><text x="230.0" y="555.0" class="ls">Pi</text><text x="146" y="536" class="ln" text-anchor="end">Pilotage</text><text x="146" y="560" class="lm" text-anchor="end">MESURER</text><circle cx="520" cy="540" r="112" fill="#FFFFFF"/><text x="520" y="536" class="lc">Vos</text><text x="520" y="570" class="lc">ventes</text></svg></div>
-  <div class="foot" style="right:1104px"><span>Contrast × Bralina</span><span>06 / 21</span></div>
-</section>
-<section class="page">
-  <div class="toplab">01 · Qui nous sommes</div>
-  <h2 class="h2" style="width:700px">Ce que nous<br><span class="g">faisons bien.</span></h2>
-  <div class="forces" style="position:absolute;left:112px;top:440px;width:660px"><div class="force"><svg width="34" height="34" viewBox="0 0 34 34"><g transform="translate(0.0 0.0) scale(1.0625)" fill="none" stroke="#0A0A0A" stroke-width="1.41" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="M20.5 11.5 L17.6 17.6 L11.5 20.5 L14.4 14.4 Z"/></g></svg><div><div class="ft2">Un seul interlocuteur</div><p class="small" style="margin:6px 0 0">Stratégie, design, développement et annonces dans la même équipe.</p></div></div><div class="force"><svg width="34" height="34" viewBox="0 0 34 34"><g transform="translate(0.0 0.0) scale(1.0625)" fill="none" stroke="#0A0A0A" stroke-width="1.41" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="18" width="9.5" height="8.5"/><rect x="17" y="18" width="9.5" height="8.5"/><rect x="11.25" y="7.5" width="9.5" height="8.5"/></g></svg><div><div class="ft2">L’outil d’abord</div><p class="small" style="margin:6px 0 0">Nous équipons l’entreprise avant de dépenser en publicité.</p></div></div><div class="force"><svg width="34" height="34" viewBox="0 0 34 34"><g transform="translate(0.0 0.0) scale(1.0625)" fill="none" stroke="#0A0A0A" stroke-width="1.41" stroke-linecap="round" stroke-linejoin="round"><path d="M5 26.5 H27"/><path d="M8.5 26 V19 M13.5 26 V12 M18.5 26 V15.5 M23.5 26 V8"/></g></svg><div><div class="ft2">Des décisions chiffrées</div><p class="small" style="margin:6px 0 0">Chaque semaine, les chiffres décident de la suite.</p></div></div><div class="force"><svg width="34" height="34" viewBox="0 0 34 34"><g transform="translate(0.0 0.0) scale(1.0625)" fill="none" stroke="#0A0A0A" stroke-width="1.41" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="16" r="5.5"/><path d="M16.5 16 H27 M22.5 16 V20.5 M26 16 V19"/></g></svg><div><div class="ft2">Vous restez propriétaire</div><p class="small" style="margin:6px 0 0">Le site, les données et les accès sont à vous.</p></div></div></div>
-  <div class="panel pad" style="left:880px;width:1040px;padding-top:250px"><div class="num"><span class="nb" style="min-width:330px">+30</span><span class="nd">entreprises accompagnées en Suisse romande.</span></div><div class="num"><span class="nb" style="min-width:330px">1,2 M</span><span class="nd">de francs de budget publicitaire pilotés pour nos clients.</span></div><div class="num"><span class="nb" style="min-width:330px">×3,2</span><span class="nd">de ventes pour chaque franc investi en publicité, en médiane.</span></div>
-    <p class="small dk" style="margin-top:28px;font-size:15px">Chiffres cumulés au 7 août 2026.</p></div>
-  <div class="foot" style="right:1104px"><span>Contrast × Bralina</span><span>07 / 21</span></div>
-</section>
-<section class="page">
-  <div class="toplab">01 · Qui nous sommes</div>
-  <h2 class="h2" style="width:700px">Une petite équipe.<br><span class="g">Qui vous répond.</span></h2>
-  <div class="team"><div class="person"><div class="ph" style="background-image:url(img/diego.jpg)"><span class="tag mono">Votre interlocuteur</span></div>
-  <div class="pn">Diego Penaloza Lopez</div><div class="mono" style="margin-top:8px">Stratégie et acquisition</div><p class="small" style="margin-top:14px">Votre interlocuteur du cadrage à la mise en ligne. Il pilote le référencement.</p></div><div class="person"><div class="ph" style="background-image:url(img/nadia.jpg)"></div>
-  <div class="pn">Nadia Strica</div><div class="mono" style="margin-top:8px">Direction artistique</div><p class="small" style="margin-top:14px">Elle dessine l’univers du site, les maquettes et les pages produits.</p></div><div class="person"><div class="ph" style="background-image:url(img/adrien.jpg)"></div>
-  <div class="pn">Adrien Buchs</div><div class="mono" style="margin-top:8px">Développement</div><p class="small" style="margin-top:14px">Il construit la boutique, le configurateur et les liaisons avec l’atelier.</p></div></div>
-  <div class="foot"><span>Contrast × Bralina</span><span>Qui nous sommes</span><span>08 / 21</span></div>
+  <img class="mark" src="img/logo-white.svg" style="left:120px">
+  <h2 class="hsel3">Pour Bralina, nous mobilisons le <u>Web</u> et l’<u>Acquisition</u><span class="dot">.</span></h2>
+  <p class="divsub" style="top:760px;width:720px">Création et Pilotage restent disponibles plus tard, si vous le souhaitez.</p>
+  <div class="els3"><div class="el3 off"><span class="sym">Cr</span><b>Création</b><ul><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="22" height="15" rx="3"/><path d="M11 22 L9 27 L16 22"/><path d="M10 12.5 H22 M10 16.5 H18"/></g></svg><span>Messages</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="22" height="16" rx="2"/><path d="M14 12.5 L20 16 L14 19.5 Z"/></g></svg><span>Visuels et vidéo</span></li></ul></div><div class="el3"><span class="sym">We</span><b>Web</b><ul><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="24" height="18" rx="2"/><path d="M4 12 H28"/><path d="M7 9.5 H7.2 M9.6 9.5 H9.8 M12.2 9.5 H12.4"/></g></svg><span>Site vitrine</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12 H25 L23.5 27 H8.5 Z"/><path d="M12 12 V10 A4 4 0 0 1 20 10 V12"/></g></svg><span>Boutique en ligne</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="18" width="9.5" height="8.5"/><rect x="17" y="18" width="9.5" height="8.5"/><rect x="11.25" y="7.5" width="9.5" height="8.5"/></g></svg><span>Configurateur</span></li></ul></div><div class="el3"><span class="sym">Ac</span><b>Acquisition</b><ul><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><path d="M5 24 L12 17 L17 21 L27 11"/><path d="M21 11 H27 V17"/></g></svg><span>Référencement</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="7.5"/><path d="M19.5 19.5 L26.5 26.5"/></g></svg><span>Fiche Google</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="M5 16 H27 M16 5 C12 9 12 23 16 27 C20 23 20 9 16 5"/></g></svg><span>Trois langues</span></li></ul></div><div class="el3 off"><span class="sym">Pi</span><b>Pilotage</b><ul><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8 H26 L18.5 17 V24 L13.5 26.5 V17 Z"/></g></svg><span>Suivi des commandes</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><path d="M5 26.5 H27"/><path d="M8.5 26 V19 M13.5 26 V12 M18.5 26 V15.5 M23.5 26 V8"/></g></svg><span>Mesure</span></li></ul></div></div>
+  <div class="ft dk" style="left:120px;right:120px"><div><i></i><span>Qui nous sommes</span></div><span class="pg">08 / 22</span></div>
 </section>
 <section class="page ink">
-  <div class="toplab dk">01 · Qui nous sommes</div>
-  <h2 class="hsel" style="position:absolute;left:112px;top:200px;width:880px">Pour Bralina, nous mobilisons le <u>Web</u> et l’<u>Acquisition</u>.</h2>
-  <div class="selrows" style="position:absolute;left:112px;top:640px;width:820px">
-    <div><span class="sym-s">We</span><span>Site vitrine, boutique en ligne et configurateur.</span></div>
-    <div><span class="sym-s">Ac</span><span>Être trouvé sur Google, en trois langues.</span></div>
-  </div>
-  <p class="small dk" style="position:absolute;left:112px;top:850px;width:760px;margin:0">Création et Pilotage restent disponibles plus tard, si vous le souhaitez.</p>
-  <div class="els" style="left:1100px;top:200px;width:708px"><div class="el dim cp"><div class="el-top"><span class="sym">Cr</span><span class="mono dk">Attirer</span></div><div class="el-name">Création</div><ul class="el-svc"><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="22" height="15" rx="3"/><path d="M11 22 L9 27 L16 22"/><path d="M10 12.5 H22 M10 16.5 H18"/></g></svg><span>Messages</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="22" height="16" rx="2"/><path d="M14 12.5 L20 16 L14 19.5 Z"/></g></svg><span>Visuels et vidéo</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><path d="M6 26 L16.5 15.5"/><path d="M9 23 C9 14 15 6.5 26 6 C25.5 17 18 23 9 23 Z"/></g></svg><span>Identité</span></li></ul></div><div class="el cp"><div class="el-top"><span class="sym">We</span><span class="mono dk">Convertir</span></div><div class="el-name">Web</div><ul class="el-svc"><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="24" height="18" rx="2"/><path d="M4 12 H28"/><path d="M7 9.5 H7.2 M9.6 9.5 H9.8 M12.2 9.5 H12.4"/></g></svg><span>Sites vitrines</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12 H25 L23.5 27 H8.5 Z"/><path d="M12 12 V10 A4 4 0 0 1 20 10 V12"/></g></svg><span>Boutiques en ligne</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="18" width="9.5" height="8.5"/><rect x="17" y="18" width="9.5" height="8.5"/><rect x="11.25" y="7.5" width="9.5" height="8.5"/></g></svg><span>Outils sur mesure</span></li></ul></div><div class="el cp"><div class="el-top"><span class="sym">Ac</span><span class="mono dk">Attirer</span></div><div class="el-name">Acquisition</div><ul class="el-svc"><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><path d="M5 24 L12 17 L17 21 L27 11"/><path d="M21 11 H27 V17"/></g></svg><span>Référencement</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="7.5"/><path d="M19.5 19.5 L26.5 26.5"/></g></svg><span>Campagnes Google</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.6"/></g></svg><span>Campagnes Meta</span></li></ul></div><div class="el dim cp"><div class="el-top"><span class="sym">Pi</span><span class="mono dk">Mesurer</span></div><div class="el-name">Pilotage</div><ul class="el-svc"><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8 H26 L18.5 17 V24 L13.5 26.5 V17 Z"/></g></svg><span>Suivi des demandes</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><path d="M5 26.5 H27"/><path d="M8.5 26 V19 M13.5 26 V12 M18.5 26 V15.5 M23.5 26 V8"/></g></svg><span>Mesure des ventes</span></li><li><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#FFFFFF" stroke-width="2.18" stroke-linecap="round" stroke-linejoin="round"><path d="M24.5 13.5 A8.8 8.8 0 0 0 9.2 10.6"/><path d="M7.5 18.5 A8.8 8.8 0 0 0 22.8 21.4"/><path d="M8.6 5.8 V10.8 H13.6"/><path d="M23.4 26.2 V21.2 H18.4"/></g></svg><span>Automatisations</span></li></ul></div></div>
-  <div class="foot dk"><span>Contrast × Bralina</span><span>Qui nous sommes</span><span>09 / 21</span></div>
+  <div class="bleed" style="background-image:url(img/gen-fils.jpg);background-position:70% 50%"></div><div class="veil-l"></div><img class="mark" src="img/logo-white.svg" style="left:120px">
+  <div class="divb"><h2 class="hdiv3">Ce que nous avons compris<span class="dot">.</span></h2>
+  <p class="divsub">Un atelier qui sait tout faire. Un site qui ne vend pas encore.</p></div>
+  <div class="ft dk" style="left:120px;right:120px"><div><i></i><span>Ce que nous avons compris</span></div><span class="pg">09 / 22</span></div>
 </section>
 <section class="page">
-  <div class="toplab">02 · Ce que nous avons compris</div>
-  <h2 class="h2" style="width:720px">Votre atelier.<br><span class="g">Ce qu’il fait déjà bien.</span></h2>
-  <div class="duo" style="left:112px;top:470px;width:680px;height:430px">
-    <div style="background-image:url(img/bralina-beg.jpg)"></div>
-    <div style="background-image:url(img/bralina-pompiers.jpg)"></div>
-  </div>
-  <div class="rows" style="position:absolute;left:880px;top:200px;width:928px"><div class="row3"><span class="mono">Ce qui fonctionne</span><div><div class="rt">Un atelier 100 % Swiss Made</div><p class="body">Broderie, impression, fanions et écussons, sur un parc de machines de dernière génération. Des clubs, des entreprises et des artisans qui vous confient leur image. Onze catalogues de marques reconnues : Craft, Clique, ProJob, Tenson…</p></div></div><div class="row3"><span class="mono">Ce qui bloque</span><div><div class="rt">Un site qui présente, mais ne vend pas</div><p class="body">Chaque commande commence par un appel ou un e-mail, puis un devis, l’envoi du logo, le choix des tailles et la validation. Le site n’existe qu’en français.</p></div></div><div class="row3 last"><span class="mono">Ce que nous en retenons</span><div><div class="rt">Il manque l’outil, pas le savoir-faire</div><p class="body">Vos clients doivent pouvoir commander seuls, à toute heure.</p></div></div></div>
-  <div class="foot"><span>Contrast × Bralina</span><span>Ce que nous avons compris</span><span>10 / 21</span></div>
+  <img class="mark" src="img/logo.svg" style="left:120px">
+  <h2 class="t" style="position:absolute;left:120px;top:220px;width:860px">Le savoir-faire est là<span class="dot">.</span></h2>
+  <div class="cs3" style="left:120px;top:420px;width:820px"><div class="cs"><span class="k">Ce qui fonctionne</span><p>Un atelier 100 % Swiss Made : broderie, impression, fanions, écussons. Des clubs, des entreprises et des artisans fidèles.</p></div><div class="cs"><span class="k">Ce qui bloque</span><p>Chaque commande passe par un appel, un devis, l’envoi du logo et des allers-retours. Le site n’existe qu’en français.</p></div><div class="cs"><span class="k">Ce que nous en retenons</span><p>Il manque l’outil, pas le savoir-faire : vos clients doivent pouvoir commander seuls.</p></div></div>
+  <div class="half-r" style="left:1100px;background-image:url(img/gen-mains.jpg);background-position:50% 40%"></div>
+  <div class="ft" style="left:120px;right:940px"><div><i></i><span>Ce que nous avons compris</span></div><span class="pg">10 / 22</span></div>
 </section>
 <section class="page">
-  <div class="toplab">02 · Ce que nous avons compris</div>
-  <h2 class="h2" style="width:720px">Ce que le nouveau site<br><span class="g">doit vous apporter.</span></h2>
-  <div style="position:absolute;left:112px;top:470px;width:600px">
-    <p class="body">Trois objectifs. Pour chacun, l’indicateur que nous suivrons après la mise en ligne.</p>
-  </div>
-  <div class="goals" style="position:absolute;left:880px;top:200px;width:928px"><div class="goal"><span class="mono">Objectif 01</span>
-  <div><div class="gt">Vendre en ligne, sans devis</div><p class="small">Le client choisit l’article, la couleur, les tailles et la quantité. Le prix baisse avec la quantité. Il paie en ligne.</p></div>
-  <div class="kpi"><span class="mono">Indicateur</span><span>Commandes en ligne par mois</span></div></div><div class="goal"><span class="mono">Objectif 02</span>
-  <div><div class="gt">Laisser le client personnaliser seul</div><p class="small">Il place son logo, voit son prix et valide l’aperçu. La commande arrive complète à l’atelier, avec le fichier du logo.</p></div>
-  <div class="kpi"><span class="mono">Indicateur</span><span>Devis traités à la main</span></div></div><div class="goal"><span class="mono">Objectif 03</span>
-  <div><div class="gt">Ouvrir de nouveaux marchés</div><p class="small">La Suisse alémanique commande dans sa langue. Chaque club peut avoir sa propre boutique.</p></div>
-  <div class="kpi"><span class="mono">Indicateur</span><span>Commandes en allemand, boutiques de clubs</span></div></div></div>
-  <div class="foot"><span>Contrast × Bralina</span><span>Ce que nous avons compris</span><span>11 / 21</span></div>
-</section>
-<section class="page">
-  <div class="toplab">02 · Ce que nous avons compris</div>
-  <h2 class="h2" style="">Ce que vous pouvez<br><span class="g">en attendre.</span></h2>
-  <div style="position:absolute;left:112px;top:470px;width:600px">
-    <p class="body">Et un outil qui se reproduit : chaque nouveau club peut avoir sa boutique, sur le même modèle.</p>
-    <p class="small">Hors frais du prestataire de paiement.</p>
-  </div>
-  <div class="panel pad" style="left:880px;width:1040px;padding-top:200px"><div class="num"><span class="nb">24 h/24</span><span class="nd">Votre boutique prend les commandes le soir et le week-end, sans attendre un devis.</span></div><div class="num"><span class="nb">0 %</span><span class="nd">de commission sur vos ventes. La boutique est à vous, sans abonnement de plateforme.</span></div><div class="num"><span class="nb">3 langues</span><span class="nd">Français, anglais et allemand. La Suisse alémanique commande dans sa langue.</span></div></div>
-  <div class="foot" style="right:1104px"><span>Contrast × Bralina</span><span>12 / 21</span></div>
-</section>
-<section class="page">
-  <div class="toplab">03 · Notre proposition</div>
-  <h2 class="h2" style="">Un seul site.<br><span class="g">Trois fonctions.</span></h2>
-  <div style="position:absolute;left:112px;top:470px;width:620px">
-    <p class="body"><b style="font-weight:500;color:#0A0A0A">Une plateforme, pas cinq.</b> Le site que vous nous avez montré fonctionne avec plusieurs systèmes séparés. Le vôtre n’en aura qu’un : un seul accès, une seule base de clients, un seul endroit pour vos produits et vos commandes.</p>
-    <p class="body"><b style="font-weight:500;color:#0A0A0A">Elle vous appartient.</b> La boutique repose sur PrestaShop, un logiciel libre conçu pour le commerce en ligne. Le code, les données, les comptes clients et l’historique des commandes sont à vous. Pas d’abonnement de plateforme, pas de commission sur vos ventes.</p>
-  </div>
-  <div class="rows" style="position:absolute;left:880px;top:200px;width:928px"><div class="row3"><span class="mono">01 · Présenter</span><div><div class="rt">Site vitrine</div><p class="body">Vos savoir-faire, vos clientèles, vos marques et vos réalisations. Une demande de devis avec envoi du logo.</p></div></div><div class="row3"><span class="mono">02 · Vendre</span><div><div class="rt">Boutique en ligne</div><p class="body">Vos collections en ligne, avec des prix dégressifs par quantité. Paiement par carte, TWINT ou facture.</p></div></div><div class="row3"><span class="mono">03 · Personnaliser</span><div><div class="rt">Configurateur</div><p class="body">Le client place son logo, voit son prix et valide son aperçu avant de commander.</p></div></div></div>
-  <div class="foot"><span>Contrast × Bralina</span><span>Notre proposition</span><span>13 / 21</span></div>
+  <img class="mark" src="img/logo.svg" style="left:120px">
+  <h2 class="t" style="position:absolute;left:120px;top:220px">Trois objectifs<span class="dot">.</span></h2>
+  <div class="goals3"><div class="g3"><div class="gi"><svg width="44" height="44" viewBox="0 0 44 44"><g transform="translate(0.0 0.0) scale(1.3750)" fill="none" stroke="#0A0A0A" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 H8 L11 21 H24 L27 11 H9.5"/><circle cx="12.5" cy="25.5" r="1.6"/><circle cx="22.5" cy="25.5" r="1.6"/></g></svg></div><span class="gn">01</span><b>Vendre en ligne, sans devis</b><p>Le client choisit l’article, la couleur, les tailles et paie en ligne. Le prix baisse avec la quantité.</p>
+  <div class="kp"><span>Indicateur suivi</span>Commandes en ligne par mois</div></div><div class="g3"><div class="gi"><svg width="44" height="44" viewBox="0 0 44 44"><g transform="translate(0.0 0.0) scale(1.3750)" fill="none" stroke="#0A0A0A" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/><path d="M16 3 V8 M16 24 V29 M3 16 H8 M24 16 H29"/></g></svg></div><span class="gn">02</span><b>Laisser le client personnaliser</b><p>Il place son logo, voit son prix et valide l’aperçu. La commande arrive complète à l’atelier.</p>
+  <div class="kp"><span>Indicateur suivi</span>Devis traités à la main</div></div><div class="g3"><div class="gi"><svg width="44" height="44" viewBox="0 0 44 44"><g transform="translate(0.0 0.0) scale(1.3750)" fill="none" stroke="#0A0A0A" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="M5 16 H27 M16 5 C12 9 12 23 16 27 C20 23 20 9 16 5"/></g></svg></div><span class="gn">03</span><b>Ouvrir de nouveaux marchés</b><p>La Suisse alémanique commande dans sa langue. Chaque club peut avoir sa boutique.</p>
+  <div class="kp"><span>Indicateur suivi</span>Commandes en allemand</div></div></div>
+  <div class="ft" style="left:120px;right:120px"><div><i></i><span>Ce que nous avons compris</span></div><span class="pg">11 / 22</span></div>
 </section>
 <section class="page ink">
-  <img src="img/bralina-servette.jpg" style="position:absolute;left:1240px;top:0;width:680px;height:1080px;object-fit:cover;object-position:50% 40%">
-  <div class="toplab dk">03 · Notre proposition</div>
-  <h2 class="h2 dk" style="position:absolute;left:112px;top:180px;width:1060px">Votre client fait tout.<br><span class="g">Vous recevez la commande.</span></h2>
-  <div class="path" style="position:absolute;left:112px;top:430px;width:1040px"><div class=""><span class="mono dk">01</span><b>Il vous trouve</b><span>Sur Google, en cherchant un brodeur ou un équipement de club, en français, en allemand ou en anglais.</span></div><div class=""><span class="mono dk">02</span><b>Il choisit</b><span>L’article, la couleur, les tailles et la quantité. Le prix baisse avec la quantité.</span></div><div class=""><span class="mono dk">03</span><b>Il personnalise</b><span>Il dépose son logo, le place sur le vêtement, choisit la technique et voit son prix.</span></div><div class=""><span class="mono dk">04</span><b>Il valide et paie</b><span>Il approuve l’aperçu, puis paie par carte, TWINT ou facture.</span></div><div class="last"><span class="mono dk">05</span><b>Vous produisez</b><span>La commande arrive complète : quantités par taille, fichier du logo, aperçu validé. Facture et bon de livraison prêts.</span></div></div>
-  <div class="foot dk" style="right:744px"><span>Contrast × Bralina</span><span>14 / 21</span></div>
+  <div class="bleed" style="background-image:url(img/gen-aiguille.jpg);background-position:70% 50%"></div><div class="veil-l"></div><img class="mark" src="img/logo-white.svg" style="left:120px">
+  <div class="divb"><h2 class="hdiv3">Notre proposition<span class="dot">.</span></h2>
+  <p class="divsub">Un seul site pour présenter, vendre et personnaliser.</p></div>
+  <div class="ft dk" style="left:120px;right:120px"><div><i></i><span>Notre proposition</span></div><span class="pg">12 / 22</span></div>
 </section>
 <section class="page">
-  <div class="toplab">03 · Notre proposition</div>
-  <h2 class="h2" style="width:720px">Le logo sur le vêtement.<br><span class="g">Le prix tout de suite.</span></h2>
-  <div style="position:absolute;left:112px;top:470px;width:600px">
-    <p class="body">Le cœur de la boutique : votre client prépare lui-même sa commande personnalisée, comme il le ferait avec vous à l’atelier.</p>
-    <p class="small">Le configurateur place un logo et un texte sur des zones définies. Il ne remplace pas un logiciel de création graphique.</p>
-  </div>
-  <div class="panel pad" style="left:880px;width:1040px;padding-top:180px"><div class="feat"><div class="pico"><svg width="40" height="40" viewBox="0 0 40 40"><g transform="translate(0.0 0.0) scale(1.2500)" fill="none" stroke="#FFFFFF" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/><path d="M16 3 V8 M16 24 V29 M3 16 H8 M24 16 H29"/></g></svg></div><div><div class="ft">Placement</div><p>Des zones définies par type d’article : poitrine, dos, manche, casquette.</p></div></div><div class="feat"><div class="pico"><svg width="40" height="40" viewBox="0 0 40 40"><g transform="translate(0.0 0.0) scale(1.2500)" fill="none" stroke="#FFFFFF" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16.5 L15.5 6 H26 V16.5 L15.5 27 Z"/><circle cx="21" cy="11" r="1.6"/></g></svg></div><div><div class="ft">Prix en direct</div><p>Calculé selon la technique, la taille du marquage et la quantité.</p></div></div><div class="feat"><div class="pico"><svg width="40" height="40" viewBox="0 0 40 40"><g transform="translate(0.0 0.0) scale(1.2500)" fill="none" stroke="#FFFFFF" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16 C8 8.5 24 8.5 28.5 16 C24 23.5 8 23.5 3.5 16 Z"/><circle cx="16" cy="16" r="4"/></g></svg></div><div><div class="ft">Aperçu validé</div><p>Le client approuve le rendu avant de commander. Moins d’allers-retours, moins d’erreurs.</p></div></div><div class="feat"><div class="pico"><svg width="40" height="40" viewBox="0 0 40 40"><g transform="translate(0.0 0.0) scale(1.2500)" fill="none" stroke="#FFFFFF" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.5 H19 L25 10.5 V27.5 H8 Z"/><path d="M19 4.5 V10.5 H25"/><path d="M12 17 H21 M12 21.5 H18"/></g></svg></div><div><div class="ft">Prêt pour l’atelier</div><p>Le fichier du logo est joint à chaque commande.</p></div></div></div>
-  <div class="foot" style="right:1104px"><span>Contrast × Bralina</span><span>15 / 21</span></div>
+  <img class="mark" src="img/logo.svg" style="left:120px">
+  <h2 class="t" style="position:absolute;left:120px;top:220px;width:640px">Un seul site.<br>Trois fonctions<span class="dot">.</span></h2>
+  <div class="fcs" style="left:120px;top:470px;width:560px"><div class="fc"><svg width="30" height="30" viewBox="0 0 30 30"><g transform="translate(0.0 0.0) scale(0.9375)" fill="none" stroke="#0A0A0A" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="24" height="18" rx="2"/><path d="M4 12 H28"/><path d="M7 9.5 H7.2 M9.6 9.5 H9.8 M12.2 9.5 H12.4"/></g></svg><div><b>Présenter</b><span>Savoir-faire, clientèles, réalisations.</span></div></div><div class="fc"><svg width="30" height="30" viewBox="0 0 30 30"><g transform="translate(0.0 0.0) scale(0.9375)" fill="none" stroke="#0A0A0A" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12 H25 L23.5 27 H8.5 Z"/><path d="M12 12 V10 A4 4 0 0 1 20 10 V12"/></g></svg><div><b>Vendre</b><span>Prix dégressifs, carte, TWINT, facture.</span></div></div><div class="fc"><svg width="30" height="30" viewBox="0 0 30 30"><g transform="translate(0.0 0.0) scale(0.9375)" fill="none" stroke="#0A0A0A" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="18" width="9.5" height="8.5"/><rect x="17" y="18" width="9.5" height="8.5"/><rect x="11.25" y="7.5" width="9.5" height="8.5"/></g></svg><div><b>Personnaliser</b><span>Logo placé, prix en direct, aperçu validé.</span></div></div></div>
+  <p class="note3" style="left:120px;top:840px;width:560px">Une boutique PrestaShop qui vous appartient : pas d’abonnement de plateforme, pas de commission sur vos ventes.</p>
+  <div class="brw" style="left:820px;top:170px;width:1240px;height:760px"><div class="bb"><i></i><i></i><i></i><span class="url">bralina.ch</span></div><div class="bc"><div class="sn"><b class="lg">BRALINA</b><span>Boutique</span><span>Personnaliser</span><span>Clubs</span><span>Entreprises</span><span>L’atelier</span><em>FR · DE · EN</em><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#0A0A0A" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 H8 L11 21 H24 L27 11 H9.5"/><circle cx="12.5" cy="25.5" r="1.6"/><circle cx="22.5" cy="25.5" r="1.6"/></g></svg></div><div class="sh"><div class="sht"><span class="ey">Broderie · Impression · Swiss Made</span><h3>Vos couleurs, brodées en Suisse.</h3><p>Choisissez l’article, placez votre logo, voyez votre prix. Nous produisons à l’atelier.</p><div class="btns"><span class="b1">Personnaliser un article</span><span class="b2">Boutique de club</span></div></div><div class="shi" style="background-image:url(img/gen-club.jpg)"></div></div><div class="scards"><div><i style="background-image:url(img/bralina-ecussons.jpg)"></i><span>Clubs de sport</span></div><div><i style="background-image:url(img/bralina-beg.jpg)"></i><span>Entreprises</span></div><div><i style="background-image:url(img/bralina-pompiers.jpg)"></i><span>Sociétés et amicales</span></div><div><i style="background-image:url(img/bralina-servette.jpg)"></i><span>Fanions et écussons</span></div></div></div></div>
+  <div style="position:absolute;left:740px;top:520px"><div class="phn"><div class="pc"><div class="pt"><b class="lg">BRALINA</b><svg width="18" height="18" viewBox="0 0 18 18"><g transform="translate(0.0 0.0) scale(0.5625)" fill="none" stroke="#0A0A0A" stroke-width="2.84" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 H8 L11 21 H24 L27 11 H9.5"/><circle cx="12.5" cy="25.5" r="1.6"/><circle cx="22.5" cy="25.5" r="1.6"/></g></svg></div><i class="pim" style="background-image:url(img/bralina-pompiers.jpg)"></i><div class="pb"><span class="ey">T-shirt · coton bio</span><b>T-shirt brodé</b><div class="sw"><i style="background:#C8102E"></i><i style="background:#1F2A44"></i><i style="background:#0A0A0A"></i><i style="background:#F2F2F2"></i></div><div class="tiers"><span>1–9</span><span class="on">10–24</span><span>25+</span></div><span class="b1">Personnaliser</span></div></div></div></div>
+  <span class="mq" style="left:820px;top:950px">Maquette indicative</span>
+  <div class="ft" style="left:120px;right:1200px"><div><i></i><span>Notre proposition</span></div><span class="pg">13 / 22</span></div>
 </section>
 <section class="page">
-  <div class="toplab">04 · Notre approche</div>
-  <h2 class="h2" style="position:absolute;left:112px;top:150px;width:1500px">Quatre étapes.<br><span class="g">Une validation à chacune.</span></h2>
-  <div style="position:absolute;left:112px;top:400px;width:1696px">
-    <div class="phead mono"><span>Étape</span><span>Ce que fait Contrast</span><span>Ce que nous attendons de Bralina</span></div>
-    <div class="prow"><div><div class="pt">01 · Cadrer</div><div class="mono" style="margin-top:10px">Semaines 1–2</div></div><p class="body">Atelier de cadrage, arborescence, règles de prix (paliers par quantité, tarifs de marquage), choix des collections.</p><p class="you">Les catalogues retenus, votre grille de prix, votre logo.</p></div><div class="prow"><div><div class="pt">02 · Dessiner</div><div class="mono" style="margin-top:10px">Semaines 3–4</div></div><p class="body">Direction artistique et maquettes sur ordinateur et téléphone : accueil, page savoir-faire, catégorie, fiche produit, panier.</p><p class="you">Vos retours, en deux séries.</p></div><div class="prow"><div><div class="pt">03 · Construire</div><div class="mono" style="margin-top:10px">Semaines 5–10</div></div><p class="body">Site vitrine, boutique, catalogue, configurateur, traductions et référencement.</p><p class="you">Photos de réalisations, relecture des textes.</p></div><div class="prow"><div><div class="pt">04 · Lancer</div><div class="mono" style="margin-top:10px">Semaines 11–12</div></div><p class="body">Tests de commande, de paiement et des e-mails. Mise en ligne, redirection de l’ancien site, formation, corrections le premier mois.</p><p class="you">Une commande test et une demi-journée de formation.</p></div>
-  </div>
-  <div class="foot"><span>Contrast × Bralina</span><span>Notre approche</span><span>16 / 21</span></div>
-</section>
-<section class="page">
-  <div class="toplab">04 · Notre approche</div>
-  <h2 class="h2" style="position:absolute;left:112px;top:120px;width:1600px">Douze semaines,<br><span class="g">de l’atelier à la mise en ligne.</span></h2>
-  <div class="vl" style="left:640px"></div><div class="vl" style="left:737px"></div><div class="vl" style="left:835px"></div><div class="vl" style="left:932px"></div><div class="vl" style="left:1029px"></div><div class="vl" style="left:1127px"></div><div class="vl" style="left:1224px"></div><div class="vl" style="left:1321px"></div><div class="vl" style="left:1419px"></div><div class="vl" style="left:1516px"></div><div class="vl" style="left:1613px"></div><div class="vl" style="left:1711px"></div><div class="vl" style="left:1808px"></div><div class="wk mono" style="left:640px;width:97px">S1</div><div class="wk mono" style="left:737px;width:97px">S2</div><div class="wk mono" style="left:835px;width:97px">S3</div><div class="wk mono" style="left:932px;width:97px">S4</div><div class="wk mono" style="left:1029px;width:97px">S5</div><div class="wk mono" style="left:1127px;width:97px">S6</div><div class="wk mono" style="left:1224px;width:97px">S7</div><div class="wk mono" style="left:1321px;width:97px">S8</div><div class="wk mono" style="left:1419px;width:97px">S9</div><div class="wk mono" style="left:1516px;width:97px">S10</div><div class="wk mono" style="left:1613px;width:97px">S11</div><div class="wk mono" style="left:1711px;width:97px">S12</div><div class="tl body" style="top:334px">Atelier de cadrage et règles de prix</div><div class="bar p0" style="top:340px;left:644px;width:187px"></div><div class="tl body" style="top:400px">Direction artistique et maquettes</div><div class="bar p0" style="top:406px;left:839px;width:187px"></div><div class="tl body" style="top:466px">Site vitrine et boutique</div><div class="bar p1" style="top:472px;left:1033px;width:381px"></div><div class="tl body" style="top:532px">Configurateur</div><div class="bar p1" style="top:538px;left:1228px;width:381px"></div><div class="tl body" style="top:598px">Traductions et référencement</div><div class="bar p1" style="top:604px;left:1325px;width:284px"></div><div class="tl body" style="top:664px">Tests en préproduction</div><div class="bar p2" style="top:670px;left:1520px;width:187px"></div><div class="tl body" style="top:730px">Mise en ligne et formation</div><div class="bar p2" style="top:736px;left:1715px;width:89px"></div><div class="tl body" style="top:796px;color:#0A0A0A">Jalons</div><div class="mile" style="left:822px;top:805px"></div><div class="mile" style="left:1016px;top:805px"></div><div class="mile" style="left:1600px;top:805px"></div><div class="mile" style="left:1795px;top:805px"></div><div class="legend mono" style="left:640px;top:880px"><span><i class="p0"></i>Cadrer et dessiner</span><span><i class="p1"></i>Construire</span><span><i class="p2"></i>Lancer</span></div><div class="mono" style="position:absolute;left:640px;top:930px;color:#0A0A0A">◆ S2 Cadrage validé · ◆ S4 Maquettes validées · ◆ S10 Préproduction · ◆ S12 Mise en ligne</div>
-  <p class="small" style="position:absolute;left:112px;top:880px;width:460px;margin:0">Le calendrier démarre à la validation de l’offre et à la réception des contenus.</p>
-  <div class="foot"><span>Contrast × Bralina</span><span>Notre approche</span><span>17 / 21</span></div>
+  <img class="mark" src="img/logo.svg" style="left:120px">
+  <h2 class="t" style="font-size:64px;position:absolute;left:120px;top:220px;width:900px">Votre client fait tout.<br>Vous recevez la commande<span class="dot">.</span></h2>
+  <div class="steps3" style="left:120px;top:450px;width:820px"><div class="st"><span class="sn3">01</span><svg width="30" height="30" viewBox="0 0 30 30"><g transform="translate(0.0 0.0) scale(0.9375)" fill="none" stroke="#0A0A0A" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="7.5"/><path d="M19.5 19.5 L26.5 26.5"/></g></svg><div><b>Il vous trouve</b><span>Sur Google, en français, en allemand ou en anglais.</span></div></div><div class="st"><span class="sn3">02</span><svg width="30" height="30" viewBox="0 0 30 30"><g transform="translate(0.0 0.0) scale(0.9375)" fill="none" stroke="#0A0A0A" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12 H25 L23.5 27 H8.5 Z"/><path d="M12 12 V10 A4 4 0 0 1 20 10 V12"/></g></svg><div><b>Il choisit</b><span>Article, couleur, tailles et quantité.</span></div></div><div class="st"><span class="sn3">03</span><svg width="30" height="30" viewBox="0 0 30 30"><g transform="translate(0.0 0.0) scale(0.9375)" fill="none" stroke="#0A0A0A" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="18" width="9.5" height="8.5"/><rect x="17" y="18" width="9.5" height="8.5"/><rect x="11.25" y="7.5" width="9.5" height="8.5"/></g></svg><div><b>Il personnalise</b><span>Il dépose son logo et voit son prix.</span></div></div><div class="st"><span class="sn3">04</span><svg width="30" height="30" viewBox="0 0 30 30"><g transform="translate(0.0 0.0) scale(0.9375)" fill="none" stroke="#0A0A0A" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="16" rx="2.5"/><path d="M4 13 H28 M8 19.5 H13"/></g></svg><div><b>Il valide et paie</b><span>Carte, TWINT ou facture.</span></div></div><div class="st"><span class="sn3">05</span><svg width="30" height="30" viewBox="0 0 30 30"><g transform="translate(0.0 0.0) scale(0.9375)" fill="none" stroke="#0A0A0A" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10 L16 5 L27 10 V22 L16 27 L5 22 Z"/><path d="M5 10 L16 15 L27 10 M16 15 V27"/></g></svg><div><b>Vous produisez</b><span>Tailles, fichier du logo et aperçu validé arrivent ensemble.</span></div></div></div>
+  <div class="half-r" style="left:1060px;background-image:url(img/gen-commande.jpg);background-position:62% 50%"></div>
+  <div class="ft" style="left:120px;right:980px"><div><i></i><span>Notre proposition</span></div><span class="pg">14 / 22</span></div>
 </section>
 <section class="page ink">
-  <div class="toplab dk">04 · Notre approche</div>
-  <div class="mono dk" style="position:absolute;left:112px;top:420px">Référence · [Secteur]</div>
-  <h1 class="h1" style="position:absolute;left:104px;top:460px;font-size:130px">[Projet client].</h1>
-  <p class="lead dk" style="position:absolute;left:112px;top:620px;width:980px">[Le besoin du client, en une phrase.]</p>
-  <div class="todo" style="position:absolute;left:1240px;top:420px;width:568px">Page à compléter : le projet à présenter reste à choisir (portail FC Colombier, Aventori ou autre). Ce que nous avons livré en trois points, le résultat en une phrase, une capture ordinateur et téléphone.</div>
-  <div class="foot dk"><span>Contrast × Bralina</span><span>Une référence</span><span>18 / 21</span></div>
+  <img class="mark" src="img/logo-white.svg" style="left:120px">
+  <h2 class="t dk" style="font-size:64px;position:absolute;left:120px;top:220px;width:760px">Le logo sur le vêtement.<br>Le prix tout de suite<span class="dot">.</span></h2>
+  <div class="ftcs" style="left:120px;top:520px;width:640px"><div class="ftc"><svg width="30" height="30" viewBox="0 0 30 30"><g transform="translate(0.0 0.0) scale(0.9375)" fill="none" stroke="#FFFFFF" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/><path d="M16 3 V8 M16 24 V29 M3 16 H8 M24 16 H29"/></g></svg><b>Placement</b><span>Zones définies par article.</span></div><div class="ftc"><svg width="30" height="30" viewBox="0 0 30 30"><g transform="translate(0.0 0.0) scale(0.9375)" fill="none" stroke="#FFFFFF" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16.5 L15.5 6 H26 V16.5 L15.5 27 Z"/><circle cx="21" cy="11" r="1.6"/></g></svg><b>Prix en direct</b><span>Selon technique et quantité.</span></div><div class="ftc"><svg width="30" height="30" viewBox="0 0 30 30"><g transform="translate(0.0 0.0) scale(0.9375)" fill="none" stroke="#FFFFFF" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16 C8 8.5 24 8.5 28.5 16 C24 23.5 8 23.5 3.5 16 Z"/><circle cx="16" cy="16" r="4"/></g></svg><b>Aperçu validé</b><span>Moins d’allers-retours.</span></div><div class="ftc"><svg width="30" height="30" viewBox="0 0 30 30"><g transform="translate(0.0 0.0) scale(0.9375)" fill="none" stroke="#FFFFFF" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.5 H19 L25 10.5 V27.5 H8 Z"/><path d="M19 4.5 V10.5 H25"/><path d="M12 17 H21 M12 21.5 H18"/></g></svg><b>Prêt pour l’atelier</b><span>Le logo joint à la commande.</span></div></div>
+  <div class="brw" style="left:860px;top:170px;width:1180px;height:740px"><div class="bb"><i></i><i></i><i></i><span class="url">bralina.ch/personnaliser</span></div><div class="bc"><div class="sn"><b class="lg">BRALINA</b><span>Boutique</span><span>Personnaliser</span><span>Clubs</span><span>Entreprises</span><span>L’atelier</span><em>FR · DE · EN</em><svg width="22" height="22" viewBox="0 0 22 22"><g transform="translate(0.0 0.0) scale(0.6875)" fill="none" stroke="#0A0A0A" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 H8 L11 21 H24 L27 11 H9.5"/><circle cx="12.5" cy="25.5" r="1.6"/><circle cx="22.5" cy="25.5" r="1.6"/></g></svg></div><div class="cf"><div class="cfl"><svg viewBox="0 0 400 420" class="polo"><defs><clipPath id="cr"><circle cx="262" cy="190" r="30"/></clipPath></defs><path d="M70 92 L150 48 Q200 78 250 48 L330 92 L392 176 L334 208 L322 170 L322 404 L78 404 L78 170 L66 208 L8 176 Z" fill="#1F2A44"/><path d="M150 48 L200 108 L250 48" fill="none" stroke="#2E3B5C" stroke-width="10"/><path d="M200 108 V176" stroke="#2E3B5C" stroke-width="3"/><circle cx="200" cy="130" r="4" fill="#3A4A70"/><circle cx="200" cy="156" r="4" fill="#3A4A70"/><rect x="222" y="150" width="80" height="80" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="5 5"/><image href="img/bralina-ecussons.jpg" x="222" y="150" width="80" height="80" preserveAspectRatio="xMidYMid slice" clip-path="url(#cr)"/></svg><div class="hint">Poitrine gauche · 8 × 8 cm</div></div><div class="cfr"><span class="ey">Polo piqué · Marine</span><b class="pn">Polo brodé à votre logo</b><div class="row"><span class="lab">Technique</span><span class="chip on">Broderie</span><span class="chip">Impression</span></div><div class="row"><span class="lab">Emplacement</span><span class="chip on">Poitrine</span><span class="chip">Dos</span><span class="chip">Manche</span></div><div class="row"><span class="lab">Tailles</span><span class="sz">S<b>2</b></span><span class="sz">M<b>6</b></span><span class="sz">L<b>8</b></span><span class="sz">XL<b>4</b></span></div><div class="row"><span class="lab">Prix</span><div class="tiers"><span>1–9</span><span class="on">10–24</span><span>25+</span></div></div><span class="b1">Valider l’aperçu</span></div></div></div></div>
+  <span class="mq dk" style="left:860px;top:930px">Maquette indicative</span>
+  <div class="ft dk" style="left:120px;right:1200px"><div><i></i><span>Notre proposition</span></div><span class="pg">15 / 22</span></div>
 </section>
 <section class="page">
-  <div class="toplab">05 · Investissement</div>
-  <h2 class="h2" style="width:720px">L’investissement.<br><span class="g">Un prix fixe.</span></h2>
-  <div style="position:absolute;left:112px;top:470px;width:640px">
-    <div class="opt" style="margin-top:0"><div class="ot"><span>En option · Boutique de club</span><span>CHF 1’500.–</span></div>
-      <p class="small">Une boutique dédiée au club, publique ou protégée par un code d’accès. Les membres commandent individuellement, avec le flocage du nom et du numéro. Le modèle est réutilisable pour vos autres clubs.</p></div>
-    <div class="opt"><div class="ot"><span>Support et sécurité</span><span>CHF 300.– / an</span></div>
-      <p class="small">Mises à jour de sécurité, sauvegardes quotidiennes, surveillance du site et support par e-mail. Compris la première année.</p></div>
+  <div class="half-l" style="width:900px;background-image:url(img/gen-club.jpg);background-position:62% 50%"></div>
+  <img class="mark" src="img/logo.svg" style="left:1000px">
+  <span class="kick" style="left:1000px;top:220px">En option</span>
+  <h2 class="t" style="position:absolute;left:1000px;top:260px;width:800px">Une boutique<br>pour chaque club<span class="dot">.</span></h2>
+  <div class="body3" style="left:1000px;top:500px;width:700px">
+    <p>Une page dédiée au club, publique ou protégée par un code. Les membres commandent eux-mêmes, avec leur nom et leur numéro.</p>
+    <p>Le modèle se réutilise pour chaque nouveau club.</p>
   </div>
-  <div class="costs b" style="position:absolute;left:880px;top:170px;width:928px">
-    <div class="chead mono"><span>Poste</span><span>Contenu</span><span style="text-align:right">Montant</span></div>
-    <div class="crow"><span class="mono">01</span><span><b>Cadrage et structure</b><br><span class="g">Atelier, arborescence, règles de prix</span></span><span class="amt">CHF 500.–</span></div><div class="crow"><span class="mono">02</span><span><b>Design et maquettes</b><br><span class="g">Direction artistique, maquettes ordinateur et téléphone</span></span><span class="amt">CHF 1’500.–</span></div><div class="crow"><span class="mono">03</span><span><b>Site vitrine</b><br><span class="g">Savoir-faire, clientèles, marques, réalisations, demande de devis</span></span><span class="amt">CHF 1’500.–</span></div><div class="crow"><span class="mono">04</span><span><b>Boutique en ligne</b><br><span class="g">Catalogue, prix dégressifs, paiement en ligne, comptes clients, factures</span></span><span class="amt">CHF 4’500.–</span></div><div class="crow"><span class="mono">05</span><span><b>Référencement et mesure</b><br><span class="g">Redirections, recherches locales, fiche Google, suivi des commandes</span></span><span class="amt">CHF 1’000.–</span></div><div class="crow"><span class="mono">06</span><span><b>Configurateur et personnalisation</b><br><span class="g">Logo sur le produit, prix en direct, aperçu validé</span></span><span class="amt">CHF 1’500.–</span></div><div class="crow"><span class="mono">07</span><span><b>Langues</b><br><span class="g">Site, boutique et e-mails en anglais et en allemand</span></span><span class="amt">CHF 1’000.–</span></div>
-    <div class="ctot"><span>Total</span><span class="amt">CHF 11’500.–</span></div>
-    <p class="small" style="margin-top:18px">Mise en ligne et formation comprises. Exonéré de la TVA.</p>
-  </div>
-  <div class="foot"><span>Contrast × Bralina</span><span>Investissement</span><span>19 / 21</span></div>
+  <div class="price3" style="left:1000px;top:760px"><span class="v">CHF 1’500.–</span><span class="c">en plus du site, une fois</span></div>
+  <div class="ft" style="left:1000px;right:120px"><div><i></i><span>Notre proposition</span></div><span class="pg">16 / 22</span></div>
+</section>
+<section class="page">
+  <img class="mark" src="img/logo.svg" style="left:120px">
+  <h2 class="t" style="position:absolute;left:120px;top:200px">Notre méthode<span class="dot">.</span></h2>
+  <p class="lead3" style="position:absolute;left:880px;top:214px;width:880px">Quatre étapes, douze semaines. Rien ne passe à l’étape suivante sans votre accord.</p>
+  <div class="meth" style="left:110px;top:340px"><svg width="1700" height="396" viewBox="0 -10 1700 396"><rect x="516" y="40" width="748" height="336" rx="168" fill="rgba(201,135,90,.13)" stroke="#C9875A" stroke-dasharray="6 7"/><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#0A0A0A" stroke-width="1.5"/></marker></defs><line x1="346" y1="208" x2="550" y2="208" stroke="#0A0A0A" stroke-width="1.4" marker-end="url(#ah)"/><circle cx="230" cy="208" r="108" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/><text x="230" y="206" class="pnm" fill="#0A0A0A">Cadrer</text><text x="230" y="238" class="pwk" fill="#0A0A0A">S1–S2</text><line x1="786" y1="208" x2="990" y2="208" stroke="#0A0A0A" stroke-width="1.4" marker-end="url(#ah)"/><circle cx="670" cy="208" r="108" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/><text x="670" y="206" class="pnm" fill="#0A0A0A">Dessiner</text><text x="670" y="238" class="pwk" fill="#0A0A0A">S3–S4</text><line x1="1226" y1="208" x2="1430" y2="208" stroke="#0A0A0A" stroke-width="1.4" marker-end="url(#ah)"/><circle cx="1110" cy="208" r="108" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.6"/><text x="1110" y="206" class="pnm" fill="#0A0A0A">Construire</text><text x="1110" y="238" class="pwk" fill="#0A0A0A">S5–S10</text><circle cx="1550" cy="208" r="108" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="1.6"/><text x="1550" y="206" class="pnm" fill="#FFFFFF">Lancer</text><text x="1550" y="238" class="pwk" fill="#FFFFFF">S11–S12</text><path d="M710 62 Q890.0 6 1070 62" fill="none" stroke="#0A0A0A" stroke-width="1.4" marker-end="url(#ah)"/><path d="M1070 354 Q890.0 412 710 354" fill="none" stroke="#0A0A0A" stroke-width="1.4" marker-end="url(#ah)"/><text x="890.0" y="10" class="loopl">Validé avec vous à chaque étape</text></svg><div class="mc" style="left:60px"><ul><li>Atelier de cadrage</li><li>Règles de prix</li><li>Choix des collections</li></ul><p><b>De votre côté :</b> Vos catalogues et votre grille de prix.</p></div><div class="mc" style="left:500px"><ul><li>Direction artistique</li><li>Maquettes ordinateur et mobile</li><li>Deux séries de retours</li></ul><p><b>De votre côté :</b> Vos retours.</p></div><div class="mc" style="left:940px"><ul><li>Site et boutique</li><li>Configurateur</li><li>Traductions et référencement</li></ul><p><b>De votre côté :</b> Photos et relecture des textes.</p></div><div class="mc" style="left:1380px"><ul><li>Tests de commande</li><li>Mise en ligne</li><li>Formation</li></ul><p><b>De votre côté :</b> Une commande test.</p></div></div>
+  <div class="ft" style="left:120px;right:120px"><div><i></i><span>Notre méthode</span></div><span class="pg">17 / 22</span></div>
+</section>
+<section class="page">
+  <img class="mark" src="img/logo.svg" style="left:120px">
+  <h2 class="t" style="position:absolute;left:120px;top:200px">Douze semaines<span class="dot">.</span></h2>
+  <p class="lead3" style="position:absolute;left:880px;top:214px;width:880px">De l’atelier de cadrage à la mise en ligne. Le calendrier démarre à la validation de l’offre.</p>
+  <div class="wk3" style="left:700px;width:92px">S1</div><div class="wk3" style="left:792px;width:92px">S2</div><div class="wk3" style="left:883px;width:92px">S3</div><div class="wk3" style="left:975px;width:92px">S4</div><div class="wk3" style="left:1067px;width:92px">S5</div><div class="wk3" style="left:1158px;width:92px">S6</div><div class="wk3" style="left:1250px;width:92px">S7</div><div class="wk3" style="left:1342px;width:92px">S8</div><div class="wk3" style="left:1433px;width:92px">S9</div><div class="wk3" style="left:1525px;width:92px">S10</div><div class="wk3" style="left:1617px;width:92px">S11</div><div class="wk3" style="left:1708px;width:92px">S12</div><div class="vl3" style="left:700px"></div><div class="vl3" style="left:792px"></div><div class="vl3" style="left:883px"></div><div class="vl3" style="left:975px"></div><div class="vl3" style="left:1067px"></div><div class="vl3" style="left:1158px"></div><div class="vl3" style="left:1250px"></div><div class="vl3" style="left:1342px"></div><div class="vl3" style="left:1433px"></div><div class="vl3" style="left:1525px"></div><div class="vl3" style="left:1617px"></div><div class="vl3" style="left:1708px"></div><div class="vl3" style="left:1800px"></div><div class="tl3" style="top:416px">Atelier de cadrage et règles de prix</div><div class="br3 p0" style="top:420px;left:704px;width:175px"></div><div class="tl3" style="top:480px">Direction artistique et maquettes</div><div class="br3 p0" style="top:484px;left:887px;width:175px"></div><div class="tl3" style="top:544px">Site vitrine et boutique</div><div class="br3 p1" style="top:548px;left:1071px;width:359px"></div><div class="tl3" style="top:608px">Configurateur</div><div class="br3 p1" style="top:612px;left:1254px;width:359px"></div><div class="tl3" style="top:672px">Traductions et référencement</div><div class="br3 p1" style="top:676px;left:1346px;width:267px"></div><div class="tl3" style="top:736px">Tests en préproduction</div><div class="br3 p2" style="top:740px;left:1529px;width:175px"></div><div class="tl3" style="top:800px">Mise en ligne et formation</div><div class="br3 p2" style="top:804px;left:1712px;width:84px"></div><div class="ml3" style="left:872px;top:878px"></div><div class="mlt" style="left:793px;top:912px">Cadrage validé</div><div class="ml3" style="left:1056px;top:878px"></div><div class="mlt" style="left:977px;top:912px">Maquettes validées</div><div class="ml3" style="left:1606px;top:878px"></div><div class="mlt" style="left:1527px;top:912px">Préproduction</div><div class="ml3" style="left:1789px;top:878px"></div><div class="mlt" style="left:1710px;top:912px">Mise en ligne</div>
+  <div class="lg3" style="left:120px;top:882px"><span><i class="p0"></i>Cadrer et dessiner</span><span><i class="p1"></i>Construire</span><span><i class="p2"></i>Lancer</span></div>
+  <div class="ft" style="left:120px;right:120px"><div><i></i><span>Notre méthode</span></div><span class="pg">18 / 22</span></div>
 </section>
 <section class="page ink">
-  <img src="img/bralina-ecusson-detail.jpg" style="position:absolute;left:1240px;top:0;width:680px;height:1080px;object-fit:cover;object-position:50% 50%">
-  <div class="toplab dk">05 · Investissement</div>
-  <h2 class="h2 dk" style="position:absolute;left:112px;top:180px;width:1060px">Conditions.<br><span class="g">Et prochaine étape.</span></h2>
-  <div class="facts" style="position:absolute;left:112px;top:420px;width:1040px">
-    <div><span class="fb">50 / 50</span><span class="fd">CHF 5’750.– à la commande,<br>CHF 5’750.– à la mise en ligne.</span></div>
-    <div><span class="fb">12</span><span class="fd">semaines de réalisation.</span></div>
-    <div><span class="fb">CHF 300</span><span class="fd">par an pour le support,<br>dès la deuxième année.</span></div>
+  <img class="mark" src="img/logo-white.svg" style="left:120px">
+  <span class="kick dk" style="left:120px;top:400px">Une référence</span>
+  <h2 class="hdiv3" style="top:440px">[Projet client]<span class="dot">.</span></h2>
+  <p class="divsub" style="top:620px">[Le besoin du client, en une phrase.]</p>
+  <div class="todo3">À compléter : le projet à présenter (portail FC Colombier, Aventori ou autre), ce que nous avons livré, le résultat, une capture ordinateur et mobile.</div>
+  <div class="ft dk" style="left:120px;right:120px"><div><i></i><span>Notre méthode</span></div><span class="pg">19 / 22</span></div>
+</section>
+<section class="page">
+  <img class="mark" src="img/logo.svg" style="left:120px">
+  <h2 class="t" style="position:absolute;left:120px;top:200px">L’investissement<span class="dot">.</span></h2>
+  <div class="cost3" style="left:120px;top:360px;width:1000px"><div class="ch3"><span></span><span>Poste</span><span>CHF</span></div><div class="cr3"><span class="n">01</span><span><b>Cadrage et structure</b><em>Atelier, arborescence, règles de prix</em></span><span class="a">500.–</span></div><div class="cr3"><span class="n">02</span><span><b>Design et maquettes</b><em>Direction artistique, ordinateur et mobile</em></span><span class="a">1’500.–</span></div><div class="cr3"><span class="n">03</span><span><b>Site vitrine</b><em>Savoir-faire, clientèles, réalisations, demande de devis</em></span><span class="a">1’500.–</span></div><div class="cr3"><span class="n">04</span><span><b>Boutique en ligne</b><em>Catalogue, prix dégressifs, paiement, comptes clients</em></span><span class="a">4’500.–</span></div><div class="cr3"><span class="n">05</span><span><b>Configurateur</b><em>Logo sur le produit, prix en direct, aperçu validé</em></span><span class="a">1’500.–</span></div><div class="cr3"><span class="n">06</span><span><b>Référencement et mesure</b><em>Redirections, recherches locales, fiche Google</em></span><span class="a">1’000.–</span></div><div class="cr3"><span class="n">07</span><span><b>Langues</b><em>Site, boutique et e-mails en allemand et en anglais</em></span><span class="a">1’000.–</span></div></div>
+  <div class="panel3" style="left:1240px;width:680px">
+    <div class="tot"><span class="k">Total, prix fixe</span><span class="v">CHF 11’500.–</span><span class="c">Mise en ligne et formation comprises. Exonéré de TVA.</span></div>
+    <div class="ex"><div><b>Boutique de club</b><span>En option</span><em>CHF 1’500.–</em></div>
+      <div><b>Support et sécurité</b><span>Offert la première année</span><em>CHF 300.– / an</em></div></div>
   </div>
-  <div class="next" style="position:absolute;left:112px;top:640px;width:1040px">
-    <div><span class="mono dk">01</span><span>Vous validez l’offre.</span></div>
-    <div><span class="mono dk">02</span><span>Nous fixons l’atelier de cadrage.</span></div>
-    <div><span class="mono dk">03</span><span>Votre boutique est en ligne douze semaines plus tard.</span></div>
-  </div>
-  <p class="small dk" style="position:absolute;left:112px;top:880px;width:1040px;font-size:15px;margin:0">Non compris : l’hébergement et le nom de domaine, facturés par l’hébergeur à votre nom ; les frais du prestataire de paiement, environ 2.9 % et CHF 0.30 par transaction par carte ; les modules payants éventuels ; la photographie. Aucun travail supplémentaire n’est facturé sans votre accord écrit préalable. Offre valable jusqu’au [JJ.MM.2027].</p>
-  <div class="foot dk" style="right:744px"><span>Contrast × Bralina</span><span>20 / 21</span></div>
+  <div class="ft" style="left:120px;right:800px"><div><i></i><span>Investissement</span></div><span class="pg">20 / 22</span></div>
 </section>
 <section class="page ink">
-  <img class="logo" src="img/logo-white.svg" style="left:112px;top:96px;width:210px">
-  <h2 class="hdiv" style="position:absolute;left:104px;top:330px">Merci.</h2>
-  <p class="lead dk" style="position:absolute;left:112px;top:490px;width:1200px">Parlons-en de vive voix.</p>
-  <div class="endgrid">
-    <div class="who"><img src="img/diego.jpg"><div><span class="mono dk">Votre interlocuteur</span><span>Diego Penaloza Lopez</span><span class="g">Fondateur, Contrast</span></div></div>
-    <div><span class="mono dk">Contact</span><span>+41 78 964 97 32</span><span>info@contrast-marketing.ch</span></div>
-    <div><span class="mono dk">Adresse</span><span>Rue de l’Hôpital 8a</span><span>2024 La Grande-Béroche</span></div>
-    <div><span class="mono dk">Web</span><span>contrast-marketing.ch</span></div>
+  <div class="half-r" style="left:1240px;background-image:url(img/bralina-ecusson-detail.jpg)"></div>
+  <img class="mark" src="img/logo-white.svg" style="left:120px">
+  <h2 class="t dk" style="position:absolute;left:120px;top:200px">Prochaine étape<span class="dot">.</span></h2>
+  <div class="facts3" style="left:120px;top:380px;width:1000px">
+    <div><span class="v">50 / 50</span><span class="c">CHF 5’750.– à la commande, CHF 5’750.– à la mise en ligne.</span></div>
+    <div><span class="v">12</span><span class="c">semaines de réalisation.</span></div>
+    <div><span class="v">CHF 300</span><span class="c">par an de support, dès la deuxième année.</span></div>
   </div>
-  <div class="mono dk" style="position:absolute;left:112px;bottom:64px">Proposition RE-[N°] · Bralina Sàrl</div>
-  <div class="mono dk" style="position:absolute;right:112px;bottom:64px">© Contrast 2026 · Document confidentiel</div>
+  <div class="next3" style="left:120px;top:640px;width:1000px">
+    <div><span>01</span>Vous validez l’offre.</div>
+    <div><span>02</span>Nous fixons l’atelier de cadrage.</div>
+    <div><span>03</span>Votre boutique est en ligne douze semaines plus tard.</div>
+  </div>
+  <p class="fine" style="left:120px;top:880px;width:1000px">Non compris : hébergement et nom de domaine, facturés à votre nom ; frais du prestataire de paiement (environ 2.9 % et CHF 0.30 par transaction par carte) ; modules payants éventuels ; photographie. Aucun travail supplémentaire sans votre accord écrit. Offre valable jusqu’au [JJ.MM.2027].</p>
+  <div class="ft dk" style="left:120px;right:800px"><div><i></i><span>Investissement</span></div><span class="pg">21 / 22</span></div>
+</section>
+<section class="page ink">
+  <img class="mark" src="img/logo-white.svg" style="left:120px">
+  <h2 class="hdiv3" style="top:330px">Merci<span class="dot">.</span></h2>
+  <p class="divsub" style="top:500px">Parlons-en de vive voix.</p>
+  <div class="end3">
+    <div class="who3"><img src="img/diego.jpg"><div><span class="k">Votre interlocuteur</span><b>Diego Penaloza Lopez</b><span>Fondateur, Contrast</span></div></div>
+    <div><span class="k">Contact</span><b>+41 78 964 97 32</b><span>info@contrast-marketing.ch</span></div>
+    <div><span class="k">Adresse</span><b>Rue de l’Hôpital 8a</b><span>2024 La Grande-Béroche</span></div>
+    <div><span class="k">Web</span><b>contrast-marketing.ch</b></div>
+  </div>
+  <div class="ft dk" style="left:120px;right:120px"><div><i></i><span>Proposition RE-[N°] · Bralina Sàrl · Document confidentiel</span></div></div>
 </section></body></html>
