@@ -124,7 +124,7 @@ def divider(title, sub, img=None, pos="50% 50%"):
 
 # 04 Qui nous sommes (Tribal « About us. »)
 SEC["Qui nous sommes"] = len(pages) + 1
-P(divider("Qui nous sommes.", "Une agence marketing à Neuchâtel. Quatre pôles, une même équipe."))
+P(divider("Qui nous sommes.", "Une agence marketing à Neuchâtel. Quatre pôles, une même équipe.", "kuia-plateau.jpg", "50% 55%"))
 
 # 05 Une agence, quatre pôles (R/West « One Agency, Multiple Disciplines »)
 NODES = [("Messages", "messages"), ("Visuels et vidéo", "visuels"), ("Sites web", "web"), ("Boutiques en ligne", "ecommerce"),

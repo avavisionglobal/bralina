@@ -27,3 +27,8 @@ Personnes : générées et fictives ; jamais présentées comme l'équipe de Bra
 Générations : 6 soumises, 6 terminées, aucune relance. Coût devisé total : 10,12 crédits (5 × 2 + 0,12) ; débit réel à relever dans les transactions Higgsfield.
 Contrôle (15.12, lecture à l'écran) : A, B, D, E, F sans texte ni logo lisible ; C portait un faux logo de fabricant sur la machine, effacé en retouche locale gratuite (OpenCV). Mains de C plausibles. Écussons de D et emblèmes de F abstraits.
 Retours : en attente.
+
+## v4 · 15.12.2026 — palette neutre et bureau Kuia
+- Retour Diego sur v3 : pas d'orange (le cuivre est retiré partout), design plus moderne. Enregistré.
+- Intercalaire « Qui nous sommes. » (p. 04) : image réutilisée, pas de nouvelle génération (0 crédit) — `CONTRAST/SOURCES-DESIGN/gabarit-offre/2026-12-14/v4-retouche-E/plateau-final.png` (bureau inspiré de Kuia Neuchâtel, Higgsfield Seedream 5.5, job fe65b3e0-6fb2-493f-ac35-e758fe0a42f6), exportée en `img/kuia-plateau.jpg`.
+- Image générée : elle évoque nos futurs bureaux, ce n'est pas une photo réelle.
